@@ -26,8 +26,9 @@ sys.path[:0] = [str(HERE), str(HERE.parent / "blocks"), str(ROOT / "tools")]
 from sch import G, Project, RAILS  # noqa: E402
 
 NAME = "rpi5-vehicle-io-hat"
-# 照合 3 の相手 (比べる元の回路図)。環境変数 REF_SCH で渡す。無ければ照合 3 は省く
-REF_SCH = os.environ.get("REF_SCH")
+# 照合 3 の相手 (比べる元の回路図)。環境変数 REF_SCH で渡す。無ければ、debix-hat リポジトリの古い Pi 5 版 (2026-10 の回路図) が
+# 決まった場所にあるときだけ、それと比べる。どちらも無ければ照合 3 は省く
+REF_SCH = os.environ.get("REF_SCH") or str(Path.home() / "Projects/my/debix-hat/rpi5/rpi5-hat.kicad_sch")
 OUT = HERE.parent / "board"
 # (ブロック, シート名, {n}, 最上位での位置, {ポート: 最上位のネット})
 BLOCKS = [
@@ -39,19 +40,20 @@ BLOCKS = [
     ("gnss", "GNSS", "", G(110, 108), {}),
     ("adc", "ADC", "", G(110, 140), {}),
     ("sw_in", "SW_IN", "", G(110, 172), {}),
-    ("rtc", "RTC", "", G(30, 150), {}),
+    ("can_ctrl", "CAN_CTRL", "", G(30, 150), {}),
+    ("imu", "IMU", "", G(30, 176), {}),
     ("main_conn", "MAIN_CONN", "", G(210, 40), {}),
 ]
 
 
 def project():
-    pro = Project(OUT, NAME, "DEBIX Infinity HAT (v2: ブロックごとの設計)")
+    pro = Project(OUT, NAME, "Raspberry Pi 5 用の車両 I/O HAT")
     sheets = {}
     for module, name, n, at, nets in BLOCKS:
         if module not in sheets:
             sheets[module] = importlib.import_module(module).schematic()
         pro.box(sheets[module], name, n, at, nets)
-    pro.top.text("DEBIX Infinity HAT (v2)。シート 1 枚 = 基板のブロック 1 つ。ブロックのあいだの信号はラベルの名前でつながる", G(20, 20), 2.5)
+    pro.top.text("Raspberry Pi 5 用の車両 I/O HAT。シート 1 枚 = 基板のブロック 1 つ。ブロックのあいだの信号はラベルの名前でつながる", G(20, 20), 2.5)
     for i in range(4):
         pro.top.part("Mechanical:MountingHole", f"H{i + 1}", "M2.5", "MountingHole:MountingHole_2.7mm_M2.5", G(214 + 10 * i, 190), {},
                      fields=((0, -3.2), (0, 3.2)))
@@ -125,7 +127,17 @@ def check_intent(pro, comps, pad_net):
     return problems
 
 
-ADC_REF = re.compile(r"^(U|C|R|RN|TP|FB)6\d\d$")       # ADC のシートの部品。今の基板 (モジュール) とは回路が違う
+# 古い Pi 5 版と回路が違う所 (照合 3 から外す): ADC のシート (モジュール → 直接実装) と、新しく足した IMU のシート
+ADC_REF = re.compile(r"^(U|C|R|RN|TP|FB)(6|11)\d\d$")
+# IMU に割り当てたので、つなぎ先が変わったパッド (古い版では J1 の 32・36 番がメインコネクタの 10・35 番へ出ていた)
+MOVED_PADS = {("J1", "32"), ("J1", "36"), ("J901", "10"), ("J901", "35")}
+# IMU の接続表 (データシート DocID031239 の表 2 のピン番号から書いた。回路図を作るスクリプトは見ない)
+IMU_TABLE = [
+    ("IMU CS", "J1.36 U1101.12 R1101.2"), ("IMU INT1", "J1.32 U1101.4 R1103.1"),
+    ("ADC・SW SCLK", "U1101.13"), ("ADC・SW MOSI", "U1101.14"), ("ADC・SW MISO", "U1101.1"),
+    ("3V3", "U1101.5 U1101.8 R1101.1 C1101.1 C1102.1 C1103.1"),
+    ("GND", "U1101.2 U1101.3 U1101.6 U1101.7 R1103.2 C1101.2 C1102.2 C1103.2"),
+]
 
 # ADC の接続表 (tools/check_netlist.py の表の U601 の行の代わり)。IC のピン番号は ADS8688A のデータシート (SBAS680) の
 # DBT パッケージのピン表から、抵抗アレイは「k 番ピンの向かいが 9 − k 番」(1〜4 番が IC の側) として書いた。
@@ -175,7 +187,7 @@ def check_same_as_old(comps, pad_net, only=None):
     def groups(pads):
         nets = {}
         for (ref, pin), net in pads.items():
-            if ref in refs:
+            if ref in refs and (ref, pin) not in MOVED_PADS:
                 nets.setdefault(net, set()).add((ref, pin))
         return {frozenset(v) for v in nets.values()}
 
@@ -194,11 +206,13 @@ def check_spec():
     """仕様から書いた接続表 (tools/check_netlist.py) との照合。"""
     import check_netlist
     table = []
-    for label, pins in check_netlist.EXPECT["debix"][1]:
+    for label, pins in check_netlist.EXPECT["rpi5"][1]:
+        if label in ("余り GPIO12", "余り GPIO16"):          # IMU に割り当てた (IMU_TABLE)
+            continue
         pins = " ".join(p for p in pins.split() if not p.startswith("U601."))
         if pins:
             table.append((label, pins))
-    check_netlist.EXPECT["v2"] = (str(OUT / f"{NAME}.kicad_sch"), table + ADC_TABLE)
+    check_netlist.EXPECT["v2"] = (str(OUT / f"{NAME}.kicad_sch"), table + ADC_TABLE + IMU_TABLE)
     return check_netlist.check("v2")
 
 
@@ -226,7 +240,7 @@ def main():
     print(f"照合 2 (意図とネットリスト): {len(p2)} 件")
     for l in p2[:30]:
         print("   ", l)
-    partial = len(comps) < 212
+    partial = len(comps) < 224
     if REF_SCH and Path(REF_SCH).exists():
         p3 = check_same_as_old(comps, pad_net, only=set(comps) if partial else None)
         print(f"照合 3 ({REF_SCH} と同じか{'、できた分だけ' if partial else ''}): {len(p3)} 件")

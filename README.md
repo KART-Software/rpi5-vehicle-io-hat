@@ -6,18 +6,21 @@ DEBIX Infinity 版 (`debix-hat` リポジトリ) の `v2/` で使ったブロッ
 
 ## 今の状態 (2026-11-26)
 
-`debix-hat` の `ed7b18f` から道具・ブロック・ライブラリ・文書を写しただけの段階。
+**段階 1 (回路図) まで済み。** 基板はこれから。
 
-- **道具:** `tools/` は新しい場所で動く。写した直後に DEBIX v2 の回路図と基板を生成し、元の基板と突き合わせた (下の「写しの確認」)。
-- **ブロック・割り付け・幹線:** `blocks/`・`floorplan.py`・`trunks.py` はまだ DEBIX 版の中身のまま。今 `build_pcb.py` を流すと DEBIX v2 の基板ができる。Pi 5 用に書き換えるのはこれから。
-- **文書:** `docs/spec.md`・`parts.md`・`mechanical.md` は両版の内容を含む写し。Pi 5 だけの内容に整理するのはこれから。`docs/debix-v2-notes.md` は DEBIX v2 の README の写しで、ブロックの書き方と分かったことの記録。
-- **生成物:** `board/` (回路図と基板) はまだコミットしていない。Pi 5 の回路図ができた時点から入れる。
+- **回路図:** `python3 tools/build_sch.py` で `board/` に生成する。ERC 0、意図との照合 0、仕様の接続表 0 (103 信号・356 ピン)。部品 224 個、ピン 790 本。
+- **古い Pi 5 版との照合:** `debix-hat` リポジトリの 10 月の Pi 5 の回路図と、ADC と IMU のシート以外は部品・値・つながりが全部同じ (照合 3 が 0 件)。
+- **古い版から変えた所:** ADC をモジュールから直接実装に (DEBIX v2 と同じ回路)。IMU (ASM330LHH) を SPI0 に追加し、GPIO12・GPIO16 を割り込みと CS に使う (メインコネクタの 10・35 番は予備になった)。
+- **ブロック:** `blocks/` の host (40 ピンと ID EEPROM)・can_ctrl (MCP2518FD ×2)・imu は新しく書いた。ほかのブロックの回路は DEBIX v2 と同じ。
+- **基板の表:** 新しい 3 ブロックの `PLACE`・`ROUTES` は空。ほかのブロックと `floorplan.py`・`trunks.py` は DEBIX 版の座標のままで、
+  `build_pcb.py` はまだ動かない。段階 2 で割り付けから作る。
+- **文書:** `docs/spec.md`・`parts.md`・`mechanical.md` は両版の内容を含む写し。Pi 5 だけの内容に整理するのはこれから。
 
 ## これからの段階
 
 DEBIX v2 と同じ順で進め、段階ごとに図と数字で確認する。
 
-1. **回路図:** ホスト側を Pi 5 の 40 ピン (2.54 mm) にする。CAN コントローラ (MCP2518FD ×2 と 40 MHz 発振器)、5 A の電源入力、ID EEPROM のブロックを足す。RTC のブロックは外す。ADC は DEBIX v2 と同じ直接実装。 IMU (ASM330LHH、SPI0、CS = GPIO16、INT = GPIO12) を足す。
+1. **回路図 (済み):** ホスト側を Pi 5 の 40 ピン (2.54 mm) にする。CAN コントローラ (MCP2518FD ×2 と 40 MHz 発振器)、5 A のヒューズ、ID EEPROM、IMU (ASM330LHH、SPI0) のブロックを足す。RTC のブロックは外す。ADC は DEBIX v2 と同じ直接実装。
 2. **割り付け:** Pi 5 の取付穴・ヘッダ・高さ制限 (`mech/rpi5.json`) に合わせて `floorplan.py` を書き直す。
 3. **ブロックごとの配置と配線。**
 4. **ブロックのあいだ (`trunks.py`)。**

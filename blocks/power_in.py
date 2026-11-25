@@ -8,7 +8,7 @@ def schematic():
     s.text("12V 入力 → ヒューズ → TVS → 逆接保護 (LM74700 + N-ch FET) → フェライトビーズ → 降圧 LM61460 (5V、2.1 MHz)", G(20, 14), 2.5)
     y = 60
     # 入力、ヒューズ、TVS
-    f = s.two("Device:Fuse", "F101", "4A (0452004.MRL)", "Fuse:Fuse_Littelfuse-NANO2-451_453", G(30, y), "r", "VIN_12V", "VIN_FUSED")
+    f = s.two("Device:Fuse", "F101", "5A (0452005.MRL)", "Fuse:Fuse_Littelfuse-NANO2-451_453", G(30, y), "r", "VIN_12V", "VIN_FUSED")
     s.wire(G(24, y), f[1])
     s.port("VIN_12V", "input", G(24, y), "l")
     s.two("Device:D_TVS", "D101", "SMBJ24CA", "Diode_SMD:D_SMB", G(42, y), "d", "VIN_FUSED", "GND")

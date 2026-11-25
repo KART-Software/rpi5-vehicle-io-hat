@@ -4,9 +4,9 @@ from sch import Sheet
 
 PINS = {
     1: "VIN_12V", 2: "VIN_12V", 3: "VIN_12V", 4: "UART2_TXD", 5: "+5V_SENS", 6: "+3V3_EXT", 7: "CAN1_H", 8: "CAN2_H",
-    9: "GPIO3_IO20", 10: "SYS_nRST", 11: "AIN_0P", 12: "AIN_1P", 13: "AIN_2P", 14: "AIN_3P", 15: "GND", 16: "GND",
+    9: "GPIO2", 10: None, 11: "AIN_0P", 12: "AIN_1P", 13: "AIN_2P", 14: "AIN_3P", 15: "GND", 16: "GND",
     17: "SW1", 18: "SW3", 19: "SW5", 20: "SW7", 21: "SW9", 22: "SW11", 23: "SW13", 24: "SW15", 25: "SW17",
-    26: "GND", 27: "GND", 28: "GND", 29: "UART2_RXD", 30: "GND", 31: "GND", 32: "CAN1_L", 33: "CAN2_L", 34: "ONOFF",
+    26: "GND", 27: "GND", 28: "GND", 29: "UART2_RXD", 30: "GND", 31: "GND", 32: "CAN1_L", 33: "CAN2_L", 34: "GPIO3",
     35: None, 36: "AIN_4P", 37: "AIN_5P", 38: "AIN_6P", 39: "AIN_7P", 40: "GND",
     41: "SW0", 42: "SW2", 43: "SW4", 44: "SW6", 45: "SW8", 46: "SW10", 47: "SW12", 48: "SW14", 49: "SW16", 50: "SW18",
 }
@@ -14,7 +14,7 @@ PINS = {
 
 def schematic():
     s = Sheet("main_conn", "メインコネクタ (Gecko 50 ピン)", 9)
-    s.text("メインコネクタ: Harwin Gecko G125-MV15005L1P (1.25 mm ピッチ、2 × 25)。35 番は予備 (未接続)", G(20, 14), 2.0)
+    s.text("メインコネクタ: Harwin Gecko G125-MV15005L1P (1.25 mm ピッチ、2 × 25)。9・34 番は Pi の GPIO2・GPIO3 (I2C1)。10・35 番は予備 (未接続)", G(20, 14), 2.0)
     j = s.part("Connector_Generic:Conn_02x25_Top_Bottom", "J901", "G125-MV15005L1P",
                "Connector_Harwin:Harwin_Gecko-G125-MVX5005L1X_2x25_P1.25mm_Vertical", G(116, 84), PINS)
     done = set()

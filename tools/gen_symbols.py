@@ -73,6 +73,20 @@ PARTS = [
         "bottom": [("2", "GND", "power_in")],
     },
     {
+        # ピン番号と扱いはデータシート DocID031239 Rev 3 の表 2: 2・3 番 RES は VDDIO か GND へ、10・11 番 NC は開放、
+        # INT1 は電源投入時に Low か開放
+        "name": "ASM330LHH",
+        "value": "ASM330LHHTR",
+        "footprint": "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y",
+        "datasheet": "https://www.st.com/resource/en/datasheet/asm330lhh.pdf",
+        "description": "Automotive 6-axis inertial module, 3D accelerometer and 3D gyroscope, SPI/I2C, LGA-14 2.5x3.0 mm",
+        "left": [("14", "SDA/SDI", "bidirectional"), ("1", "SDO/SA0", "output"), ("13", "SCL/SPC", "input"), ("12", "CS", "input"),
+                 None, ("4", "INT1", "output"), ("9", "INT2", "bidirectional")],
+        "right": [("2", "RES", "passive"), ("3", "RES", "passive"), None, None, ("10", "NC", "no_connect"), ("11", "NC", "no_connect")],
+        "top": [("8", "VDD", "power_in"), None, ("5", "VDDIO", "power_in")],
+        "bottom": [("6", "GND", "power_in"), None, ("7", "GND", "power_in")],
+    },
+    {
         "name": "TCAN1044AV",
         "value": "TCAN1044AVDDFRQ1",
         "footprint": "Package_TO_SOT_SMD:Texas_DDF0008A_SOT-8_1.6x2.9mm_P0.65mm",

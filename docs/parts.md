@@ -25,6 +25,7 @@
 | CAN コントローラ (Pi 5 版) | MCP2518FDT-E/QBB | `hat:MCP2518FD_QBB` (ピン番号は標準の `Interface_CAN_LIN:MCP2518FD-xQBB` と同じ。配線しやすいピン並びにしたもの) | `Package_DFN_QFN:DFN-14-1EP_3x4.5mm_P0.65mm_EP1.65x4.25mm` | 未 |
 | 40 MHz 発振器 (Pi 5 版) | SiT8924BA-22-33E-40.000000 | `Oscillator:SiT8008xx-2x-xxE` | `Oscillator:Oscillator_SMD_SiT_PQFN-4Pin_3.2x2.5mm` | 済 |
 | ID EEPROM (Pi 5 版) | CAT24C32YI-GT3 | `Memory_EEPROM:CAT24C256` (ピン互換) | `Package_SO:TSSOP-8_4.4x3mm_P0.65mm` | 未 |
+| IMU (Pi 5 版。2026-11-26) | ST ASM330LHHTR (C459826。JLC の実装用の在庫 9457 個、$5.5。2026-11-22 の一覧) | `hat:ASM330LHH` (ピン番号はデータシート DocID031239 Rev 3 の表 2) | `Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y` | 未 (ランド図との照合が残る) |
 | ADC モジュール | (自作モジュール) | `hat_modules:ADS8688A_Module` | `hat:ADS8688A_Module` | 済 (Altium の PcbLib と全パッド一致) |
 | ADC (v2 だけ。2026-11-23) | ADS8688AIDBTR (C2670630。JLC の実装用の在庫 40 個、$12.6)。ALARM を使わないので ADS8688IDBTR (C527390。在庫 2760 個、$9.2) でも同じ基板で動く | `hat:ADS8688A` (ピン番号はデータシート SBAS680 の DBT のピン表。KiCad 標準の `Analog_ADC:ADS8688` と同じ番号) | `Package_SO:TSSOP-38_4.4x9.7mm_P0.5mm` | 未 (ランドは KiCad 標準。TI の図面 MPDS368 との照合が残る) |
 
