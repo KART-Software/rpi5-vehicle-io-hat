@@ -14,11 +14,12 @@ sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parent / "blocks")]
 
 import floorplan  # noqa: E402
 import pcb  # noqa: E402
-from build_pcb import build as build_all  # noqa: E402
+import build_pcb  # noqa: E402
 
 
 def build():
-    return build_all()[0]
+    """割り付けの図は、位置の決まった部品だけを載せた基板で描く (ブロックの配置は段階 3)。"""
+    return build_pcb.base()
 
 OUT = ROOT / "out"
 S = 15                      # 1 mm あたりの画素数
@@ -91,9 +92,9 @@ def rgba(color, alpha):
 
 
 def height_limits():
-    """裏面の高さが制限される範囲: [(長方形, 置ける高さ, DEBIX の部品名)]。"""
-    mech = json.loads((ROOT / "mech" / "debix-infinity.json").read_text())
-    names = {"COMPOUND": "HDMI", "2X20PIN": "J2", "2X15PIN": "LVDS ヘッダ", "SHELL": "オーディオ", "24PIN-FPC-PAIZUO": "FPC"}
+    """裏面の高さが制限される範囲: [(長方形, 置ける高さ, ホストの基板の部品名)]。"""
+    file, names = floorplan.MECH
+    mech = json.loads((ROOT / "mech" / file).read_text())
     out = []
     for part in mech["parts"]:
         limit = floorplan.STACK - part["top"] - floorplan.MARGIN
