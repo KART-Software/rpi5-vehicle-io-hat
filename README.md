@@ -1,0 +1,67 @@
+# rpi5-vehicle-io-hat
+
+車両用の Raspberry Pi 5 向け HAT。CAN ×2、GNSS (ZED-X20P)、ADC (ADS8688A を基板に直接実装)、スイッチ入力 19 本、12 V → 5 V の電源、ID EEPROM を 1 枚に載せる。回路図も基板もスクリプトで生成する。
+
+DEBIX Infinity 版 (`debix-hat` リポジトリ) の `v2/` で使ったブロックごとの進め方を、Pi 5 版に当てはめて作り直す。
+
+## 今の状態 (2026-11-26)
+
+`debix-hat` の `ed7b18f` から道具・ブロック・ライブラリ・文書を写しただけの段階。
+
+- **道具:** `tools/` は新しい場所で動く。写した直後に DEBIX v2 の回路図と基板を生成し、元の基板と突き合わせた (下の「写しの確認」)。
+- **ブロック・割り付け・幹線:** `blocks/`・`floorplan.py`・`trunks.py` はまだ DEBIX 版の中身のまま。今 `build_pcb.py` を流すと DEBIX v2 の基板ができる。Pi 5 用に書き換えるのはこれから。
+- **文書:** `docs/spec.md`・`parts.md`・`mechanical.md` は両版の内容を含む写し。Pi 5 だけの内容に整理するのはこれから。`docs/debix-v2-notes.md` は DEBIX v2 の README の写しで、ブロックの書き方と分かったことの記録。
+- **生成物:** `board/` (回路図と基板) はまだコミットしていない。Pi 5 の回路図ができた時点から入れる。
+
+## これからの段階
+
+DEBIX v2 と同じ順で進め、段階ごとに図と数字で確認する。
+
+1. **回路図:** ホスト側を Pi 5 の 40 ピン (2.54 mm) にする。CAN コントローラ (MCP2518FD ×2 と 40 MHz 発振器)、5 A の電源入力、ID EEPROM のブロックを足す。RTC のブロックは外す。ADC は DEBIX v2 と同じ直接実装。
+2. **割り付け:** Pi 5 の取付穴・ヘッダ・高さ制限 (`mech/rpi5.json`) に合わせて `floorplan.py` を書き直す。
+3. **ブロックごとの配置と配線。**
+4. **ブロックのあいだ (`trunks.py`)。**
+5. **残りの自動配線と仕上げ、検証。**
+
+## 構成
+
+| 場所 | 中身 |
+|---|---|
+| `floorplan.py` | 割り付け: ブロックの範囲、位置の決まった部品、通り道 |
+| `blocks/` | 1 ファイル = 回路図のシート 1 枚 = 基板のブロック 1 つ (回路、配置 `PLACE`、配線 `ROUTES`、出口 `PORTS`) |
+| `trunks.py` | ブロックのあいだの配線 |
+| `tools/` | 生成と確認の道具 (下の表) |
+| `tools/legacy/` | `board_metrics.py` が使う古い道具 (`route_board.py` など)。数字を出す関数だけを使っている |
+| `lib/` | `hat.kicad_sym`・`hat_modules.kicad_sym` (生成物)、`hat.pretty/` (自作フットプリント)、`3d/` |
+| `docs/` | 仕様、部品、ピン割り当て、機械寸法 |
+| `mech/` | Pi 5 と DEBIX の 3D データから取った座標 |
+| `board/` | 生成物: 回路図と基板 |
+| `out/` | 図や DRC の結果 (git に入れない) |
+
+## 使い方
+
+```sh
+python3 tools/build_sch.py [--pdf]          # 回路図。ERC、意図との照合、仕様の接続表との照合
+python3 tools/build_pcb.py                  # 白紙から基板を組み立てる
+python3 tools/build_pcb.py --block can1     # そのブロックだけの基板を out/blocks/ に作って DRC
+python3 tools/check.py                      # DRC (エラー)、回路図との食い違い、未接続
+python3 tools/heights.py                    # 裏面の部品の高さ制限
+python3 tools/dfm_drc.py board/rpi5-vehicle-io-hat.kicad_pcb          # 製造先の下限での DRC
+python3 tools/board_metrics.py <前の基板> <今の基板>                    # ビア、長さ、重なりなどの数字
+python3 tools/render.py <基板> <出力先> x0 y0 x1 y1 --scale 70         # 層ごとの図
+python3 tools/gen_symbols.py                # lib/*.kicad_sym (ピン表を変えたときだけ)
+```
+
+別の回路図と同じ回路かを比べるときは、`REF_SCH=<比べる元の .kicad_sch> python3 tools/build_sch.py` (照合 3)。渡さなければ省く。
+
+## 写しの確認 (2026-11-26)
+
+写した直後、DEBIX 版の中身のまま新しい場所で生成して確かめた。
+
+| 確認 | 結果 |
+|---|---|
+| 回路図 | ERC 0、意図との照合 0、DEBIX の回路図との照合 0、仕様の接続表 0 (212 部品、730 ピン) |
+| 基板 | DRC エラー 0、回路図との食い違い 0、未接続 0、高さ制限を超える部品 0 |
+| 元の基板との差 | プロジェクト名から決まるシートの UUID 4 か所だけ (線・ビア・配置は同じ) |
+| `board_metrics.py` | 元の基板と同じ数字 |
+| `gen_symbols.py` | 元と同じ `lib/*.kicad_sym` |
