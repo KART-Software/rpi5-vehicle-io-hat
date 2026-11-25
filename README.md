@@ -1,6 +1,6 @@
 # rpi5-vehicle-io-hat
 
-車両用の Raspberry Pi 5 向け HAT。CAN ×2、GNSS (ZED-X20P)、ADC (ADS8688A を基板に直接実装)、スイッチ入力 19 本、12 V → 5 V の電源、ID EEPROM を 1 枚に載せる。回路図も基板もスクリプトで生成する。
+車両用の Raspberry Pi 5 向け HAT。CAN ×2、GNSS (ZED-X20P)、ADC (ADS8688A を基板に直接実装)、IMU、スイッチ入力 19 本、12 V → 5 V の電源、ID EEPROM を 1 枚に載せる。回路図も基板もスクリプトで生成する。
 
 DEBIX Infinity 版 (`debix-hat` リポジトリ) の `v2/` で使ったブロックごとの進め方を、Pi 5 版に当てはめて作り直す。
 
@@ -17,7 +17,7 @@ DEBIX Infinity 版 (`debix-hat` リポジトリ) の `v2/` で使ったブロッ
 
 DEBIX v2 と同じ順で進め、段階ごとに図と数字で確認する。
 
-1. **回路図:** ホスト側を Pi 5 の 40 ピン (2.54 mm) にする。CAN コントローラ (MCP2518FD ×2 と 40 MHz 発振器)、5 A の電源入力、ID EEPROM のブロックを足す。RTC のブロックは外す。ADC は DEBIX v2 と同じ直接実装。
+1. **回路図:** ホスト側を Pi 5 の 40 ピン (2.54 mm) にする。CAN コントローラ (MCP2518FD ×2 と 40 MHz 発振器)、5 A の電源入力、ID EEPROM のブロックを足す。RTC のブロックは外す。ADC は DEBIX v2 と同じ直接実装。 IMU (ASM330LHH、SPI0、CS = GPIO16、INT = GPIO12) を足す。
 2. **割り付け:** Pi 5 の取付穴・ヘッダ・高さ制限 (`mech/rpi5.json`) に合わせて `floorplan.py` を書き直す。
 3. **ブロックごとの配置と配線。**
 4. **ブロックのあいだ (`trunks.py`)。**

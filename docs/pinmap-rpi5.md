@@ -1,6 +1,6 @@
 # Raspberry Pi 5 版 ピンマップ
 
-更新: 2026-10-05
+更新: 2026-11-26 (IMU を SPI0 に追加)
 
 Raspberry Pi 5 の 40 ピンヘッダ (2.54 mm ピッチ) と HAT 上の回路の対応。
 
@@ -43,23 +43,23 @@ Raspberry Pi 5 の 40 ピンヘッダ (2.54 mm ピッチ) と HAT 上の回路�
 | 29 | GPIO5 (SPI3 MISO) | GNSS MISO |
 | 30 | GND | GND |
 | 31 | GPIO6 (SPI3 MOSI) | GNSS MOSI (JP4 で切り離し) |
-| 32 | GPIO12 | 余り (メインコネクタ) |
+| 32 | GPIO12 | IMU INT1 |
 | 33 | GPIO13 | スイッチ IC INT |
 | 34 | GND | GND |
 | 35 | GPIO19 (SPI1 MISO) | CAN0・CAN1 SDO |
-| 36 | GPIO16 | 余り (メインコネクタ) |
+| 36 | GPIO16 | IMU CS |
 | 37 | GPIO26 | スイッチ IC CS |
 | 38 | GPIO20 (SPI1 MOSI) | CAN0・CAN1 SDI |
 | 39 | GND | GND |
 | 40 | GPIO21 (SPI1 SCLK) | CAN0・CAN1 SCK |
 
-余りは GPIO2、GPIO3、GPIO12、GPIO16 の 4 本。GPIO2・GPIO3 は I2C1 として外付け機器に使える。
+余りは GPIO2、GPIO3 の 2 本 (メインコネクタへ出す。I2C1 として外付け機器に使える)。GPIO12・GPIO16 は 2026-11-26 に IMU に割り当てた。
 
 ## バスの割り当て
 
 | バス | デバイス | 備考 |
 |---|---|---|
-| SPI0 | ADC (CS = GPIO8)、スイッチ IC (CS = GPIO26) | どちらも SPI モード 1 |
+| SPI0 | ADC (CS = GPIO8)、スイッチ IC (CS = GPIO26)、IMU (CS = GPIO16、INT = GPIO12) | ADC とスイッチ IC は SPI モード 1、IMU はモード 0 か 3 (デバイスごとに切り替わる) |
 | SPI1 | CAN0 (CS = GPIO18、INT = GPIO25)、CAN1 (CS = GPIO17、INT = GPIO24) | MCP2518FD ×2 |
 | SPI3 | GNSS (CS = GPIO4) | SPI0 の CE1 (GPIO7) は使わない |
 | UART0 | GNSS | ジャンパで ZED の UART2 か UART1 |
@@ -70,6 +70,8 @@ Raspberry Pi 5 の 40 ピンヘッダ (2.54 mm ピッチ) と HAT 上の回路�
 - RP1 の SPI は Linux ドライバ (`spi_dw`) で SPI モード 1 に対応している。
 - CAN0 INT を GPIO25 にしたのは、既存の `kmm-yocto/kas/rpi5.yml` の設定と同じにするため。
 - RTC は載せない (Pi 5 本体に RTC がある)。
+- IMU は SPI0 に足す (2026-11-26)。CS が 3 本になるので、`cs-gpios` に GPIO8・GPIO26・GPIO16 を並べたオーバーレイが要る。
+- GNSS の SPI を SPI0 にまとめる案は採らない (2026-11-26)。ADC には FIFO が無く、GNSS の読み出しがバスを占める間は ADC を読めない。ピンも足りている。
 
 ## ジャンパ
 
