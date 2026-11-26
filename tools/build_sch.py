@@ -133,9 +133,18 @@ ADC_REF = re.compile(r"^(U|C|R|RN|TP|FB)(6|11)\d\d$")
 MOVED_PADS = {("J1", "32"), ("J1", "36"), ("J901", "10"), ("J901", "35")}
 # レビューで足した部品 (2026-11-26): GPIO2・GPIO3 の保護の直列抵抗 (両端を同じ信号とみなす)、ZED の RESET のプルアップ、
 # MCP2518FD の空きの GPIO のプルダウン。値を変えた部品: LDO の NR のコンデンサ
-PROTECT = {"R8", "R9"}
+PROTECT = {"R8", "R9", "R519"}
 NEW_REFS = PROTECT | {"R518", "R1015", "R1016", "R1025", "R1026"}
 CHANGED = {"C202"}
+# 外へ出す電源と UART2 の保護 (2026-11-26): センサ用 5V に理想ダイオード (Q201・U204・C209・C210)、外部用 3.3V は
+# 電流制限スイッチをトラッキング LDO に替えた (U203 は別の IC。R204・R206・TP202 は無くなり、C207 は +5V 側へ)、
+# UART2 は TXD に R519、RXD 側の R515・R516 は値だけ変更
+NEW_REFS |= {"Q201", "U204", "C209", "C210", "U203"}
+REMOVED = {"R204", "R206", "TP202"}
+CHANGED |= {"R515", "R516", "C208"}
+MOVED_PADS |= {("C207", "1")}
+# 古い版では 1 本の線だった所に入れた直列の部品 (両端を同じ信号とみなす): 保護の抵抗と、理想ダイオードの FET (ソース → ドレイン)
+SERIES_PADS = [((ref, "1"), (ref, "2")) for ref in sorted(PROTECT)] + [(("Q201", "2"), ("Q201", "3"))]
 # IMU の接続表 (データシート DocID031239 の表 2 と、OR ゲート 74LVC1G32 のデータシートの表 3 のピン番号から書いた。回路図を作るスクリプトは見ない)
 IMU_TABLE = [
     ("IMU CS", "J1.36 U1101.12 R1101.2 U1102.2"), ("IMU INT1", "J1.32 U1101.4 R1103.1"),
@@ -181,7 +190,7 @@ def check_same_as_old(comps, pad_net, only=None):
     old_comps, old_pads = kicad_netlist(Path(REF_SCH))
     problems = []
     refs = set(only) if only else set(old_comps) | set(comps)
-    refs = {r for r in refs if not ADC_REF.match(r) and r not in NEW_REFS}
+    refs = {r for r in refs if not ADC_REF.match(r) and r not in NEW_REFS and r not in REMOVED}
     for ref in sorted(refs):
         a, b = old_comps.get(ref), comps.get(ref)
         if not a or not b:
@@ -191,9 +200,9 @@ def check_same_as_old(comps, pad_net, only=None):
 
     def groups(pads):
         alias = {}          # 足した直列抵抗の 2 番ピンのネット → 1 番ピンのネット (古い版では 1 本の線)
-        for ref in PROTECT:
-            if (ref, "1") in pads and (ref, "2") in pads:
-                alias[pads[(ref, "2")]] = pads[(ref, "1")]
+        for a, b in SERIES_PADS:
+            if a in pads and b in pads:
+                alias[pads[b]] = pads[a]
         nets = {}
         for (ref, pin), net in pads.items():
             if ref in refs and (ref, pin) not in MOVED_PADS:
@@ -219,8 +228,14 @@ def check_spec():
         if label in ("余り GPIO12", "余り GPIO16"):          # IMU に割り当てた (IMU_TABLE)
             continue
         pins = " ".join(p for p in pins.split() if not p.startswith("U601."))
+        pins = {"U202.6 J901.5": "Q201.3 U204.4 C210.1 J901.5", "U203.6 J901.6": "U203.4 C208.1 J901.6"}.get(pins, pins)
+        if label == "5V":
+            pins += " U203.3 C207.1"
         if pins:
             table.append((label, pins))
+    # センサ用 5V の理想ダイオード (LM74700 の DBV: 1 VCAP、2 GND、3 EN、4 CATHODE、5 GATE、6 ANODE。AO3404A: 1 G、2 S、3 D)
+    table += [("センサ用 5V (スイッチの出力)", "U202.6 C206.1 Q201.2 U204.6 U204.3 C209.2"),
+              ("理想ダイオードのゲート", "U204.5 Q201.1"), ("理想ダイオードの VCAP", "U204.1 C209.1")]
     check_netlist.EXPECT["v2"] = (str(OUT / f"{NAME}.kicad_sch"), table + ADC_TABLE + IMU_TABLE)
     read = check_netlist.read_netlist
 
@@ -261,7 +276,7 @@ def main():
     print(f"照合 2 (意図とネットリスト): {len(p2)} 件")
     for l in p2[:30]:
         print("   ", l)
-    partial = len(comps) < 233
+    partial = len(comps) < 235
     if REF_SCH and Path(REF_SCH).exists():
         p3 = check_same_as_old(comps, pad_net, only=set(comps) if partial else None)
         print(f"照合 3 ({REF_SCH} と同じか{'、できた分だけ' if partial else ''}): {len(p3)} 件")

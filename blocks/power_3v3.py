@@ -1,10 +1,11 @@
-"""3.3V の LDO と、外へ出す電源 2 系統 (センサ用 5V、外部用 3.3V) の電流制限スイッチ。仕様は docs/spec.md 3.2 節。"""
+"""3.3V の LDO と、外へ出す電源 2 系統。センサ用 5V は電流制限スイッチ + 理想ダイオード、外部用 3.3V はトラッキング LDO
+(どちらも、ハーネスで 12 V に触れても基板の中へ逆流しない。2026-11-26)。仕様は docs/spec.md 3.2 節。"""
 from common import C, FP, G, R, TP
 from sch import Sheet
 
 
 def schematic():
-    s = Sheet("power_3v3", "3.3V LDO と外部向け電源の電流制限", 2)
+    s = Sheet("power_3v3", "3.3V LDO と外部向け電源 (センサ用 5V、外部用 3.3V)", 2, paper="A3")
     s.text("3.3V: TPS7A8101 (出力 3.27 V = 0.8 V × (1 + 30.9k / 10k))", G(20, 14), 2.2)
     u = s.part("hat:TPS7A8101DRB", "U201", "TPS7A8101DRB", "Package_DFN_QFN:Texas_DRB0008A", G(70, 60),
                {8: "+5V", 7: "+5V", "EN": "+5V", "NR": "_nr", "GND": "GND", "EP": "GND", 1: "+3V3", 2: "+3V3", "FB": "_fb"})
@@ -30,25 +31,50 @@ def schematic():
     s.wire(c[2], G(98, 62), G(88, 62))
     C(s, "C204", "10u", G(108, 54), "d", "+3V3", "GND", fp="C0805")
 
-    s.text("外へ出す電源は TPS2553 で電流を制限する (ILIM の抵抗で上限を決める)", G(20, 90), 2.2)
-    for x, n, rail, port, c_in, r_lim, r_pu, tp, c_out, tp_fp in (
-            (70, "2", "+5V", "+5V_SENS", ("C205", "100n"), ("R203", "49.9k"), "R205", ("TP201", "FAULT_5V"), "C206", "TP"),
-            (166, "3", "+3V3", "+3V3_EXT", ("C207", "100n"), ("R204", "100k"), "R206", ("TP202", "FAULT_3V3"), "C208", "TP_TIGHT")):
-        k = s.part("hat:TPS2553DBV", f"U20{n}", "TPS2553DBVR", FP["SOT23-6"], G(x, 114),
-                   {"IN": rail, "EN": rail, "ILIM": f"_ilim{n}", "GND": "GND", "~{FAULT}": f"_fault{n}", "OUT": port})
-        s.wire(G(x - 28, 106), G(x - 28, 110), k["IN"])
-        s.power(rail, G(x - 28, 106))
-        C(s, c_in[0], c_in[1], G(x - 22, 110), "d", rail, "GND")
-        s.wire(k["EN"], G(x - 15, 114), G(x - 15, 110))
-        s.wire(k["ILIM"], G(x - 15, 120))
-        R(s, r_lim[0], r_lim[1], G(x - 15, 120), "d", f"_ilim{n}", "GND", side="l")
-        r = R(s, r_pu, "100k", G(x + 18, 102), "d", "+3V3", f"_fault{n}")
-        s.wire(r[2], G(x + 18, 110))
-        s.wire(k["~{FAULT}"], G(x + 26, 110))
-        TP(s, tp[0], tp[1], G(x + 26, 110), "r", f"_fault{n}", fp=tp_fp)
-        s.wire(k["OUT"], G(x + 44, 116))
-        s.port(port, "output", G(x + 44, 116), "r")
-        C(s, c_out, "4.7u", G(x + 34, 116), "d", port, "GND", fp="C0603")
+    s.text("センサ用 5V: TPS2553 で電流を制限 (約 0.5 A) → 理想ダイオード (LM74700 + N-ch FET)。出力が 12 V に触れても逆流しない。電圧の下がりは約 20 mV", G(20, 90), 2.2)
+    x = 70
+    k = s.part("hat:TPS2553DBV", "U202", "TPS2553DBVR", FP["SOT23-6"], G(x, 114),
+               {"IN": "+5V", "EN": "+5V", "ILIM": "_ilim2", "GND": "GND", "~{FAULT}": "_fault2", "OUT": "_sens5"})
+    s.wire(G(x - 28, 106), G(x - 28, 110), k["IN"])
+    s.power("+5V", G(x - 28, 106))
+    C(s, "C205", "100n", G(x - 22, 110), "d", "+5V", "GND")
+    s.wire(k["EN"], G(x - 15, 114), G(x - 15, 110))
+    s.wire(k["ILIM"], G(x - 15, 120))
+    R(s, "R203", "49.9k", G(x - 15, 120), "d", "_ilim2", "GND", side="l")
+    r = R(s, "R205", "100k", G(x + 18, 102), "d", "+3V3", "_fault2")
+    s.wire(r[2], G(x + 18, 110))
+    s.wire(k["~{FAULT}"], G(x + 26, 110))
+    TP(s, "TP201", "FAULT_5V", G(x + 26, 110), "r", "_fault2")
+    C(s, "C206", "4.7u", G(x + 34, 116), "d", "_sens5", "GND", fp="C0603")
+    # 理想ダイオード: FET のソースがスイッチ側、ドレインがコネクタ側 (入力の Q101・U101 と同じ形)。FET は VGS ±20 V の品
+    # (LM74700 のゲートは ANODE より最大 13.9 V 高くなる。データシートは VGS 定格 15 V 以上を求める)
+    q = s.part("Transistor_FET:AO3400A", "Q201", "AO3404A", FP["SOT23"], G(x + 58, 118), {1: "_gate5", 2: "_sens5", 3: "+5V_SENS"},
+               rot=90, mirror="y", fields=((0, -6.8), (0, -5.3)))
+    u = s.part("Power_Management:LM74700", "U204", "LM74700QDBVRQ1", FP["SOT23-6"], G(x + 58, 134),
+               {"ANODE": "_sens5", "CATHODE": "+5V_SENS", "GATE": "_gate5", "VCAP": "_vcap5", "EN": "_sens5", "GND": "GND"})
+    s.wire(k["OUT"], q[2])
+    s.wire(u["GATE"], q[1])
+    s.wire(u["ANODE"], G(x + 52, 116))
+    s.wire(u["EN"], G(x + 40, 138), G(x + 40, 116), bend="hv")
+    c = C(s, "C209", "100n 50V", G(x + 46, 136), "l", "_vcap5", "_sens5", fp="C0603")
+    s.wire(u["VCAP"], c[1])
+    s.wire(u["CATHODE"], G(x + 64, 116))
+    s.wire(q[3], G(x + 88, 116))
+    s.port("+5V_SENS", "output", G(x + 88, 116), "r")
+    # コネクタ側のコンデンサは、12 V に触れても持つ耐圧の品
+    C(s, "C210", "100n 50V", G(x + 76, 116), "d", "+5V_SENS", "GND", fp="C0603")
+
+    s.text("外部用 3.3V: トラッキング LDO TLE4250-2G (+5V から、+3V3 と同じ電圧を出す。50 mA まで)。出力が GND や 12 V に触れても壊れない", G(20, 96), 2.2)
+    x = 236
+    k = s.part("hat:TLE4250-2G", "U203", "TLE4250-2G", FP["SOT23-5"], G(x, 114), {3: "+5V", 1: "+3V3", 2: "GND", 5: "GND", 4: "+3V3_EXT"})
+    row = lambda n: k[n].y / 127
+    s.wire(G(x - 34, row(3) - 6), G(x - 34, row(3)), k[3])
+    s.power("+5V", G(x - 34, row(3) - 6))
+    C(s, "C207", "100n", G(x - 26, row(3)), "d", "+5V", "GND")
+    s.wire(k[4], G(x + 40, row(4)))
+    s.port("+3V3_EXT", "output", G(x + 40, row(4)), "r")
+    # 出力のコンデンサは 1 µF 以上・ESR 3 Ω 以下 (データシート 4.2 節)。12 V に触れても持つ 25 V の品
+    C(s, "C208", "4.7u 25V", G(x + 28, row(4)), "d", "+3V3_EXT", "GND", fp="C0603")
     return s
 
 

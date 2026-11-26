@@ -13,7 +13,7 @@ def schematic():
                {1: "GND", 3: "GND", 12: "GND", 14: "GND", 32: "GND", 37: "GND", 41: "GND", 48: "GND", 55: "GND",
                 33: "+3V3", 34: "+3V3", "V_BCKP": "VBCKP", "V_USB": "V_USB", "VCC_RF": None,
                 "USB_DM": "USB_DM", "USB_DP": "USB_DP", "TXD/SPI_MISO": "ZED_P42", "RXD/SPI_MOSI": "ZED_P43",
-                "TXD2": "UART2_TXD", "RXD2": "ZED_RXD2", "SDA/~{SPI_CS}": "ZED_CS", "SCL/SPI_CLK": "ZED_CLK",
+                "TXD2": "ZED_TXD2", "RXD2": "ZED_RXD2", "SDA/~{SPI_CS}": "ZED_CS", "SCL/SPI_CLK": "ZED_CLK",
                 "EXTINT": "GNSS_EXTINT", "~{SAFEBOOT}": "_safeboot", "~{RESET}": "GNSS_RESET", "D_SEL": "_dsel",
                 "RF_IN": "RF", "TIMEPULSE": "GNSS_PPS", "ANT_OFF": None, "ANT_DETECT": None, "~{ANT_SHORT}": None,
                 "RTK_STAT": None, "GEOFENCE_STAT": None, "TX_READY": None},
@@ -101,33 +101,36 @@ def schematic():
     s.label("ZED_P43", G(82, 128))
     # ホストの UART RX: 既定は ZED の TXD2 (UART2)。切り替えると TXD (UART1)
     jp = s.part("Jumper:SolderJumper_3_Bridged12", "JP502", "UART_RX", FP["JP3"], G(60, 142),
-                {1: "UART2_TXD", 2: "GNSS_UART_RX", 3: "ZED_P42"}, rot=270, fields=((-7, -3.4), (-7, -1.9)))
+                {1: "ZED_TXD2", 2: "GNSS_UART_RX", 3: "ZED_P42"}, rot=270, fields=((-7, -3.4), (-7, -1.9)))
     s.wire(G(30, 142), jp[2])
     s.port("GNSS_UART_RX", "output", G(30, 142), "l")
     s.wire(jp[1], G(60, 136), G(76, 136))
-    s.label("UART2_TXD", G(62, 136))
+    s.label("ZED_TXD2", G(62, 136))
     s.wire(jp[3], G(60, 148), G(76, 148))
     s.label("ZED_P42", G(62, 148))
-    # ホストの UART TX: 既定は 1 kΩ を通して ZED の RXD2。切り替えると RXD (UART1)
+    # ホストの UART TX: 既定は 10 kΩ を通して ZED の RXD2。切り替えると RXD (UART1)
     jp = s.part("Jumper:SolderJumper_3_Bridged12", "JP503", "UART_TX", FP["JP3"], G(60, 164),
                 {1: "_htx", 2: "GNSS_UART_TX", 3: "ZED_P43"}, rot=270, fields=((-7, -3.4), (-7, -1.9)))
     s.wire(G(30, 164), jp[2])
     s.port("GNSS_UART_TX", "input", G(30, 164), "l")
-    r = R(s, "R516", "1k", G(66, 158), "r", "_htx", "ZED_RXD2")
+    r = R(s, "R516", "10k", G(66, 158), "r", "_htx", "ZED_RXD2")
     s.wire(jp[1], G(60, 158), r[1])
     s.wire(r[2], G(86, 158))
     s.label("ZED_RXD2", G(74, 158))
     s.wire(jp[3], G(60, 170), G(76, 170))
     s.label("ZED_P43", G(62, 170))
-    # メインコネクタの UART2: RXD は 100 Ω (外部の機器を優先)、TXD は直結
-    r = R(s, "R515", "100", G(60, 180), "r", "UART2_RXD", "ZED_RXD2")
+    # メインコネクタの UART2: どちらも直列 1 kΩ (5 V の機器や 12 V に触れたときの電流を抑える。2026-11-26)。
+    # RXD はホスト側が 10 kΩ なので、外部の機器が勝つ (前は 100 Ω と 1 kΩ。比は同じ)
+    r = R(s, "R515", "1k", G(60, 180), "r", "UART2_RXD", "ZED_RXD2")
     s.wire(G(30, 180), r[1])
     s.port("UART2_RXD", "input", G(30, 180), "l")
     s.wire(r[2], G(80, 180))
     s.label("ZED_RXD2", G(68, 180))
-    s.wire(G(30, 188), G(48, 188))
+    r = R(s, "R519", "1k", G(60, 188), "r", "UART2_TXD", "ZED_TXD2")
+    s.wire(G(30, 188), r[1])
     s.port("UART2_TXD", "output", G(30, 188), "l")
-    s.label("UART2_TXD", G(34, 188))
+    s.wire(r[2], G(80, 188))
+    s.label("ZED_TXD2", G(68, 188))
     # SPI の CS / CLK、EXTINT、RESET
     r = R(s, "R512", "33", G(150, 132), "r", "GNSS_SPI_CS", "ZED_CS")
     s.wire(G(112, 132), r[1])
