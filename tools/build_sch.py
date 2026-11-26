@@ -136,12 +136,12 @@ MOVED_PADS = {("J1", "32"), ("J1", "36"), ("J901", "10"), ("J901", "35")}
 PROTECT = {"R8", "R9"}
 NEW_REFS = PROTECT | {"R518", "R1015", "R1016", "R1025", "R1026"}
 CHANGED = {"C202"}
-# IMU の接続表 (データシート DocID031239 の表 2 のピン番号から書いた。回路図を作るスクリプトは見ない)
+# IMU の接続表 (データシート DocID031239 の表 2 と、OR ゲート 74LVC1G32 のデータシートの表 3 のピン番号から書いた。回路図を作るスクリプトは見ない)
 IMU_TABLE = [
-    ("IMU CS", "J1.36 U1101.12 R1101.2"), ("IMU INT1", "J1.32 U1101.4 R1103.1"),
-    ("ADC・SW SCLK", "U1101.13"), ("ADC・SW MOSI", "U1101.14"), ("ADC・SW MISO", "U1101.1"),
-    ("3V3", "U1101.5 U1101.8 R1101.1 C1101.1 C1102.1 C1103.1"),
-    ("GND", "U1101.2 U1101.3 U1101.6 U1101.7 R1103.2 C1101.2 C1102.2 C1103.2"),
+    ("IMU CS", "J1.36 U1101.12 R1101.2 U1102.2"), ("IMU INT1", "J1.32 U1101.4 R1103.1"),
+    ("ADC・SW SCLK", "U1102.1"), ("IMU SPC", "U1102.4 U1101.13"), ("ADC・SW MOSI", "U1101.14"), ("ADC・SW MISO", "U1101.1"),
+    ("3V3", "U1101.5 U1101.8 R1101.1 C1101.1 C1102.1 C1103.1 C1104.1 U1102.5"),
+    ("GND", "U1101.2 U1101.3 U1101.6 U1101.7 R1103.2 C1101.2 C1102.2 C1103.2 C1104.2 U1102.3"),
 ]
 
 # ADC の接続表 (tools/check_netlist.py の表の U601 の行の代わり)。IC のピン番号は ADS8688A のデータシート (SBAS680) の
@@ -261,7 +261,7 @@ def main():
     print(f"照合 2 (意図とネットリスト): {len(p2)} 件")
     for l in p2[:30]:
         print("   ", l)
-    partial = len(comps) < 231
+    partial = len(comps) < 233
     if REF_SCH and Path(REF_SCH).exists():
         p3 = check_same_as_old(comps, pad_net, only=set(comps) if partial else None)
         print(f"照合 3 ({REF_SCH} と同じか{'、できた分だけ' if partial else ''}): {len(p3)} 件")

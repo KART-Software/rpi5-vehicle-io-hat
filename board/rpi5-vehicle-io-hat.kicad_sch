@@ -2878,7 +2878,7 @@
 		)
 		(uuid "537eae33-5ab2-5794-9d0b-1b3df5d32cae")
 	)
-	(label "MSPI_SCLK"
+	(label "MSPI_MISO"
 		(at 26.67 228.60 0)
 		(effects
 			(font
@@ -2888,7 +2888,7 @@
 		)
 		(uuid "3a8f30be-57ce-5386-9da9-ee7889a30544")
 	)
-	(label "MSPI_MISO"
+	(label "MSPI_SCLK"
 		(at 26.67 231.14 0)
 		(effects
 			(font
@@ -4718,9 +4718,9 @@
 				(justify left)
 			)
 		)
-		(pin "MSPI_SCLK" input
+		(pin "MSPI_MISO" output
 			(at 38.10 228.60 180)
-			(uuid "9ef14122-95bf-571c-9568-64d8d8259645")
+			(uuid "e95160cc-bae0-5259-9efb-4d81dd486541")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4728,9 +4728,9 @@
 				(justify left)
 			)
 		)
-		(pin "MSPI_MISO" output
+		(pin "MSPI_SCLK" input
 			(at 38.10 231.14 180)
-			(uuid "e95160cc-bae0-5259-9efb-4d81dd486541")
+			(uuid "9ef14122-95bf-571c-9568-64d8d8259645")
 			(effects
 				(font
 					(size 1.27 1.27)
