@@ -1461,7 +1461,7 @@
 				)
 			)
 		)
-		(property "Value" "470n"
+		(property "Value" "100n"
 			(at 66.47 88.73 0)
 			(show_name no)
 			(do_not_autoplace no)

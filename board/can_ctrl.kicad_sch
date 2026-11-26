@@ -1543,6 +1543,164 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 175.26 77.47 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "26b5a97f-1169-5c84-8a9f-00bb74ba14b4")
+		(property "Reference" "R1015"
+			(at 180.44 76.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 179.91 78.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 175.26 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 175.26 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 175.26 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e63ff7fb-77ba-59af-b2e3-015816667cf8")
+		)
+		(pin "2"
+			(uuid "070bad5b-6ee5-516e-a586-3d9dc18d865e")
+		)
+		(instances
+			(project "rpi5-vehicle-io-hat"
+				(path "/eff86738-6847-5d3d-864f-48b09387efcc/c3533224-e284-5385-95f3-5d5fa45ca80c"
+					(reference "R1015")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 185.42 80.01 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7b2b4781-84b6-50a7-9230-7ae93cb63ae3")
+		(property "Reference" "R1016"
+			(at 190.59 78.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 190.07 81.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 185.42 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 185.42 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 185.42 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1bab9455-0c33-534f-9615-a09a91bece49")
+		)
+		(pin "2"
+			(uuid "6626fb3b-7a27-558a-bc00-bc9c184b84f8")
+		)
+		(instances
+			(project "rpi5-vehicle-io-hat"
+				(path "/eff86738-6847-5d3d-864f-48b09387efcc/c3533224-e284-5385-95f3-5d5fa45ca80c"
+					(reference "R1016")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 144.78 46.99 0)
 		(unit 1)
@@ -2050,6 +2208,164 @@
 			(project "rpi5-vehicle-io-hat"
 				(path "/eff86738-6847-5d3d-864f-48b09387efcc/c3533224-e284-5385-95f3-5d5fa45ca80c"
 					(reference "R1022")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 175.26 146.05 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "97fe3b5f-83ee-5c14-85e9-a7a1fff13de7")
+		(property "Reference" "R1025"
+			(at 180.44 144.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 179.91 147.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 175.26 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 175.26 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 175.26 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c6b38c81-b5fc-5a9d-a387-282bcc9dc76f")
+		)
+		(pin "2"
+			(uuid "6e51dfba-5511-5848-a7a7-3e7a91cd42ce")
+		)
+		(instances
+			(project "rpi5-vehicle-io-hat"
+				(path "/eff86738-6847-5d3d-864f-48b09387efcc/c3533224-e284-5385-95f3-5d5fa45ca80c"
+					(reference "R1025")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 185.42 148.59 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "98c45adc-60b3-5d36-836f-9819c7970c10")
+		(property "Reference" "R1026"
+			(at 190.59 147.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 190.07 149.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 185.42 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 185.42 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 185.42 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "dd74f826-776b-515d-bec5-1bed20e24816")
+		)
+		(pin "2"
+			(uuid "9194984f-cd35-5155-94e4-ad08baf301cf")
+		)
+		(instances
+			(project "rpi5-vehicle-io-hat"
+				(path "/eff86738-6847-5d3d-864f-48b09387efcc/c3533224-e284-5385-95f3-5d5fa45ca80c"
+					(reference "R1026")
 					(unit 1)
 				)
 			)
@@ -2918,7 +3234,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 144.78 50.80 0)
+		(at 175.26 81.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2928,6 +3244,160 @@
 		(dnp no)
 		(uuid "313470d0-4e0f-5ea6-9df1-1abbf73beff0")
 		(property "Reference" "#PWR1008"
+			(at 175.26 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 175.26 85.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 175.26 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 175.26 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 175.26 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "054c6d21-91b9-5008-b132-5f23527d528d")
+		)
+		(instances
+			(project "rpi5-vehicle-io-hat"
+				(path "/eff86738-6847-5d3d-864f-48b09387efcc/c3533224-e284-5385-95f3-5d5fa45ca80c"
+					(reference "#PWR1008")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 185.42 83.82 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cae2070f-7adc-5476-8253-ad193736c1ed")
+		(property "Reference" "#PWR1009"
+			(at 185.42 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 185.42 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 185.42 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 185.42 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 185.42 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "25d43d51-a771-51b9-a3e7-731b7a629388")
+		)
+		(instances
+			(project "rpi5-vehicle-io-hat"
+				(path "/eff86738-6847-5d3d-864f-48b09387efcc/c3533224-e284-5385-95f3-5d5fa45ca80c"
+					(reference "#PWR1009")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 144.78 50.80 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1e80f213-7dcf-5db9-9cba-21c24beac8e4")
+		(property "Reference" "#PWR1010"
 			(at 144.78 50.80 0)
 			(hide yes)
 			(show_name no)
@@ -2982,12 +3452,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "054c6d21-91b9-5008-b132-5f23527d528d")
+			(uuid "39ea6d4b-f683-580b-b238-1118ffd60a22")
 		)
 		(instances
 			(project "rpi5-vehicle-io-hat"
 				(path "/eff86738-6847-5d3d-864f-48b09387efcc/c3533224-e284-5385-95f3-5d5fa45ca80c"
-					(reference "#PWR1008")
+					(reference "#PWR1010")
 					(unit 1)
 				)
 			)
@@ -3003,8 +3473,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "cae2070f-7adc-5476-8253-ad193736c1ed")
-		(property "Reference" "#PWR1009"
+		(uuid "ee6f7543-4695-5816-9653-a20df5d260db")
+		(property "Reference" "#PWR1011"
 			(at 132.08 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -3059,12 +3529,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "25d43d51-a771-51b9-a3e7-731b7a629388")
+			(uuid "70fa9d25-cdc6-5cef-885f-0a2563a50968")
 		)
 		(instances
 			(project "rpi5-vehicle-io-hat"
 				(path "/eff86738-6847-5d3d-864f-48b09387efcc/c3533224-e284-5385-95f3-5d5fa45ca80c"
-					(reference "#PWR1009")
+					(reference "#PWR1011")
 					(unit 1)
 				)
 			)
@@ -3080,8 +3550,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1e80f213-7dcf-5db9-9cba-21c24beac8e4")
-		(property "Reference" "#PWR1010"
+		(uuid "3cde83ab-6d2d-5983-80f8-eafc329d8702")
+		(property "Reference" "#PWR1012"
 			(at 134.62 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -3136,12 +3606,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "39ea6d4b-f683-580b-b238-1118ffd60a22")
+			(uuid "8b2b5df9-78bf-545f-a0a9-ae44065a09fd")
 		)
 		(instances
 			(project "rpi5-vehicle-io-hat"
 				(path "/eff86738-6847-5d3d-864f-48b09387efcc/c3533224-e284-5385-95f3-5d5fa45ca80c"
-					(reference "#PWR1010")
+					(reference "#PWR1012")
 					(unit 1)
 				)
 			)
@@ -3157,8 +3627,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ee6f7543-4695-5816-9653-a20df5d260db")
-		(property "Reference" "#PWR1011"
+		(uuid "63a0d70a-3d2f-5c40-b5c0-78cf3da31d88")
+		(property "Reference" "#PWR1013"
 			(at 71.12 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -3213,12 +3683,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "70fa9d25-cdc6-5cef-885f-0a2563a50968")
+			(uuid "878609d9-d783-5f1f-bc74-60298bd4ce53")
 		)
 		(instances
 			(project "rpi5-vehicle-io-hat"
 				(path "/eff86738-6847-5d3d-864f-48b09387efcc/c3533224-e284-5385-95f3-5d5fa45ca80c"
-					(reference "#PWR1011")
+					(reference "#PWR1013")
 					(unit 1)
 				)
 			)
@@ -3234,8 +3704,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "3cde83ab-6d2d-5983-80f8-eafc329d8702")
-		(property "Reference" "#PWR1012"
+		(uuid "444aaac7-856f-5ad0-bdc9-809690a68a61")
+		(property "Reference" "#PWR1014"
 			(at 190.50 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -3290,12 +3760,166 @@
 			)
 		)
 		(pin "1"
-			(uuid "8b2b5df9-78bf-545f-a0a9-ae44065a09fd")
+			(uuid "19961f35-bbd0-5953-a068-1b63c64dd60b")
 		)
 		(instances
 			(project "rpi5-vehicle-io-hat"
 				(path "/eff86738-6847-5d3d-864f-48b09387efcc/c3533224-e284-5385-95f3-5d5fa45ca80c"
-					(reference "#PWR1012")
+					(reference "#PWR1014")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 175.26 149.86 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4f71dd2f-866e-59de-bfa0-f4cc4caa337f")
+		(property "Reference" "#PWR1015"
+			(at 175.26 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 175.26 153.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 175.26 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 175.26 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 175.26 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a71b47aa-38e7-519f-9943-cde189d8b23d")
+		)
+		(instances
+			(project "rpi5-vehicle-io-hat"
+				(path "/eff86738-6847-5d3d-864f-48b09387efcc/c3533224-e284-5385-95f3-5d5fa45ca80c"
+					(reference "#PWR1015")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 185.42 152.40 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "82b61d9a-b25e-5594-ad6e-a1520cd17cb5")
+		(property "Reference" "#PWR1016"
+			(at 185.42 152.40 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 185.42 156.21 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 185.42 152.40 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 185.42 152.40 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 185.42 152.40 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "20ff9ad3-e77a-580e-8cc3-331a4c298e9a")
+		)
+		(instances
+			(project "rpi5-vehicle-io-hat"
+				(path "/eff86738-6847-5d3d-864f-48b09387efcc/c3533224-e284-5385-95f3-5d5fa45ca80c"
+					(reference "#PWR1016")
 					(unit 1)
 				)
 			)
@@ -3311,8 +3935,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "63a0d70a-3d2f-5c40-b5c0-78cf3da31d88")
-		(property "Reference" "#PWR1013"
+		(uuid "f8fa536c-6309-5f8b-acf0-e33ab4c80579")
+		(property "Reference" "#PWR1017"
 			(at 144.78 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -3367,12 +3991,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "878609d9-d783-5f1f-bc74-60298bd4ce53")
+			(uuid "fdb8197d-40fc-52bc-a04b-3ce7162af5f9")
 		)
 		(instances
 			(project "rpi5-vehicle-io-hat"
 				(path "/eff86738-6847-5d3d-864f-48b09387efcc/c3533224-e284-5385-95f3-5d5fa45ca80c"
-					(reference "#PWR1013")
+					(reference "#PWR1017")
 					(unit 1)
 				)
 			)
@@ -3388,8 +4012,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "444aaac7-856f-5ad0-bdc9-809690a68a61")
-		(property "Reference" "#PWR1014"
+		(uuid "12bfea3e-a65c-5629-aed0-890c91d87341")
+		(property "Reference" "#PWR1018"
 			(at 241.30 76.20 0)
 			(hide yes)
 			(show_name no)
@@ -3444,12 +4068,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "19961f35-bbd0-5953-a068-1b63c64dd60b")
+			(uuid "57c368f2-0061-52c8-bbe6-a67284a7d266")
 		)
 		(instances
 			(project "rpi5-vehicle-io-hat"
 				(path "/eff86738-6847-5d3d-864f-48b09387efcc/c3533224-e284-5385-95f3-5d5fa45ca80c"
-					(reference "#PWR1014")
+					(reference "#PWR1018")
 					(unit 1)
 				)
 			)
@@ -3465,8 +4089,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "4f71dd2f-866e-59de-bfa0-f4cc4caa337f")
-		(property "Reference" "#PWR1015"
+		(uuid "0e0b2d43-9af3-5e96-8d73-2a9bf4775db1")
+		(property "Reference" "#PWR1019"
 			(at 251.46 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -3521,12 +4145,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a71b47aa-38e7-519f-9943-cde189d8b23d")
+			(uuid "a4ca3af1-e362-5d24-b6ec-129c1a64319b")
 		)
 		(instances
 			(project "rpi5-vehicle-io-hat"
 				(path "/eff86738-6847-5d3d-864f-48b09387efcc/c3533224-e284-5385-95f3-5d5fa45ca80c"
-					(reference "#PWR1015")
+					(reference "#PWR1019")
 					(unit 1)
 				)
 			)
@@ -3542,8 +4166,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "82b61d9a-b25e-5594-ad6e-a1520cd17cb5")
-		(property "Reference" "#PWR1016"
+		(uuid "8193c054-658b-543b-ab0c-37c7f73dd938")
+		(property "Reference" "#PWR1020"
 			(at 238.76 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -3598,12 +4222,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "20ff9ad3-e77a-580e-8cc3-331a4c298e9a")
+			(uuid "a1cd625e-379e-5196-b682-b4120d76008e")
 		)
 		(instances
 			(project "rpi5-vehicle-io-hat"
 				(path "/eff86738-6847-5d3d-864f-48b09387efcc/c3533224-e284-5385-95f3-5d5fa45ca80c"
-					(reference "#PWR1016")
+					(reference "#PWR1020")
 					(unit 1)
 				)
 			)
@@ -3619,8 +4243,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "f8fa536c-6309-5f8b-acf0-e33ab4c80579")
-		(property "Reference" "#PWR1017"
+		(uuid "6c52cfd1-050b-5ac0-aa79-444741e0dd35")
+		(property "Reference" "#PWR1021"
 			(at 264.16 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -3675,12 +4299,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "fdb8197d-40fc-52bc-a04b-3ce7162af5f9")
+			(uuid "b9326d84-5b8d-54e4-bdfc-2167772d270a")
 		)
 		(instances
 			(project "rpi5-vehicle-io-hat"
 				(path "/eff86738-6847-5d3d-864f-48b09387efcc/c3533224-e284-5385-95f3-5d5fa45ca80c"
-					(reference "#PWR1017")
+					(reference "#PWR1021")
 					(unit 1)
 				)
 			)
@@ -3798,6 +4422,28 @@
 	)
 	(wire
 		(pts
+			(xy 149.86 73.66)
+			(xy 175.26 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "613c202c-d54a-5fb5-81fc-a2f38d623dc5")
+	)
+	(wire
+		(pts
+			(xy 149.86 76.20)
+			(xy 185.42 76.20)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "15fb658b-95bf-5cf3-ae89-679005a2684b")
+	)
+	(wire
+		(pts
 			(xy 132.08 48.26)
 			(xy 132.08 40.64)
 		)
@@ -3805,7 +4451,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "613c202c-d54a-5fb5-81fc-a2f38d623dc5")
+		(uuid "d3b6de34-0646-5f01-8e91-da7cd78280ce")
 	)
 	(wire
 		(pts
@@ -3816,7 +4462,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "15fb658b-95bf-5cf3-ae89-679005a2684b")
+		(uuid "4bfcb0c3-0cbc-5057-962a-19de9c011f73")
 	)
 	(wire
 		(pts
@@ -3827,7 +4473,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d3b6de34-0646-5f01-8e91-da7cd78280ce")
+		(uuid "3d7f4141-dad8-5fd6-aae7-3b38cfc1c702")
 	)
 	(wire
 		(pts
@@ -3838,7 +4484,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4bfcb0c3-0cbc-5057-962a-19de9c011f73")
+		(uuid "bff449ff-bd92-51e9-8234-222cbb28dcc8")
 	)
 	(wire
 		(pts
@@ -3849,7 +4495,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3d7f4141-dad8-5fd6-aae7-3b38cfc1c702")
+		(uuid "9c6d7100-867d-59bd-98be-604035cf6102")
 	)
 	(wire
 		(pts
@@ -3860,7 +4506,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bff449ff-bd92-51e9-8234-222cbb28dcc8")
+		(uuid "72b63514-cf20-578b-ac58-df48846be565")
 	)
 	(wire
 		(pts
@@ -3871,7 +4517,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9c6d7100-867d-59bd-98be-604035cf6102")
+		(uuid "15201ddf-b23e-5d1e-9244-c73b2eb09ea0")
 	)
 	(wire
 		(pts
@@ -3882,7 +4528,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "72b63514-cf20-578b-ac58-df48846be565")
+		(uuid "39db5835-5944-57d9-a8d8-4124accc4935")
 	)
 	(wire
 		(pts
@@ -3893,7 +4539,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "15201ddf-b23e-5d1e-9244-c73b2eb09ea0")
+		(uuid "b8cc04ce-dfd5-585d-a7dc-6aedb61f08c4")
 	)
 	(wire
 		(pts
@@ -3904,7 +4550,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "39db5835-5944-57d9-a8d8-4124accc4935")
+		(uuid "0f67d0d2-c088-52b5-8b61-b29d16281b4f")
 	)
 	(wire
 		(pts
@@ -3915,7 +4561,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b8cc04ce-dfd5-585d-a7dc-6aedb61f08c4")
+		(uuid "3d38b290-9a75-5ae6-8712-7c2e479501ba")
 	)
 	(wire
 		(pts
@@ -3926,7 +4572,29 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0f67d0d2-c088-52b5-8b61-b29d16281b4f")
+		(uuid "1b3394b2-b56e-5870-8b74-82709771a2ed")
+	)
+	(wire
+		(pts
+			(xy 149.86 142.24)
+			(xy 175.26 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ad31fde4-783b-5be2-a276-91a1ecf3ee4b")
+	)
+	(wire
+		(pts
+			(xy 149.86 144.78)
+			(xy 185.42 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5d890f17-dff1-555f-95c4-d2892716c426")
 	)
 	(wire
 		(pts
@@ -3937,7 +4605,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3d38b290-9a75-5ae6-8712-7c2e479501ba")
+		(uuid "abd6aca6-175e-5c59-b42f-693584d6acda")
 	)
 	(wire
 		(pts
@@ -3948,7 +4616,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1b3394b2-b56e-5870-8b74-82709771a2ed")
+		(uuid "f5dd16cb-7488-57c6-98ff-dae551010c05")
 	)
 	(wire
 		(pts
@@ -3959,7 +4627,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ad31fde4-783b-5be2-a276-91a1ecf3ee4b")
+		(uuid "d90736a1-19a3-5285-8789-85f4d3805aac")
 	)
 	(wire
 		(pts
@@ -3970,7 +4638,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5d890f17-dff1-555f-95c4-d2892716c426")
+		(uuid "7a8c96cf-1e3e-534d-887f-13502d631e61")
 	)
 	(wire
 		(pts
@@ -3981,7 +4649,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "abd6aca6-175e-5c59-b42f-693584d6acda")
+		(uuid "a7814e08-f79d-5c0a-950b-004cb70d834a")
 	)
 	(wire
 		(pts
@@ -3992,7 +4660,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f5dd16cb-7488-57c6-98ff-dae551010c05")
+		(uuid "2ef9b357-bc26-5cc6-8b3c-26e9920158bd")
 	)
 	(wire
 		(pts
@@ -4003,7 +4671,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d90736a1-19a3-5285-8789-85f4d3805aac")
+		(uuid "2e45fb4e-98a6-5751-9eb4-ccf23a20ba26")
 	)
 	(junction
 		(at 71.12 58.42)
@@ -4056,28 +4724,12 @@
 		(uuid "4b41bdb6-643d-5d93-89d4-8b87018f5fef")
 	)
 	(no_connect
-		(at 149.86 76.20)
+		(at 149.86 139.70)
 		(uuid "e8b27b0b-8914-577b-af22-091c577d533d")
 	)
 	(no_connect
-		(at 149.86 73.66)
-		(uuid "1bd85426-6fd0-5891-b7b4-8f04c4c77aef")
-	)
-	(no_connect
-		(at 149.86 139.70)
-		(uuid "2d59db43-2876-5865-9593-8ab7af63d9e4")
-	)
-	(no_connect
 		(at 114.30 149.86)
-		(uuid "278e066e-44c9-52b0-8622-a17de908ecbd")
-	)
-	(no_connect
-		(at 149.86 144.78)
-		(uuid "77421e74-06d5-51f9-a25f-012604a64df3")
-	)
-	(no_connect
-		(at 149.86 142.24)
-		(uuid "dbeb5793-1ed2-50be-8d9b-911da0eefafb")
+		(uuid "1bd85426-6fd0-5891-b7b4-8f04c4c77aef")
 	)
 	(label "CLK_40M"
 		(at 81.28 78.74 0)
@@ -4263,7 +4915,7 @@
 		)
 		(uuid "38f87109-3be5-5e2a-ab90-04b0c1eebe5c")
 	)
-	(text "CAN コントローラ: MCP2518FD ×2 (SPI1)。40 MHz の発振器 1 個を 33 Ω で分けて 2 個に配る。CS と INT は 10 kΩ でプルアップ"
+	(text "CAN コントローラ: MCP2518FD ×2 (SPI1)。40 MHz の発振器 1 個を 33 Ω で分けて 2 個に配る。CS と INT は 10 kΩ でプルアップ。空きの GPIO は 100 kΩ で GND へ"
 		(exclude_from_sim no)
 		(at 25.40 17.78 0)
 		(effects

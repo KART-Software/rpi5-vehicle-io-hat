@@ -118,7 +118,7 @@ def schematic():
     s.wire(u[4], u[4].r(4))
     s.power("GND", u[4].r(4), "r")
     yr = u[6].y
-    for ref, value, x, key, fp in (("C608", "1u", 150, 7, "C0402"), ("C609", "22u", 158, 7, "C0805"), ("C607", "10u", 166, 5, "C0603")):
+    for ref, value, x, key, fp in (("C608", "1u", 150, 7, "C0402"), ("C609", "22u", 158, 7, "C0805"), ("C607", "22u", 166, 5, "C0805")):
         c = C(s, ref, value, Pt(G(x, 0).x, u[key].y), "d", "_refcap" if key == 7 else "_refio", "GND", fp=fp)
         s.wire(c[2], Pt(c[2].x, yr))
     s.wire(u[7], Pt(G(158, 0).x, u[7].y))

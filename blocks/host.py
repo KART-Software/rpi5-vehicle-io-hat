@@ -4,7 +4,7 @@ from common import C, G, R, TP
 from sch import Sheet
 
 J1 = {
-    1: "+3V3_PI", 2: "+5V", 3: "GPIO2", 4: "+5V", 5: "GPIO3", 6: "GND", 7: "GNSS_SPI_CS", 8: "GNSS_UART_TX", 9: "GND",
+    1: "+3V3_PI", 2: "+5V", 3: "HDR_GPIO2", 4: "+5V", 5: "HDR_GPIO3", 6: "GND", 7: "GNSS_SPI_CS", 8: "GNSS_UART_TX", 9: "GND",
     10: "GNSS_UART_RX", 11: "CAN2_CS", 12: "CAN1_CS", 13: "GNSS_RESET", 14: "GND", 15: "GNSS_EXTINT", 16: "GNSS_PPS",
     17: None,                                     # Pi の 3.3 V (2 本目)。つながない
     18: "CAN2_INT", 19: "HDR_MSPI_MOSI", 20: "GND", 21: "MSPI_MISO", 22: "CAN1_INT", 23: "HDR_MSPI_SCLK", 24: "HDR_ADC_CS",
@@ -13,7 +13,7 @@ J1 = {
     39: "GND", 40: "CAN_SPI_SCK",
 }
 # このシートの中だけで使うネット (ヘッダのピンにはラベルが付く)
-LOCAL = {"+3V3_PI", "HDR_MSPI_MOSI", "HDR_MSPI_SCLK", "HDR_ADC_CS", "HDR_SW_CS", "ID_SD", "ID_SC"}
+LOCAL = {"+3V3_PI", "HDR_MSPI_MOSI", "HDR_MSPI_SCLK", "HDR_ADC_CS", "HDR_SW_CS", "ID_SD", "ID_SC", "HDR_GPIO2", "HDR_GPIO3"}
 # ホストから見た向き
 OUTPUTS = {"GNSS_SPI_CS", "GNSS_UART_TX", "CAN1_CS", "CAN2_CS", "GNSS_RESET", "GNSS_EXTINT", "GNSS_SPI_CLK", "GNSS_SPI_MOSI",
            "CAN_SPI_MOSI", "CAN_SPI_SCK", "IMU_CS"}
@@ -45,6 +45,17 @@ def schematic():
         s.label(a, G(215, y))
         s.wire(r[2], G(250, y))
         s.port(b, "output", G(250, y), "r")
+
+    # メインコネクタへ出る GPIO2・GPIO3 (I2C1) の保護の直列抵抗。Pi 側のプルアップは 1.8 kΩ なので、
+    # 外の機器が Low に引いたときに 0.68 V (3.3 V × 470 / 2270) で収まる 470 Ω にする (1 kΩ だと 1.18 V で I2C の Low にならない)
+    s.text("メインコネクタへ出る GPIO2・GPIO3 の保護の直列抵抗 (ハーネスから入る電流を抑える)", G(214, 96), 1.8)
+    for i, (ref, a, b) in enumerate((("R8", "HDR_GPIO2", "GPIO2"), ("R9", "HDR_GPIO3", "GPIO3"))):
+        y = 106 + 8 * i
+        r = R(s, ref, "470", G(232, y), "r", a, b)
+        s.wire(G(214, y), r[1])
+        s.label(a, G(215, y))
+        s.wire(r[2], G(250, y))
+        s.port(b, "bidirectional", G(250, y), "r")
 
     # HAT の ID EEPROM (Pi の 3.3 V で動かす。ID_SD・ID_SC は Pi が起動時に読む専用の I2C)
     s.text("HAT の ID EEPROM: CAT24C32 (アドレス 0x50)。Pi の 1 番ピンの 3.3 V で動かす。WP は 1 kΩ で上げてテストパッドに出す", G(30, 46), 1.8)

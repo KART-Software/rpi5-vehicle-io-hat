@@ -8,12 +8,12 @@ DFN = "Package_DFN_QFN:DFN-14-1EP_3x4.5mm_P0.65mm_EP1.65x4.25mm"
 
 def schematic():
     s = Sheet("can_ctrl", "CAN コントローラ: MCP2518FD ×2 と 40 MHz の発振器", 10)
-    s.text("CAN コントローラ: MCP2518FD ×2 (SPI1)。40 MHz の発振器 1 個を 33 Ω で分けて 2 個に配る。CS と INT は 10 kΩ でプルアップ", G(20, 14), 2.0)
+    s.text("CAN コントローラ: MCP2518FD ×2 (SPI1)。40 MHz の発振器 1 個を 33 Ω で分けて 2 個に配る。CS と INT は 10 kΩ でプルアップ。空きの GPIO は 100 kΩ で GND へ", G(20, 14), 2.0)
     for i, y in ((1, 54), (2, 108)):
         cs, intn, sdo, osc = f"CAN{i}_CS", f"CAN{i}_INT", f"_sdo{i}", f"_osc{i}"
         u = s.part("hat:MCP2518FD_QBB", f"U100{i}", "MCP2518FDT-E/QBB", DFN, G(104, y),
                    {"TXCAN": f"CAN{i}_TXD", "RXCAN": f"CAN{i}_RXD", "CLKO/SOF": None, "~{INT}": intn, "OSC2": None, "OSC1": osc,
-                    "VSS": "GND", "GPIO1": None, "GPIO0/XSTBY": None, "SCK": "CAN_SPI_SCK", "SDI": "CAN_SPI_MOSI", "SDO": sdo,
+                    "VSS": "GND", "GPIO1": f"_gp1{i}", "GPIO0/XSTBY": f"_gp0{i}", "SCK": "CAN_SPI_SCK", "SDI": "CAN_SPI_MOSI", "SDO": sdo,
                     "~{CS}": cs, "VDD": "+3V3", "EP": "GND"})
         row = lambda name: u[name].y / 127
         # SPI (左)
@@ -41,6 +41,11 @@ def schematic():
         s.port(f"CAN{i}_TXD", "output", G(164, row("TXCAN")), "r")
         s.wire(u["RXCAN"], G(164, row("RXCAN")))
         s.port(f"CAN{i}_RXD", "input", G(164, row("RXCAN")), "r")
+        # 使わない GPIO0・GPIO1 は、リセット後は入力なので 100 kΩ で GND へ (浮かせない。2026-11-26)
+        for k, (name, ref) in enumerate((("GPIO0/XSTBY", f"R10{i}5"), ("GPIO1", f"R10{i}6"))):
+            x = 138 + 8 * k
+            s.wire(u[name], G(x, row(name)))
+            R(s, ref, "100k", G(x, row(name)), "d", f"_gp{k}{i}", "GND")
         # 電源
         s.wire(u["VDD"], G(104, y - 22))
         s.power("+3V3", G(104, y - 22))

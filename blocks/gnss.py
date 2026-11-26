@@ -145,6 +145,8 @@ def schematic():
     s.port("GNSS_EXTINT", "input", G(112, 138), "l")
     s.wire(G(112, 144), z["~{RESET}"])
     s.port("GNSS_RESET", "input", G(112, 144), "l")
+    # RESET のプルアップ: Pi の GPIO27 は起動時にプルダウンなので、ZED の内蔵プルアップ (7〜13 kΩ) だけに頼らない (2026-11-26)
+    R(s, "R518", "10k", G(130, 144), "d", "GNSS_RESET", "+3V3", side="l")
     s.wire(z["~{SAFEBOOT}"], G(176, 142))
     TP(s, "TP501", "SAFEBOOT", G(176, 142), "l", "_safeboot", fields=((-9, 0), (-9, 0)), hide_value=True)
     jp = JP(s, "JP501", "D_SEL", G(180, 146), "l", "_dsel", "GND", side="d")

@@ -6,7 +6,7 @@ Raspberry Pi 5 の 40 ピンヘッダ (2.54 mm ピッチ) と HAT 上の回路�
 
 出典:
 - SPI3 が GPIO5〜7 (CS は GPIO4)、SPI1 が GPIO19〜21、SPI0 が GPIO9〜11、UART0 が GPIO14/15 であること: `raspberrypi/linux` rpi-6.6.y の `rp1.dtsi` と `spi3-1cs-pi5-overlay.dts`
-- 各 SPI の MISO / MOSI / SCLK の割り当て: RP1 ペリフェラルのデータシート (機能選択表)。SPI3 の MOSI = GPIO6、MISO = GPIO5 は、SPI0・SPI1 と同じ並びからの推定
+- 各 SPI の MISO / MOSI / SCLK の割り当て: RP1 ペリフェラルのデータシート (機能選択表、表 4)。SPI3 は GPIO4 = CSn[0]、GPIO5 = SIO[1] (MISO)、GPIO6 = SIO[0] (MOSI)、GPIO7 = SCLK。2026-11-26 のレビューで表とカーネル (`rp1_spi3_gpio5`) を読んで確かめた
 
 ## 全ピン
 
@@ -14,9 +14,9 @@ Raspberry Pi 5 の 40 ピンヘッダ (2.54 mm ピッチ) と HAT 上の回路�
 |---|---|---|
 | 1 | 3.3V | ID EEPROM の電源のみ |
 | 2 | 5V | 5V 降圧出力 (Pi へ給電) |
-| 3 | GPIO2 (SDA1) | 余り (メインコネクタ) |
+| 3 | GPIO2 (SDA1) | 余り (直列 470 Ω を通ってメインコネクタの 9 番) |
 | 4 | 5V | 5V 降圧出力 (Pi へ給電) |
-| 5 | GPIO3 (SCL1) | 余り (メインコネクタ) |
+| 5 | GPIO3 (SCL1) | 余り (直列 470 Ω を通ってメインコネクタの 34 番) |
 | 6 | GND | GND |
 | 7 | GPIO4 (SPI3 CE0) | GNSS CS |
 | 8 | GPIO14 (TXD0) | GNSS RXD2 (JP3 で RXD1 に切替) |
@@ -24,7 +24,7 @@ Raspberry Pi 5 の 40 ピンヘッダ (2.54 mm ピッチ) と HAT 上の回路�
 | 10 | GPIO15 (RXD0) | GNSS TXD2 (JP2 で TXD1 に切替) |
 | 11 | GPIO17 (SPI1 CE1) | CAN1 CS |
 | 12 | GPIO18 (SPI1 CE0) | CAN0 CS |
-| 13 | GPIO27 | GNSS RESET |
+| 13 | GPIO27 | GNSS RESET (HAT 側に 10 kΩ のプルアップ) |
 | 14 | GND | GND |
 | 15 | GPIO22 | GNSS EXTINT |
 | 16 | GPIO23 | GNSS TIMEPULSE (PPS) |

@@ -131,6 +131,11 @@ def check_intent(pro, comps, pad_net):
 ADC_REF = re.compile(r"^(U|C|R|RN|TP|FB)(6|11)\d\d$")
 # IMU に割り当てたので、つなぎ先が変わったパッド (古い版では J1 の 32・36 番がメインコネクタの 10・35 番へ出ていた)
 MOVED_PADS = {("J1", "32"), ("J1", "36"), ("J901", "10"), ("J901", "35")}
+# レビューで足した部品 (2026-11-26): GPIO2・GPIO3 の保護の直列抵抗 (両端を同じ信号とみなす)、ZED の RESET のプルアップ、
+# MCP2518FD の空きの GPIO のプルダウン。値を変えた部品: LDO の NR のコンデンサ
+PROTECT = {"R8", "R9"}
+NEW_REFS = PROTECT | {"R518", "R1015", "R1016", "R1025", "R1026"}
+CHANGED = {"C202"}
 # IMU の接続表 (データシート DocID031239 の表 2 のピン番号から書いた。回路図を作るスクリプトは見ない)
 IMU_TABLE = [
     ("IMU CS", "J1.36 U1101.12 R1101.2"), ("IMU INT1", "J1.32 U1101.4 R1103.1"),
@@ -176,19 +181,23 @@ def check_same_as_old(comps, pad_net, only=None):
     old_comps, old_pads = kicad_netlist(Path(REF_SCH))
     problems = []
     refs = set(only) if only else set(old_comps) | set(comps)
-    refs = {r for r in refs if not ADC_REF.match(r)}
+    refs = {r for r in refs if not ADC_REF.match(r) and r not in NEW_REFS}
     for ref in sorted(refs):
         a, b = old_comps.get(ref), comps.get(ref)
         if not a or not b:
             problems.append(f"{ref}: {'新しい回路図に無い' if a else '今の回路図に無い'}")
-        elif (a["value"], a["footprint"]) != (b["value"], b["footprint"]):
+        elif (a["value"], a["footprint"]) != (b["value"], b["footprint"]) and ref not in CHANGED:
             problems.append(f"{ref}: 値かフットプリントが違う {a['value']} {a['footprint']} / {b['value']} {b['footprint']}")
 
     def groups(pads):
+        alias = {}          # 足した直列抵抗の 2 番ピンのネット → 1 番ピンのネット (古い版では 1 本の線)
+        for ref in PROTECT:
+            if (ref, "1") in pads and (ref, "2") in pads:
+                alias[pads[(ref, "2")]] = pads[(ref, "1")]
         nets = {}
         for (ref, pin), net in pads.items():
             if ref in refs and (ref, pin) not in MOVED_PADS:
-                nets.setdefault(net, set()).add((ref, pin))
+                nets.setdefault(alias.get(net, net), set()).add((ref, pin))
         return {frozenset(v) for v in nets.values()}
 
     if only:        # 一部だけのとき: 同じネットにいるパッドの組が、その部品の範囲で同じか
@@ -213,7 +222,19 @@ def check_spec():
         if pins:
             table.append((label, pins))
     check_netlist.EXPECT["v2"] = (str(OUT / f"{NAME}.kicad_sch"), table + ADC_TABLE + IMU_TABLE)
-    return check_netlist.check("v2")
+    read = check_netlist.read_netlist
+
+    def read_series(path):          # 保護の直列抵抗 (470 Ω) も、道具には直列抵抗 (0 Ω) として見せる
+        comps, pad_net = read(path)
+        for ref in PROTECT:
+            comps[ref] = {**comps[ref], "value": "0"}
+        return comps, pad_net
+
+    check_netlist.read_netlist = read_series
+    try:
+        return check_netlist.check("v2")
+    finally:
+        check_netlist.read_netlist = read
 
 
 def pdf():
@@ -240,7 +261,7 @@ def main():
     print(f"照合 2 (意図とネットリスト): {len(p2)} 件")
     for l in p2[:30]:
         print("   ", l)
-    partial = len(comps) < 224
+    partial = len(comps) < 231
     if REF_SCH and Path(REF_SCH).exists():
         p3 = check_same_as_old(comps, pad_net, only=set(comps) if partial else None)
         print(f"照合 3 ({REF_SCH} と同じか{'、できた分だけ' if partial else ''}): {len(p3)} 件")
