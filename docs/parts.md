@@ -16,7 +16,7 @@
 | 3.3V LDO | TPS7A8101DRB | `hat:TPS7A8101DRB` | `Package_DFN_QFN:Texas_DRB0008A` | 済 |
 | 電流制限スイッチ (センサ用 5V) | TPS2553DBVR | `hat:TPS2553DBV` | `Package_TO_SOT_SMD:SOT-23-6` | 未 |
 | センサ用 5V の理想ダイオード (2026-11-26) | LM74700QDBVRQ1 (入力と同じ品) + AO3404A (C30010、30 V、VGS ±20 V、25 mΩ。JLC 15171 個、$0.12) | `Power_Management:LM74700`、`Transistor_FET:AO3400A` (1 G、2 S、3 D) | `Package_TO_SOT_SMD:SOT-23-6`、`Package_TO_SOT_SMD:SOT-23` | 未 |
-| 外部用 3.3V のトラッキング LDO (2026-11-26) | Infineon TLE4250-2G (C976300。JLC 6443 個、$0.60) | `hat:TLE4250-2G` (1 ADJ/EN、2・5 GND、3 I、4 Q) | `Package_TO_SOT_SMD:SOT-23-5` | 未 (SCT595 の外形図との照合が残る) |
+| 外部用 3.3V のトラッキング LDO (2026-11-26) | Infineon TLE4250-2G (C976300。JLC 6443 個、$0.60) | `hat:TLE4250-2G` (1 ADJ/EN、2・5 GND、3 I、4 Q) | `hat:Infineon_PG-SCT595-5` (自作。2026-11-27。データシート Rev. 1.0 の図 3・図 4 から。5 番は幅 1.2 mm の足で 1 番と 2 番の向かいにまたがるので、標準の SOT-23-5 のランドでは足の半分しか載らない。ランドは幅 0.5 / 0.75 / 1.3 mm、長さ 1.1 mm) | 未 (実物との照合) |
 | 外部用 3.3V の出力コンデンサ | 4.7 µF 25 V X5R 0603 (型番は未選定) | `Device:C` | `Capacitor_SMD:C_0603_1608Metric` | 未 |
 | CAN トランシーバ | TCAN1044AVDDFRQ1 | `hat:TCAN1044AV` | `Package_TO_SOT_SMD:Texas_DDF0008A_SOT-8_1.6x2.9mm_P0.65mm` | 済 (TI 図面 4222047/E と同一) |
 | CAN 用 TVS | ESD2CANFD24DBZRQ1 | `Power_Protection:NUP2105L` (1・2 = 信号線、3 = GND) | `Package_TO_SOT_SMD:SOT-23` | 済 (ピン配置) |

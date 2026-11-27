@@ -66,7 +66,7 @@ PARTS = [
         # ピン番号は Infineon のデータシート (Rev. 1.0、2007-07) の 3.2 節: 1 ADJ/EN、2・5 GND、3 I、4 Q
         "name": "TLE4250-2G",
         "value": "TLE4250-2G",
-        "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+        "footprint": "hat:Infineon_PG-SCT595-5",
         "datasheet": "https://www.infineon.com/dgdl/Infineon-TLE4250-2-DS-v01_00-EN.pdf",
         "description": "50 mA voltage tracking regulator, output short-circuit proof to ground and battery, PG-SCT595-5",
         "left": [("3", "I", "power_in"), None, ("1", "ADJ/EN", "input")],

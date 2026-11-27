@@ -66,7 +66,7 @@ def schematic():
 
     s.text("外部用 3.3V: トラッキング LDO TLE4250-2G (+5V から、+3V3 と同じ電圧を出す。50 mA まで)。出力が GND や 12 V に触れても壊れない", G(20, 96), 2.2)
     x = 236
-    k = s.part("hat:TLE4250-2G", "U203", "TLE4250-2G", FP["SOT23-5"], G(x, 114), {3: "+5V", 1: "+3V3", 2: "GND", 5: "GND", 4: "+3V3_EXT"})
+    k = s.part("hat:TLE4250-2G", "U203", "TLE4250-2G", FP["SCT595"], G(x, 114), {3: "+5V", 1: "+3V3", 2: "GND", 5: "GND", 4: "+3V3_EXT"})
     row = lambda n: k[n].y / 127
     s.wire(G(x - 34, row(3) - 6), G(x - 34, row(3)), k[3])
     s.power("+5V", G(x - 34, row(3) - 6))
