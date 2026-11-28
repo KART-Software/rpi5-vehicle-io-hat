@@ -158,7 +158,7 @@ _p2, _r2 = _north(2)
 PLACE.update(_p1)
 PLACE.update(_p2)
 # U1001 の北の線の途中から内層 2 へ下りるビア (U1002 へ渡る)。内層 2 は U1001 の真下を南へ行き、U1002 の北の線の端のビアへ
-BUS = {"CAN_SPI_SCK": ((28.7, 41.1), 0.3, (28.25, 31.6)), "CAN_SPI_MOSI": ((29.2, 41.8), 1.1, (28.85, 32.3)),
+BUS = {"CAN_SPI_MOSI": ((29.2, 41.8), 1.1, (28.85, 32.3)),
        "CAN_SPI_MISO": ((29.85, 44.2), 3.4, (29.45, 30.6))}
 ROUTES = _r1 + _r2 + [
     # ---- VSS は放熱パッド (GND) へ
@@ -198,6 +198,11 @@ ROUTES += [("path", "CAN_SPI_MISO", ["R1013.2", P(29.75, 43.9), P(29.85, 44.0), 
 for _net, ((_x1, _y1), _d, (_x2, _y2)) in BUS.items():
     ROUTES += [("via", _net, P(_x1, _y1)), ("via", _net, P(_x2, _y2)),
                ("path", _net, [P(_x1, _y1), P(_x1, _y1 - _d), P(_x2, _y1 - _d - (_x1 - _x2)), P(_x2, _y2)], 0.15, "I")]
+# SCK の渡りは U1001 の下で 0.3 mm 東 (X 28.55) を通る (その西 X 28.15 を GNSS の北の +3V3 の線が通る。trunks.py)
+ROUTES += [("via", "CAN_SPI_SCK", P(28.7, 41.1)), ("via", "CAN_SPI_SCK", P(28.25, 31.6)),
+           ("path", "CAN_SPI_SCK", [P(28.7, 41.1), P(28.7, 40.95), P(28.55, 40.8), P(28.55, 32.9), P(28.25, 32.6), P(28.25, 31.6)], 0.15, "I"),
+           # U1002 の放熱パッドの GND のビア (U1001 は電解コンデンサ C103 の GND のビアがパッドの中にある)
+           ("via", "GND", P(28.0, 26.0)), ("via", "GND", P(29.8, 26.0))]
 DEFER = {"+3V3", "CAN_SPI_SCK", "CAN_SPI_MOSI", "CAN_SPI_MISO", "CAN1_CS", "CAN2_CS", "CAN1_INT", "CAN2_INT",
          "CAN1_TXD", "CAN1_RXD", "CAN2_TXD", "CAN2_RXD", "GND"}
 PORTS = {}
