@@ -1688,6 +1688,400 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:R_Pack04"
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "RN"
+				(at -7.62 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R_Pack04"
+				(at 5.08 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 6.985 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "4 resistor network, parallel topology"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R network parallel topology isolated"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "DIP* SOIC* R*Array*Concave* R*Array*Convex* MSOP*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_Pack04_0_1"
+				(rectangle
+					(start -6.35 -2.413)
+					(end 3.81 2.413)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -5.715 1.905)
+					(end -4.445 -1.905)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -5.08 1.905)
+						(xy -5.08 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -5.08 -2.54)
+						(xy -5.08 -1.905)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -3.175 1.905)
+					(end -1.905 -1.905)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 1.905)
+						(xy -2.54 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 -2.54)
+						(xy -2.54 -1.905)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -0.635 1.905)
+					(end 0.635 -1.905)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 1.905)
+						(xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -2.54)
+						(xy 0 -1.905)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 1.905 1.905)
+					(end 3.175 -1.905)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 1.905)
+						(xy 2.54 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -2.54)
+						(xy 2.54 -1.905)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_Pack04_1_1"
+				(pin passive line
+					(at -5.08 -5.08 90)
+					(length 2.54)
+					(name "R1.1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -2.54 -5.08 90)
+					(length 2.54)
+					(name "R2.1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "R3.1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "R4.1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "R4.2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 5.08 270)
+					(length 2.54)
+					(name "R3.2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -2.54 5.08 270)
+					(length 2.54)
+					(name "R2.2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 5.08 270)
+					(length 2.54)
+					(name "R1.2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Memory_EEPROM:CAT24C256"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -2506,8 +2900,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 298.45 71.12 90)
+		(lib_id "Device:R_Pack04")
+		(at 294.64 86.36 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2515,9 +2909,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8c697eee-b4df-551d-aa4c-cfc3eb75f5c8")
-		(property "Reference" "R1"
-			(at 298.45 66.62 90)
+		(uuid "86f81d32-a0a5-5d5e-b900-537ef41375de")
+		(property "Reference" "RN1"
+			(at 294.64 78.23 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2527,7 +2921,7 @@
 			)
 		)
 		(property "Value" "33"
-			(at 298.45 68.62 90)
+			(at 294.64 92.96 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2536,8 +2930,8 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 298.45 71.12 0)
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
+			(at 294.64 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2548,7 +2942,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 298.45 71.12 0)
+			(at 294.64 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2558,87 +2952,8 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
-			(at 298.45 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a72ea581-7bc7-5b2c-8e6d-1855d3091029")
-		)
-		(pin "2"
-			(uuid "ca8d7f8b-0115-5873-b8ed-279fff6bca29")
-		)
-		(instances
-			(project "rpi5-vehicle-io-hat"
-				(path "/eff86738-6847-5d3d-864f-48b09387efcc/2654c7f1-90e2-582d-a707-91dd92080805"
-					(reference "R1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 298.45 81.28 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "04fe5876-6f6d-56c5-9c25-d4c88c2db826")
-		(property "Reference" "R2"
-			(at 298.45 76.78 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "33"
-			(at 298.45 78.78 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 298.45 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 298.45 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 298.45 81.28 0)
+		(property "Description" "4 resistor network, parallel topology"
+			(at 294.64 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2649,173 +2964,33 @@
 			)
 		)
 		(pin "1"
-			(uuid "7e7085d0-f176-5f89-83c2-75fd4ac06e1d")
+			(uuid "fca8ad67-1497-5524-8c68-8c72bea5a3f3")
 		)
 		(pin "2"
-			(uuid "6fb8c32f-6d52-5af5-a392-e0f99a3ae2e6")
+			(uuid "8d83b242-0c1a-5964-9880-ad34ca65bd79")
+		)
+		(pin "3"
+			(uuid "68dec583-3669-543e-b200-73420f306962")
+		)
+		(pin "4"
+			(uuid "1fa9f079-f1e0-5aa7-8c69-fc93665fb921")
+		)
+		(pin "5"
+			(uuid "a3fad150-af03-5ee7-88d0-d40c00e7b29e")
+		)
+		(pin "6"
+			(uuid "df5a1d8a-83cf-50cb-9ab2-fc6bd4a58002")
+		)
+		(pin "7"
+			(uuid "303be8fc-6e1f-56e9-9094-418165f313f9")
+		)
+		(pin "8"
+			(uuid "08705a54-517b-54d2-91d0-48855b3c3b20")
 		)
 		(instances
 			(project "rpi5-vehicle-io-hat"
 				(path "/eff86738-6847-5d3d-864f-48b09387efcc/2654c7f1-90e2-582d-a707-91dd92080805"
-					(reference "R2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 298.45 91.44 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2252b42a-154a-5ac3-8eb3-f3063b7768ef")
-		(property "Reference" "R3"
-			(at 298.45 86.94 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "33"
-			(at 298.45 88.94 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 298.45 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 298.45 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 298.45 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e4045ecc-03c1-5b64-b349-33c2f57a307e")
-		)
-		(pin "2"
-			(uuid "3d976750-789d-5c35-ab3d-5b06bebc66ee")
-		)
-		(instances
-			(project "rpi5-vehicle-io-hat"
-				(path "/eff86738-6847-5d3d-864f-48b09387efcc/2654c7f1-90e2-582d-a707-91dd92080805"
-					(reference "R3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 298.45 101.60 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "18ef6650-4e70-5b82-b599-0acaac4ba225")
-		(property "Reference" "R4"
-			(at 298.45 97.10 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "33"
-			(at 298.45 99.10 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 298.45 101.60 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 298.45 101.60 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 298.45 101.60 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "479b57fe-34f2-528d-a2d7-8771cdd49d60")
-		)
-		(pin "2"
-			(uuid "eb48fdf3-4a64-5059-a344-917cc6487f5c")
-		)
-		(instances
-			(project "rpi5-vehicle-io-hat"
-				(path "/eff86738-6847-5d3d-864f-48b09387efcc/2654c7f1-90e2-582d-a707-91dd92080805"
-					(reference "R4")
+					(reference "RN1")
 					(unit 1)
 				)
 			)
@@ -4922,8 +5097,8 @@
 	)
 	(wire
 		(pts
-			(xy 271.78 71.12)
-			(xy 294.64 71.12)
+			(xy 271.78 81.28)
+			(xy 289.56 81.28)
 		)
 		(stroke
 			(width 0)
@@ -4933,8 +5108,8 @@
 	)
 	(wire
 		(pts
-			(xy 302.26 71.12)
-			(xy 317.50 71.12)
+			(xy 299.72 81.28)
+			(xy 317.50 81.28)
 		)
 		(stroke
 			(width 0)
@@ -4944,8 +5119,8 @@
 	)
 	(wire
 		(pts
-			(xy 271.78 81.28)
-			(xy 294.64 81.28)
+			(xy 271.78 83.82)
+			(xy 289.56 83.82)
 		)
 		(stroke
 			(width 0)
@@ -4955,8 +5130,8 @@
 	)
 	(wire
 		(pts
-			(xy 302.26 81.28)
-			(xy 317.50 81.28)
+			(xy 299.72 83.82)
+			(xy 317.50 83.82)
 		)
 		(stroke
 			(width 0)
@@ -4966,8 +5141,8 @@
 	)
 	(wire
 		(pts
-			(xy 271.78 91.44)
-			(xy 294.64 91.44)
+			(xy 271.78 86.36)
+			(xy 289.56 86.36)
 		)
 		(stroke
 			(width 0)
@@ -4977,8 +5152,8 @@
 	)
 	(wire
 		(pts
-			(xy 302.26 91.44)
-			(xy 317.50 91.44)
+			(xy 299.72 86.36)
+			(xy 317.50 86.36)
 		)
 		(stroke
 			(width 0)
@@ -4988,8 +5163,8 @@
 	)
 	(wire
 		(pts
-			(xy 271.78 101.60)
-			(xy 294.64 101.60)
+			(xy 271.78 88.90)
+			(xy 289.56 88.90)
 		)
 		(stroke
 			(width 0)
@@ -4999,8 +5174,8 @@
 	)
 	(wire
 		(pts
-			(xy 302.26 101.60)
-			(xy 317.50 101.60)
+			(xy 299.72 88.90)
+			(xy 317.50 88.90)
 		)
 		(stroke
 			(width 0)
@@ -5186,17 +5361,6 @@
 	)
 	(wire
 		(pts
-			(xy 198.12 116.84)
-			(xy 189.23 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b652868d-6f4a-5072-badb-f82f33deee57")
-	)
-	(wire
-		(pts
 			(xy 210.82 116.84)
 			(xy 213.36 116.84)
 		)
@@ -5204,7 +5368,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "102c4831-b7a1-5ef9-b9f5-5532a9884124")
+		(uuid "b652868d-6f4a-5072-badb-f82f33deee57")
 	)
 	(wire
 		(pts
@@ -5215,7 +5379,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "34b86992-09cf-56d1-b7a1-75a88dd944c2")
+		(uuid "102c4831-b7a1-5ef9-b9f5-5532a9884124")
 	)
 	(wire
 		(pts
@@ -5226,7 +5390,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bd0ac369-47fd-50f3-9ba1-b3de5fde4974")
+		(uuid "34b86992-09cf-56d1-b7a1-75a88dd944c2")
 	)
 	(wire
 		(pts
@@ -5237,7 +5401,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ae6f2543-db71-5b3f-839f-298660d6923c")
+		(uuid "bd0ac369-47fd-50f3-9ba1-b3de5fde4974")
 	)
 	(wire
 		(pts
@@ -5248,7 +5412,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3c4fff28-e5de-5797-8430-a1277ce68404")
+		(uuid "ae6f2543-db71-5b3f-839f-298660d6923c")
 	)
 	(wire
 		(pts
@@ -5259,12 +5423,23 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "49e54aa6-d64d-539d-bc98-992bf7a2bb38")
+		(uuid "3c4fff28-e5de-5797-8430-a1277ce68404")
 	)
 	(wire
 		(pts
 			(xy 210.82 132.08)
 			(xy 213.36 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "49e54aa6-d64d-539d-bc98-992bf7a2bb38")
+	)
+	(wire
+		(pts
+			(xy 198.12 137.16)
+			(xy 189.23 137.16)
 		)
 		(stroke
 			(width 0)
@@ -5469,11 +5644,11 @@
 		(uuid "9abe73ad-6468-58dd-91b3-1f5e2854eac0")
 	)
 	(no_connect
-		(at 198.12 137.16)
+		(at 198.12 116.84)
 		(uuid "5cd9bf59-bac5-549d-b333-9d585773f882")
 	)
-	(label "HDR_MSPI_SCLK"
-		(at 271.78 71.12 0)
+	(label "HDR_SW_CS"
+		(at 271.78 81.28 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5482,8 +5657,8 @@
 		)
 		(uuid "cbc4cf3b-d10c-52ec-bd70-3acfe25548ec")
 	)
-	(label "HDR_MSPI_MOSI"
-		(at 271.78 81.28 0)
+	(label "HDR_MSPI_SCLK"
+		(at 271.78 83.82 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5492,8 +5667,8 @@
 		)
 		(uuid "a7de823e-0408-5478-9c55-44f333384887")
 	)
-	(label "HDR_ADC_CS"
-		(at 271.78 91.44 0)
+	(label "HDR_MSPI_MOSI"
+		(at 271.78 86.36 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5502,8 +5677,8 @@
 		)
 		(uuid "f30f3835-e511-5ee8-ba34-540967e4af2c")
 	)
-	(label "HDR_SW_CS"
-		(at 271.78 101.60 0)
+	(label "HDR_ADC_CS"
+		(at 271.78 88.90 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5562,16 +5737,6 @@
 		)
 		(uuid "67de9e8e-5fdb-5149-a270-2e7a9e17f9cd")
 	)
-	(label "+3V3_PI"
-		(at 189.23 116.84 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "9331bbf7-bf5c-5ac0-95dc-1b83a997cb9b")
-	)
 	(label "HDR_GPIO2"
 		(at 186.69 119.38 0)
 		(effects
@@ -5580,10 +5745,20 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "5c9e4249-9ff4-5b46-b4b2-e09db095a960")
+		(uuid "9331bbf7-bf5c-5ac0-95dc-1b83a997cb9b")
 	)
 	(label "HDR_GPIO3"
 		(at 186.69 121.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5c9e4249-9ff4-5b46-b4b2-e09db095a960")
+	)
+	(label "+3V3_PI"
+		(at 189.23 137.16 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5872,18 +6047,7 @@
 		)
 		(uuid "639db26c-b65a-5fa2-b697-d5c0790e8622")
 	)
-	(hierarchical_label "MSPI_SCLK"
-		(shape output)
-		(at 317.50 71.12 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "5cedfbf8-2e0e-569d-9854-728a648f405b")
-	)
-	(hierarchical_label "MSPI_MOSI"
+	(hierarchical_label "SW_CS"
 		(shape output)
 		(at 317.50 81.28 0)
 		(effects
@@ -5892,11 +6056,22 @@
 			)
 			(justify left)
 		)
+		(uuid "5cedfbf8-2e0e-569d-9854-728a648f405b")
+	)
+	(hierarchical_label "MSPI_SCLK"
+		(shape output)
+		(at 317.50 83.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
 		(uuid "f6c95984-ceca-5df4-9340-760901295e7a")
 	)
-	(hierarchical_label "ADC_CS"
+	(hierarchical_label "MSPI_MOSI"
 		(shape output)
-		(at 317.50 91.44 0)
+		(at 317.50 86.36 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5905,9 +6080,9 @@
 		)
 		(uuid "0bdff104-1e9d-5437-8d7f-775664c511e9")
 	)
-	(hierarchical_label "SW_CS"
+	(hierarchical_label "ADC_CS"
 		(shape output)
-		(at 317.50 101.60 0)
+		(at 317.50 88.90 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5949,7 +6124,7 @@
 		)
 		(uuid "4db616e6-aa89-5e6c-818e-75f3e44ef964")
 	)
-	(text "SPI0 の直列抵抗 (駆動側の終端。ヘッダのそばに置く)"
+	(text "SPI0 の直列抵抗 (駆動側の終端)。4 素子のアレイ。西の縦の幹線の途中に置く"
 		(exclude_from_sim no)
 		(at 271.78 58.42 0)
 		(effects
@@ -5971,7 +6146,7 @@
 		)
 		(uuid "2a7ce27e-72b1-5686-bbaa-8462e0a7fd95")
 	)
-	(text "HAT の ID EEPROM: CAT24C32 (アドレス 0x50)。Pi の 1 番ピンの 3.3 V で動かす。WP は 1 kΩ で上げてテストパッドに出す"
+	(text "HAT の ID EEPROM: CAT24C32 (アドレス 0x50)。Pi の 17 番ピンの 3.3 V で動かす。WP は 1 kΩ で上げてテストパッドに出す"
 		(exclude_from_sim no)
 		(at 38.10 58.42 0)
 		(effects

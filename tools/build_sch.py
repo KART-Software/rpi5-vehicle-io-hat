@@ -144,6 +144,12 @@ REMOVED = {"R204", "R206", "TP202"}
 CHANGED |= {"R515", "R516", "C208"}
 CHANGED |= {"C101", "C107"}        # 基板に置くときに 0603 → 0402 にした (C101 は FET と TVS のあいだに入れる。C107 は DEBIX v2 と同じ。2026-11-28)
 MOVED_PADS |= {("C207", "1")}
+# 基板に置くときに変えた所 (2026-11-28): SPI0 の直列抵抗 R1〜R4 (0402 ×4) → 4 素子のアレイ RN1 (DEBIX v2 と同じ)。
+# ID EEPROM の電源は 1 番ピンではなく 17 番ピン (どちらも Pi の 3.3 V) から取る
+NEW_REFS |= {"RN1"}
+REMOVED |= {"R1", "R2", "R3", "R4"}
+MOVED_PADS |= {("J1", "1"), ("J1", "17")}
+SERIES_ARRAYS = {"RN1"}
 # 古い版では 1 本の線だった所に入れた直列の部品 (両端を同じ信号とみなす): 保護の抵抗と、理想ダイオードの FET (ソース → ドレイン)
 SERIES_PADS = [((ref, "1"), (ref, "2")) for ref in sorted(PROTECT)] + [(("Q201", "2"), ("Q201", "3"))]
 # IMU の接続表 (データシート DocID031239 の表 2 と、OR ゲート 74LVC1G32 のデータシートの表 3 のピン番号から書いた。回路図を作るスクリプトは見ない)
@@ -229,7 +235,8 @@ def check_spec():
         if label in ("余り GPIO12", "余り GPIO16"):          # IMU に割り当てた (IMU_TABLE)
             continue
         pins = " ".join(p for p in pins.split() if not p.startswith("U601."))
-        pins = {"U202.6 J901.5": "Q201.3 U204.4 C210.1 J901.5", "U203.6 J901.6": "U203.4 C208.1 J901.6"}.get(pins, pins)
+        pins = {"U202.6 J901.5": "Q201.3 U204.4 C210.1 J901.5", "U203.6 J901.6": "U203.4 C208.1 J901.6",
+                "J1.1 U1.8": "J1.17 U1.8"}.get(pins, pins)
         if label == "5V":
             pins += " U203.3 C207.1"
         if pins:
@@ -242,6 +249,13 @@ def check_spec():
 
     def read_series(path):          # 保護の直列抵抗 (470 Ω) も、道具には直列抵抗 (0 Ω) として見せる
         comps, pad_net = read(path)
+        # 直列抵抗のアレイ RN1 (k 番と 9 − k 番が 1 素子) は、2 ピンの抵抗 4 個として見せる
+        for ref in SERIES_ARRAYS:
+            comp = comps.pop(ref)
+            for k in range(1, 5):
+                comps[f"{ref}_{k}"] = comp
+                pad_net[(f"{ref}_{k}", "1")] = pad_net.pop((ref, str(k)))
+                pad_net[(f"{ref}_{k}", "2")] = pad_net.pop((ref, str(9 - k)))
         for ref in PROTECT:
             comps[ref] = {**comps[ref], "value": "0"}
         return comps, pad_net
@@ -277,7 +291,7 @@ def main():
     print(f"照合 2 (意図とネットリスト): {len(p2)} 件")
     for l in p2[:30]:
         print("   ", l)
-    partial = len(comps) < 235
+    partial = len(comps) < 232
     if REF_SCH and Path(REF_SCH).exists():
         p3 = check_same_as_old(comps, pad_net, only=set(comps) if partial else None)
         print(f"照合 3 ({REF_SCH} と同じか{'、できた分だけ' if partial else ''}): {len(p3)} 件")
