@@ -1,6 +1,6 @@
 # Raspberry Pi 5 版 ピンマップ
 
-更新: 2026-11-28 (ID EEPROM の電源を 1 番ピンから 17 番ピンへ。基板の配置の都合)
+更新: 2026-11-28 (ID EEPROM を載せないことにした。1・17・27・28 番は未接続)
 
 Raspberry Pi 5 の 40 ピンヘッダ (2.54 mm ピッチ) と HAT 上の回路の対応。
 
@@ -28,7 +28,7 @@ Raspberry Pi 5 の 40 ピンヘッダ (2.54 mm ピッチ) と HAT 上の回路�
 | 14 | GND | GND |
 | 15 | GPIO22 | GNSS EXTINT |
 | 16 | GPIO23 | GNSS TIMEPULSE (PPS) |
-| 17 | 3.3V | ID EEPROM の電源のみ (2026-11-28。EEPROM を 27・28 番の真南に置いたので、近いほうの 3.3 V ピンから取る) |
+| 17 | 3.3V | 未接続 |
 | 18 | GPIO24 | CAN1 INT |
 | 19 | GPIO10 (SPI0 MOSI) | ADC SDI、スイッチ IC SI |
 | 20 | GND | GND |
@@ -38,8 +38,8 @@ Raspberry Pi 5 の 40 ピンヘッダ (2.54 mm ピッチ) と HAT 上の回路�
 | 24 | GPIO8 (SPI0 CE0) | ADC CS |
 | 25 | GND | GND |
 | 26 | GPIO7 (SPI3 SCLK) | GNSS CLK |
-| 27 | GPIO0 (ID_SD) | ID EEPROM |
-| 28 | GPIO1 (ID_SC) | ID EEPROM |
+| 27 | GPIO0 (ID_SD) | 未接続 (HAT の ID 専用のピン。ID EEPROM は載せない。ほかの用途にも使わない) |
+| 28 | GPIO1 (ID_SC) | 未接続 (同上) |
 | 29 | GPIO5 (SPI3 MISO) | GNSS MISO |
 | 30 | GND | GND |
 | 31 | GPIO6 (SPI3 MOSI) | GNSS MOSI (JP4 で切り離し) |
@@ -86,4 +86,4 @@ Raspberry Pi 5 の 40 ピンヘッダ (2.54 mm ピッチ) と HAT 上の回路�
 ## 未確認の点
 
 - 5V ピン 2 本の電流定格は公式資料に記載が無い (HAT+ 仕様には 3 A と 5 A の給電クラスがあるだけ)
-- ID EEPROM の `current_supply` による給電能力の申告は、仕様書 PDF には無く、公式ツール (eeptools) とブートローダのリリースノートに基づく。実機では未確認
+- ID EEPROM を載せないので、Pi 5 の USB の電流制限 (ヘッダ給電だと 600 mA) はイメージの設定で外す (`config.txt` の `usb_max_current_enable=1` かブートローダの `PSU_MAX_CURRENT`)。設定名と効き方は実機では未確認

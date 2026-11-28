@@ -145,10 +145,9 @@ CHANGED |= {"R515", "R516", "C208"}
 CHANGED |= {"C101", "C107"}        # 基板に置くときに 0603 → 0402 にした (C101 は FET と TVS のあいだに入れる。C107 は DEBIX v2 と同じ。2026-11-28)
 MOVED_PADS |= {("C207", "1")}
 # 基板に置くときに変えた所 (2026-11-28): SPI0 の直列抵抗 R1〜R4 (0402 ×4) → 4 素子のアレイ RN1 (DEBIX v2 と同じ)。
-# ID EEPROM の電源は 1 番ピンではなく 17 番ピン (どちらも Pi の 3.3 V) から取る
+# ID EEPROM (U1) とそのまわり (C1、R5〜R7、TP1) は載せないことにした (2026-11-28)。27・28 番と 1 番は未接続
 NEW_REFS |= {"RN1"}
-REMOVED |= {"R1", "R2", "R3", "R4"}
-MOVED_PADS |= {("J1", "1"), ("J1", "17")}
+REMOVED |= {"R1", "R2", "R3", "R4", "U1", "C1", "R5", "R6", "R7", "TP1"}
 SERIES_ARRAYS = {"RN1"}
 # 古い版では 1 本の線だった所に入れた直列の部品 (両端を同じ信号とみなす): 保護の抵抗と、理想ダイオードの FET (ソース → ドレイン)
 SERIES_PADS = [((ref, "1"), (ref, "2")) for ref in sorted(PROTECT)] + [(("Q201", "2"), ("Q201", "3"))]
@@ -234,9 +233,10 @@ def check_spec():
     for label, pins in check_netlist.EXPECT["rpi5"][1]:
         if label in ("余り GPIO12", "余り GPIO16"):          # IMU に割り当てた (IMU_TABLE)
             continue
-        pins = " ".join(p for p in pins.split() if not p.startswith("U601."))
-        pins = {"U202.6 J901.5": "Q201.3 U204.4 C210.1 J901.5", "U203.6 J901.6": "U203.4 C208.1 J901.6",
-                "J1.1 U1.8": "J1.17 U1.8"}.get(pins, pins)
+        if label in ("Pi の 3.3V (ID EEPROM 用)", "ID_SD", "ID_SC"):      # ID EEPROM は載せない (2026-11-28)
+            continue
+        pins = " ".join(p for p in pins.split() if not p.startswith("U601.") and not p.startswith("U1."))
+        pins = {"U202.6 J901.5": "Q201.3 U204.4 C210.1 J901.5", "U203.6 J901.6": "U203.4 C208.1 J901.6"}.get(pins, pins)
         if label == "5V":
             pins += " U203.3 C207.1"
         if pins:
@@ -291,7 +291,7 @@ def main():
     print(f"照合 2 (意図とネットリスト): {len(p2)} 件")
     for l in p2[:30]:
         print("   ", l)
-    partial = len(comps) < 232
+    partial = len(comps) < 226
     if REF_SCH and Path(REF_SCH).exists():
         p3 = check_same_as_old(comps, pad_net, only=set(comps) if partial else None)
         print(f"照合 3 ({REF_SCH} と同じか{'、できた分だけ' if partial else ''}): {len(p3)} 件")

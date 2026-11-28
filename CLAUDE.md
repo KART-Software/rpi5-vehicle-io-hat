@@ -1,6 +1,6 @@
 # rpi5-vehicle-io-hat
 
-車両用の Raspberry Pi 5 向け HAT (CAN ×2、GNSS、ADC、スイッチ入力 19 本、12 V → 5 V 電源、ID EEPROM)。回路図も基板もスクリプトで生成する。今の状態とこれからの段階は `README.md`。
+車両用の Raspberry Pi 5 向け HAT (CAN ×2、GNSS、ADC、スイッチ入力 19 本、12 V → 5 V 電源)。回路図も基板もスクリプトで生成する。今の状態とこれからの段階は `README.md`。
 
 一般的な PCB の知識と手順は個人用 skill `pcb-design` (`~/.claude/skills/pcb-design/`) にある。このファイルはこのリポジトリ固有の決まり。
 
