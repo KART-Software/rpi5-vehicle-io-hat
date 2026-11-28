@@ -287,7 +287,7 @@ Pi 5 版には載せない (本体に RTC がある)。GNSS と RTC のバック
 |---|---|---|
 | 目的 | HAT の位置での加速度と角速度を Linux から直接読む | 車には drive-controller の IMU (IAM-20680HP、CAN の 0x600〜0x603) が既にある。HAT 側は 2 個目 |
 | 部品 (候補) | ST ASM330LHHTR (6 軸、車載品、LGA-14 2.5 × 3 mm)。JLC の実装用の在庫 9457 個、$5.5 (2026-11-22 の一覧) | 同じ外形の ISM330DHCX・LSM6DSO に載せ替えられる。IAM-20680 系は JLC に 10 個しか無い |
-| 接続 | SPI0 (ADC・スイッチ IC と共有)。CS = GPIO16、INT1 = GPIO12 | I2C (400 kHz) だと出力レートは 1667 Hz まで。SPI なら 6667 Hz まで読める。GNSS は SPI3 のまま |
+| 接続 | SPI0 (ADC・スイッチ IC と共有)。CS = GPIO24、INT1 = GPIO26 (2026-11-28 に割り当て直し。それまで GPIO16・GPIO12) | I2C (400 kHz) だと出力レートは 1667 Hz まで。SPI なら 6667 Hz まで読める。GNSS は SPI3 のまま |
 | 置き場所 | 取付穴の近くのたわみにくい所。インダクタの熱とコネクタの抜き差しの力から離す。軸の向きをシルクに書く | — |
 | 回路 | Vdd と Vdd_IO は 3.3 V (Vdd に 100 nF + 10 µF、Vdd_IO に 100 nF)。2・3 番 (RES) は GND、10・11 番 (NC) と INT2 は開放。CS に 10 kΩ のプルアップ、SDO に直列 33 Ω、INT1 に 100 kΩ のプルダウン | データシート DocID031239 Rev 3 の表 2 と 6 章。INT1 は電源投入時に Low か開放である必要があり、プルアップは禁止。SPI はモード 3、10 MHz まで |
 | クロックのゲート (2026-11-26) | IMU の SPC に OR ゲート U1102 (Nexperia 74LVC1G32GW、SC-70-5、100 nF) を入れ、SPC =「SCLK または CS」にする。SPI0 のまま使う (SPI1 へ移す案は、CAN のバスに手を入れたくないので不採用)。Pi 側は IMU をモード 3、5 MHz 以下で使う | CS が High のあいだ IMU の I2C の回路は動いている (初期設定)。SPC と SDI は SCL と SDA を兼ねるので、ADC とスイッチ IC の通信 (モード 1。クロックが High のあいだにデータが変わる) が I2C の開始・終了の合図に見え、アドレスが合うと設定が書き換わるおそれがある。ゲートで CS が High のあいだ SPC を High に止めれば、ビットが 1 つも入らない。モード 3 は SCLK が High で待つので、CS の前後でゲートの出力にひげが出ない。I2C_disable を書く方法は、標準のドライバ (st_lsm6dsx) が書かないので採らなかった。速さ: SDO の遅れ 50 ns (IMU) + ゲート 4.5 ns (3.3 V、85 °C まで) が半周期に収まるよう 5 MHz 以下。見送った案: SPI 専用の IMU (SMI240 $11 など) |
@@ -308,6 +308,7 @@ Pi 5 版には載せない (本体に RTC がある)。GNSS と RTC のバック
 | DEBIX の J2 の電流容量 | J2 は 1 ピン 1.5 A 定格 (部品図 PD.011.0029)。5V は 6・8 番の 2 本だけなので、J2 経由の給電は **3.0 A が定格上限で余裕が無い**。GND は 4 本ある。給電は J2 経由で確定とし、実機で DEBIX の消費電流を測って余裕を確かめる |
 | 対象の電源系 | 12 V 系専用。24 V 系は対象外 (3.1 節の「過電圧に対する限界」を参照) |
 | Pi 5 への給電 (HAT+ 仕様) | 電源を供給する HAT は「電流を流し出すだけで、吸い込まない」「USB-C 給電と同時に使われても壊れない」ことが必須。5V が出ていて 3.3V が無い状態にも耐えること |
+| Pi 5 のヘッダのピンの割り当て直し | **2026-11-28。** GPIO として使う 13 本 (CS、割り込み、GNSS の RESET・EXTINT・PPS) を、基板でピンの列を抜ける順に合わせて並べ直した。理由: 部品面はヘッダのすぐ南を +5V の帯が塞ぐので、信号は内層 2 と裏面でしか南へ下りられず、ピンの列のあいだは 1 層 2 本ずつしか通れない。元の割り当てでは CAN コントローラと IMU の線が交差して、ビアを何個も打たないと引けなかった。SPI0・SPI1・SPI3・UART0 のピンは動かしていない。ソフト側は GPIO 番号の指定を変える (`docs/pinmap-rpi5.md`)。見送った案: +5V の帯を別の層へ移す (どの層でも同じ本数を塞ぐ)、ビアを増やして元の割り当てのまま引く |
 | Pi 5 の ID EEPROM | **載せない (2026-11-28 に決定)。** 27・28 番 (ID_SD・ID_SC) と 3.3 V のピン (1・17 番) は未接続にする。理由: (1) 給電そのものには要らない。EEPROM が効くのは、Pi 5 に給電能力を申告して USB の電流制限 (ヘッダ給電だと 600 mA) を外す所と、HAT の名前・オーバーレイを自動で読ませる所だけ。(2) イメージは `kmm-yocto` で作るので、オーバーレイも電流制限の解除 (`config.txt` の `usb_max_current_enable=1` かブートローダの `PSU_MAX_CURRENT`。設定名は未確認) もイメージに入れられる。DEBIX 版も同じやり方。(3) 載せると基板ごとに書き込み作業が要り、ピン割り当てを変えるたびに全数を書き直すことになる。(4) 基板では WP のテストパッドの置き場所が無く、+12V の線を内層へ迂回させる必要があった。11-26 までの案: CAT24C32、アドレス 0x50、3.9 kΩ のプルアップ、WP は 1 kΩ で上げてテストパッドへ、給電能力は `current_supply` で申告 |
 | 85×56 mm に広げる場合の高さ | SBC 上の背の高い部品 (USB・LAN コネクタなど) と干渉しないか、3D データで確認が必要。J2 のピンは基板面から約 5.9 mm しかない |
 | Pi 5 の SPI | SPI0 の CE1 と SPI3 の SCLK がどちらも GPIO7。`dtoverlay=spi0-1cs` で SPI0 に GPIO7 を手放させる |
@@ -466,7 +467,7 @@ LCSC の通販の在庫と、JLC が実装に使う在庫 (jlcpcb.com/parts) は
 | kmm-yocto (DEBIX の DTS) | GPIO5 を出力に使わない、GPIO3 で割り込みを使わない |
 | data-logger-zephyr | TIC12400-Q1 のドライバ (自作)。ADC と同じ ECSPI1 を共有するため、16 kHz の ADC 転送の合間に読む調整が要る |
 | data-logger-zephyr | PPS を GPIO3_IO21 で受ける。ADC のリセットは SPI コマンドで行う |
-| Pi 5 | `dtoverlay=spi1-2cs`、`dtoverlay=mcp251xfd,spi1-0,oscillator=40000000,interrupt=25`、`dtoverlay=mcp251xfd,spi1-1,oscillator=40000000,interrupt=24` (現在の `kas/rpi5.yml` は MCP2515 前提)。ほかに SPI3、`spi0-1cs`、`pps-gpio` |
+| Pi 5 | `dtoverlay=spi1-2cs` (CS は GPIO22・GPIO23 を指定)、`dtoverlay=mcp251xfd,spi1-0,oscillator=40000000,interrupt=13`、`dtoverlay=mcp251xfd,spi1-1,oscillator=40000000,interrupt=16` (現在の `kas/rpi5.yml` は MCP2515 前提で、割り込みは GPIO25)。ほかに SPI3 (CS は GPIO17)、`spi0-1cs`、`pps-gpio` (GPIO18)。GPIO の番号は 2026-11-28 の割り当て直し後のもの (`docs/pinmap-rpi5.md`)。CS のピンを指定するパラメータ名は未確認 |
 
 ## 6. 初期メモからの変更点
 

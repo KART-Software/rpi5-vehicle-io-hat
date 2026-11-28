@@ -1,6 +1,6 @@
 # Raspberry Pi 5 版 ピンマップ
 
-更新: 2026-11-28 (ID EEPROM を載せないことにした。1・17・27・28 番は未接続)
+更新: 2026-11-28 (GPIO として使うピンを基板の通り道に合わせて割り当て直した。ID EEPROM を載せないことにした。1・17・27・28 番は未接続)
 
 Raspberry Pi 5 の 40 ピンヘッダ (2.54 mm ピッチ) と HAT 上の回路の対応。
 
@@ -18,22 +18,22 @@ Raspberry Pi 5 の 40 ピンヘッダ (2.54 mm ピッチ) と HAT 上の回路�
 | 4 | 5V | 5V 降圧出力 (Pi へ給電) |
 | 5 | GPIO3 (SCL1) | 余り (直列 470 Ω を通ってメインコネクタの 34 番) |
 | 6 | GND | GND |
-| 7 | GPIO4 (SPI3 CE0) | GNSS CS |
+| 7 | GPIO4 | GNSS RESET (HAT 側に 10 kΩ のプルアップ) |
 | 8 | GPIO14 (TXD0) | GNSS RXD2 (JP3 で RXD1 に切替) |
 | 9 | GND | GND |
 | 10 | GPIO15 (RXD0) | GNSS TXD2 (JP2 で TXD1 に切替) |
-| 11 | GPIO17 (SPI1 CE1) | CAN1 CS |
-| 12 | GPIO18 (SPI1 CE0) | CAN0 CS |
-| 13 | GPIO27 | GNSS RESET (HAT 側に 10 kΩ のプルアップ) |
+| 11 | GPIO17 | GNSS CS |
+| 12 | GPIO18 | GNSS TIMEPULSE (PPS) |
+| 13 | GPIO27 | GNSS EXTINT |
 | 14 | GND | GND |
-| 15 | GPIO22 | GNSS EXTINT |
-| 16 | GPIO23 | GNSS TIMEPULSE (PPS) |
+| 15 | GPIO22 | CAN0 CS |
+| 16 | GPIO23 | CAN1 CS |
 | 17 | 3.3V | 未接続 |
-| 18 | GPIO24 | CAN1 INT |
+| 18 | GPIO24 | IMU CS |
 | 19 | GPIO10 (SPI0 MOSI) | ADC SDI、スイッチ IC SI |
 | 20 | GND | GND |
 | 21 | GPIO9 (SPI0 MISO) | ADC SDO、スイッチ IC SO |
-| 22 | GPIO25 | CAN0 INT |
+| 22 | GPIO25 | スイッチ IC CS |
 | 23 | GPIO11 (SPI0 SCLK) | ADC SCLK、スイッチ IC SCLK |
 | 24 | GPIO8 (SPI0 CE0) | ADC CS |
 | 25 | GND | GND |
@@ -43,34 +43,37 @@ Raspberry Pi 5 の 40 ピンヘッダ (2.54 mm ピッチ) と HAT 上の回路�
 | 29 | GPIO5 (SPI3 MISO) | GNSS MISO |
 | 30 | GND | GND |
 | 31 | GPIO6 (SPI3 MOSI) | GNSS MOSI (JP4 で切り離し) |
-| 32 | GPIO12 | IMU INT1 |
-| 33 | GPIO13 | スイッチ IC INT |
+| 32 | GPIO12 | スイッチ IC INT |
+| 33 | GPIO13 | CAN0 INT |
 | 34 | GND | GND |
 | 35 | GPIO19 (SPI1 MISO) | CAN0・CAN1 SDO |
-| 36 | GPIO16 | IMU CS |
-| 37 | GPIO26 | スイッチ IC CS |
+| 36 | GPIO16 | CAN1 INT |
+| 37 | GPIO26 | IMU INT1 |
 | 38 | GPIO20 (SPI1 MOSI) | CAN0・CAN1 SDI |
 | 39 | GND | GND |
 | 40 | GPIO21 (SPI1 SCLK) | CAN0・CAN1 SCK |
 
-余りは GPIO2、GPIO3 の 2 本 (メインコネクタの 9・34 番へ出す。I2C1 として外付け機器に使える)。メインコネクタの 10・35 番は予備 (未接続) になった。GPIO12・GPIO16 は 2026-11-26 に IMU に割り当てた。
+余りは GPIO2、GPIO3 の 2 本 (メインコネクタの 9・34 番へ出す。I2C1 として外付け機器に使える)。メインコネクタの 10・35 番は予備 (未接続) になった。
+
+**2026-11-28 の割り当て直し:** CS・割り込み・RESET・EXTINT・PPS の 13 本 (7・11・12・13・15・16・18・22・24・32・33・36・37 番) を、基板でピンの列を抜ける順に合わせて並べ直した (ADC CS の 24 番だけ元のまま)。SPI0・SPI1・SPI3・UART0 のピン (ハードウェアで決まる) は動かしていない。どれも GPIO 番号をソフトで指定する信号。
 
 ## バスの割り当て
 
 | バス | デバイス | 備考 |
 |---|---|---|
-| SPI0 | ADC (CS = GPIO8)、スイッチ IC (CS = GPIO26)、IMU (CS = GPIO16、INT = GPIO12) | ADC とスイッチ IC は SPI モード 1、IMU はモード 3・5 MHz 以下 (デバイスごとに切り替わる)。IMU のクロックは OR ゲート U1102 を通る (CS が High のあいだは止まる) |
-| SPI1 | CAN0 (CS = GPIO18、INT = GPIO25)、CAN1 (CS = GPIO17、INT = GPIO24) | MCP2518FD ×2 |
-| SPI3 | GNSS (CS = GPIO4) | SPI0 の CE1 (GPIO7) は使わない |
+| SPI0 | ADC (CS = GPIO8)、スイッチ IC (CS = GPIO25、INT = GPIO12)、IMU (CS = GPIO24、INT = GPIO26) | ADC とスイッチ IC は SPI モード 1、IMU はモード 3・5 MHz 以下 (デバイスごとに切り替わる)。IMU のクロックは OR ゲート U1102 を通る (CS が High のあいだは止まる) |
+| SPI1 | CAN0 (CS = GPIO22、INT = GPIO13)、CAN1 (CS = GPIO23、INT = GPIO16) | MCP2518FD ×2。CS は SPI1 の既定 (GPIO18・GPIO17) ではないので、オーバーレイでピンを指定する |
+| SPI3 | GNSS (CS = GPIO17。RESET = GPIO4、EXTINT = GPIO27、PPS = GPIO18) | CS は SPI3 の既定 (GPIO4) ではないので、オーバーレイでピンを指定する。SPI0 の CE1 (GPIO7) は使わない |
 | UART0 | GNSS | ジャンパで ZED の UART2 か UART1 |
 
 - CAN トランシーバの STB はジャンパで常時動作に固定する (DEBIX 版と同じ)。MCP2518FD の XSTBY は、Raspberry Pi のカーネルが rpi-7.0.y まで駆動しないため使わない。
 - MCP2518FD は 40 MHz の発振器 1 個を 2 個で共用する。
 - SPI0 の CE1 と SPI3 の SCLK がどちらも GPIO7 なので、`dtoverlay=spi0-1cs` を指定する。
 - RP1 の SPI は Linux ドライバ (`spi_dw`) で SPI モード 1 に対応している。
-- CAN0 INT を GPIO25 にしたのは、既存の `kmm-yocto/kas/rpi5.yml` の設定と同じにするため。
+- CAN0 INT は GPIO13 (2026-11-28 まで GPIO25。`kmm-yocto/kas/rpi5.yml` の今の設定は GPIO25 なので、合わせて直す)。
+- CS のピンをオーバーレイで指定する書き方 (`spi1-2cs` の `cs0_pin`・`cs1_pin`、`spi3-1cs-pi5` の `cs0_pin` など) は、カーネルのオーバーレイの README でまだ確かめていない。
 - RTC は載せない (Pi 5 本体に RTC がある)。
-- IMU は SPI0 に足す (2026-11-26)。CS が 3 本になるので、`cs-gpios` に GPIO8・GPIO26・GPIO16 を並べたオーバーレイが要る。IMU のノードには `spi-cpol`・`spi-cpha` (モード 3) と `spi-max-frequency` 5 MHz 以下を書く。SPI1 へ移す案は採らない (CAN のバスに足さない)。
+- IMU は SPI0 に足す (2026-11-26)。CS が 3 本になるので、`cs-gpios` に GPIO8・GPIO25・GPIO24 を並べたオーバーレイが要る。IMU のノードには `spi-cpol`・`spi-cpha` (モード 3) と `spi-max-frequency` 5 MHz 以下を書く。SPI1 へ移す案は採らない (CAN のバスに足さない)。
 - GNSS の SPI を SPI0 にまとめる案は採らない (2026-11-26)。ADC には FIFO が無く、GNSS の読み出しがバスを占める間は ADC を読めない。ピンも足りている。
 
 ## ジャンパ
