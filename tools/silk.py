@@ -4,9 +4,14 @@
 
 - 部品番号を出すのは、手で触る部品と IC だけ (KEEP の頭文字)。部品のまわりの空いた所を近い順に探して置く。
   置けなければ隠す (hidden に入る)。
+- はんだジャンパとテストパッド (BY_VALUE) は、番号の代わりに値 (TERM、STB、PGOOD など、役目の名前) を出す。
+  基板の上で切り替えたり当てたりする所なので、番号より役目が読めるほうがいい。値が置けなければ番号を試す。
+- 抵抗・コンデンサのシルクの線で、ほかの部品のシルクに重なるものは Fab 層へ逃がす (詰めて置いた所の重なりの警告を消す)。
 - 抵抗・コンデンサなどの番号はシルクから外す (0402 が 1.1 mm おきに並ぶ所には入らない。実装は配置ファイルで行い、
   番号は F.Fab / B.Fab の図に残る)。
 - labels は [(文字, x, y, 角度, 面)] (基板座標、文字の中心)。ほかの物に重なる行は置かずに failed に入れる。
+  6 番目に部品番号を足した行 (文字, x, y, 角度, 面, 部品番号) は、その部品の名前を決めた場所に置くという意味で、
+  その部品の番号・値は自動では置かない (自動の置き場所だと、どの部品の名前か紛らわしい所に使う)。
 - 文字は高さ 1.0 mm、線 0.15 mm (製造先の下限。docs/spec.md 4.5 節)。
 """
 import re
@@ -16,6 +21,7 @@ import pcbnew
 import pcb
 
 KEEP = ("J", "JP", "TP", "BT", "U")
+BY_VALUE = ("JP", "TP")
 SIZE, THICK = 1.0, 0.15
 EDGE = 0.5           # 基板の縁から文字まで
 PAD_GAP = 0.15       # はんだ面 (パッドの開口) から文字まで
@@ -61,11 +67,14 @@ class Silk:
         text.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER)
         text.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
 
-    def place_ref(self, ref):
-        """部品番号を、部品のまわりの空いた所 (近い順) に置く。置けたら True。"""
+    def place_ref(self, ref, value=False):
+        """部品番号 (value=True なら値) を、部品のまわりの空いた所 (近い順) に置く。置けたら True。"""
         fp = self.board.fps[ref]
         side = self.board.side(ref)
-        field = fp.Reference()
+        field = fp.Value() if value else fp.Reference()
+        if value:
+            field.SetLayer(pcbnew.F_SilkS if side == "F" else pcbnew.B_SilkS)
+            field.SetVisible(True)
         self.style(field)
         x0, y0, x1, y1 = self.board.courtyard(ref)
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
@@ -85,7 +94,29 @@ class Silk:
                     if self.free(side, _box(field, SILK_GAP)):
                         self.taken[side].append(_box(field, SILK_GAP))
                         return True
+        if value:               # 置けなかった値は、元どおり Fab 層に隠す
+            field.SetLayer(pcbnew.F_Fab if side == "F" else pcbnew.B_Fab)
+            field.SetVisible(False)
         return False
+
+    def unclutter(self):
+        """抵抗・コンデンサのシルクの線のうち、ほかの部品のシルクに重なるものを Fab 層へ移す。移した数を返す。"""
+        boxes = []          # (ref, side, 長方形)
+        for ref in self.board.placed:
+            for g in self.board.fps[ref].GraphicalItems():
+                side = {pcbnew.F_SilkS: "F", pcbnew.B_SilkS: "B"}.get(g.GetLayer())
+                if side:
+                    boxes.append((ref, side, _box(g, SILK_GAP)))
+        moved = 0
+        for ref in self.board.placed:
+            if re.match(r"[A-Z]+", ref).group() not in ("R", "C"):
+                continue
+            for g in self.board.fps[ref].GraphicalItems():
+                side = {pcbnew.F_SilkS: "F", pcbnew.B_SilkS: "B"}.get(g.GetLayer())
+                if side and any(r != ref and sd == side and _hit(_box(g), bx) for r, sd, bx in boxes):
+                    g.SetLayer(pcbnew.F_Fab if side == "F" else pcbnew.B_Fab)
+                    moved += 1
+        return moved
 
     def label(self, text, x, y, angle, side):
         t = pcbnew.PCB_TEXT(self.board.board)
@@ -105,13 +136,18 @@ class Silk:
 def apply(board, labels=()):
     """(置けずに隠した部品番号, 置けなかった labels の行)"""
     s = Silk(board)
-    failed = [row for row in labels if not s.label(*row)]       # 説明の文字が先 (場所を決めてあるので)
+    s.unclutter()
+    s = Silk(board)             # 線を移したあとの空きで数え直す
+    failed = [row for row in labels if not s.label(*row[:5])]       # 説明の文字が先 (場所を決めてあるので)
+    named = {row[5] for row in labels if len(row) > 5 and row not in failed}
     hidden = []
     kind = lambda r: re.match(r"[A-Z]+", r).group()
     order = lambda r: (KEEP.index(kind(r)) if kind(r) in KEEP else 99, int(re.search(r"\d+", r).group()))
     for ref in sorted(board.placed, key=order):         # 手で触る部品から先に場所を取る
         field = board.fps[ref].Reference()
-        if kind(ref) not in KEEP:
+        if kind(ref) not in KEEP or ref in named:
+            field.SetVisible(False)
+        elif kind(ref) in BY_VALUE and s.place_ref(ref, value=True):
             field.SetVisible(False)
         elif not s.place_ref(ref):
             field.SetVisible(False)

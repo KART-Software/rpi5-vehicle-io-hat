@@ -1167,8 +1167,9 @@
 		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP302"
-			(at 2 -2.24325 0)
+			(at 0 -1.8 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "a6bf0310-792e-5369-ab55-027d83b1b67c")
 			(effects
 				(font
@@ -1178,8 +1179,8 @@
 			)
 		)
 		(property "Value" "TERM"
-			(at 0 1.9 0)
-			(layer "F.Fab")
+			(at 1.5 -2.24325 0)
+			(layer "F.SilkS")
 			(uuid "7495e8dc-baaa-56dd-a390-f160c8da58ce")
 			(effects
 				(font
@@ -1895,8 +1896,9 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP201"
-			(at -0.0013 -1.99455 0)
+			(at 0 -1.448 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "83e76060-a401-5259-9833-ea967926c539")
 			(effects
 				(font
@@ -1906,8 +1908,8 @@
 			)
 		)
 		(property "Value" "FAULT_5V"
-			(at 0 1.55 0)
-			(layer "F.Fab")
+			(at -0.0013 -1.99455 0)
+			(layer "F.SilkS")
 			(uuid "78fc10fc-4b4b-53bf-9e1a-f0b1b429598d")
 			(effects
 				(font
@@ -6112,16 +6114,6 @@
 			(layer "F.SilkS")
 			(uuid "fb1e3079-987d-5491-9e60-401596717d1d")
 		)
-		(fp_line
-			(start -0.107836 0.36)
-			(end 0.107836 0.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "1117dd2c-dcb0-5560-94be-f94ab9c783ea")
-		)
 		(fp_rect
 			(start -0.91 -0.46)
 			(end 0.91 0.46)
@@ -6132,6 +6124,16 @@
 			(fill no)
 			(layer "F.CrtYd")
 			(uuid "587ef3d4-5e62-5194-b6ff-f555c94ac3bf")
+		)
+		(fp_line
+			(start -0.107836 0.36)
+			(end 0.107836 0.36)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "e879e4b1-4596-50a8-8231-74bac33edec4")
 		)
 		(fp_rect
 			(start -0.5 -0.25)
@@ -8381,8 +8383,9 @@
 		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP402"
-			(at -4.229524 0 0)
+			(at 0 -1.8 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "5406df78-e0cb-5eef-923c-bf8c6caa69b4")
 			(effects
 				(font
@@ -8392,8 +8395,8 @@
 			)
 		)
 		(property "Value" "TERM"
-			(at 0 1.9 0)
-			(layer "F.Fab")
+			(at -3.824762 0 0)
+			(layer "F.SilkS")
 			(uuid "7ed7a1e4-1547-56b9-b84e-0a1148c3acc3")
 			(effects
 				(font
@@ -8659,8 +8662,9 @@
 		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP501"
-			(at 0 2.24325 0)
+			(at 0 -1.8 180)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "dfc47d6a-935d-5edc-9946-e3fea471d6a2")
 			(effects
 				(font
@@ -9387,7 +9391,7 @@
 		(descr "SMD Solder 3-pad Jumper, 1x1.5mm rounded Pads, 0.3mm gap, pads 1-2 bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP502"
-			(at -2.499999 4.14325 90)
+			(at 0 -1.8 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "e8f68d91-3bff-5697-8a69-76889dd2a811")
@@ -11095,7 +11099,7 @@
 		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP504"
-			(at 4.54325 1.5 90)
+			(at 0 -1.8 0)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "e59dd5f8-8572-52c2-92f0-2c309ae7a8d3")
@@ -11374,8 +11378,9 @@
 		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP303"
-			(at 4.229524 0 0)
+			(at 0 -1.8 180)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "619cd795-b1f0-5237-93bf-fafb7385d017")
 			(effects
 				(font
@@ -11385,8 +11390,8 @@
 			)
 		)
 		(property "Value" "STB"
-			(at 0 1.9 180)
-			(layer "F.Fab")
+			(at -3.277143 0 0)
+			(layer "F.SilkS")
 			(uuid "1d72635d-5c73-5af4-861c-b7921be24860")
 			(effects
 				(font
@@ -12158,8 +12163,9 @@
 		(descr "SMD Solder 3-pad Jumper, 1x1.5mm rounded Pads, 0.3mm gap, pads 1-2 bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP503"
-			(at 2 2.243251 0)
+			(at 0 -1.8 180)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "ee8c4148-d117-5e79-9071-f1ea9de20471")
 			(effects
 				(font
@@ -13638,8 +13644,9 @@
 		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP301"
-			(at 4.229524 0 0)
+			(at 0 -1.8 180)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "dd0550c1-b243-54b6-b86d-f224cb8cd680")
 			(effects
 				(font
@@ -13649,8 +13656,8 @@
 			)
 		)
 		(property "Value" "TERM"
-			(at 0 1.9 180)
-			(layer "F.Fab")
+			(at 3.824762 0 0)
+			(layer "F.SilkS")
 			(uuid "f6d12b1b-9537-501b-9b45-2125c3b37283")
 			(effects
 				(font
@@ -14809,8 +14816,9 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP501"
-			(at 1.4987 -3.39455 0)
+			(at 0 -1.448 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "70942f67-f7a0-5a3c-9f12-2ab9ff4cf4fb")
 			(effects
 				(font
@@ -15210,8 +15218,9 @@
 		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP401"
-			(at 0 -2.24325 0)
+			(at 0 -1.8 180)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "8d5a4174-bf58-57cd-b41d-929b9a07bafe")
 			(effects
 				(font
@@ -15221,8 +15230,8 @@
 			)
 		)
 		(property "Value" "TERM"
-			(at 0 1.9 180)
-			(layer "F.Fab")
+			(at 0 -2.24325 0)
+			(layer "F.SilkS")
 			(uuid "c3a1ed19-c33f-54c3-b5e7-d4b450d970f2")
 			(effects
 				(font
@@ -19851,8 +19860,9 @@
 		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP403"
-			(at 4.229524 0 0)
+			(at 0 -1.8 180)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "1ec2c85b-c057-53c6-b38b-11a802c109fb")
 			(effects
 				(font
@@ -19862,8 +19872,8 @@
 			)
 		)
 		(property "Value" "STB"
-			(at 0 1.9 180)
-			(layer "F.Fab")
+			(at -3.277143 0 0)
+			(layer "F.SilkS")
 			(uuid "6ae3ad3b-d657-5d93-835f-d8787aeae0f9")
 			(effects
 				(font
@@ -26549,16 +26559,6 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -0.153641 -0.38)
-			(end 0.153641 -0.38)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "02737cd8-78af-5f54-be87-d67169ff1b89")
-		)
-		(fp_line
 			(start -0.153641 0.38)
 			(end 0.153641 0.38)
 			(stroke
@@ -26578,6 +26578,16 @@
 			(fill no)
 			(layer "B.CrtYd")
 			(uuid "d2c678c3-1748-5897-8220-a521dd9b8ab3")
+		)
+		(fp_line
+			(start -0.153641 -0.38)
+			(end 0.153641 -0.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "03f98130-6514-5eaa-8310-cbecbccf0ba1")
 		)
 		(fp_rect
 			(start -0.525 0.27)
@@ -30980,16 +30990,6 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -0.153641 -0.38)
-			(end 0.153641 -0.38)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "98ecaf12-2035-5899-9ca9-92d011460beb")
-		)
-		(fp_line
 			(start -0.153641 0.38)
 			(end 0.153641 0.38)
 			(stroke
@@ -31009,6 +31009,16 @@
 			(fill no)
 			(layer "B.CrtYd")
 			(uuid "e8014610-df54-5b46-a5b5-8e2b03457267")
+		)
+		(fp_line
+			(start -0.153641 -0.38)
+			(end 0.153641 -0.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "e7585f2e-4bef-5d13-aece-ad5297bac6bc")
 		)
 		(fp_rect
 			(start -0.525 0.27)
@@ -33253,16 +33263,6 @@
 			(layer "B.SilkS")
 			(uuid "a3a18f9d-5d1c-512c-9139-ec75de34f81e")
 		)
-		(fp_line
-			(start -0.153641 0.38)
-			(end 0.153641 0.38)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "b5f5c3a8-ebda-5840-8792-39209a643bd1")
-		)
 		(fp_rect
 			(start -0.93 0.47)
 			(end 0.93 -0.47)
@@ -33273,6 +33273,16 @@
 			(fill no)
 			(layer "B.CrtYd")
 			(uuid "7206fe10-ecd5-5342-87a5-8dff4b02b866")
+		)
+		(fp_line
+			(start -0.153641 0.38)
+			(end 0.153641 0.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "887f7f64-2391-54c4-b9c8-ae5c069710ab")
 		)
 		(fp_rect
 			(start -0.525 0.27)
@@ -33400,16 +33410,6 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -0.153641 -0.38)
-			(end 0.153641 -0.38)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "be1472f6-76ef-535d-a20f-b318f9e25fa4")
-		)
-		(fp_line
 			(start -0.153641 0.38)
 			(end 0.153641 0.38)
 			(stroke
@@ -33429,6 +33429,16 @@
 			(fill no)
 			(layer "B.CrtYd")
 			(uuid "d082674d-cbcd-5966-a1c4-66870c8fdc50")
+		)
+		(fp_line
+			(start -0.153641 -0.38)
+			(end 0.153641 -0.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "bf1aee44-bac5-564a-9085-8ef106f9f968")
 		)
 		(fp_rect
 			(start -0.525 0.27)
@@ -36731,8 +36741,9 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP101"
-			(at 1.99585 -1 90)
+			(at 0 1.448 0)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "56e72f7c-7ca5-5fc6-930d-8f542e1467ed")
 			(effects
 				(font
@@ -36743,8 +36754,8 @@
 			)
 		)
 		(property "Value" "PGOOD"
-			(at 0 -1.55 0)
-			(layer "B.Fab")
+			(at 1.99585 -1.5 90)
+			(layer "B.SilkS")
 			(uuid "b2795f22-9700-5aa2-ab54-efa6dbb94669")
 			(effects
 				(font
@@ -39480,26 +39491,6 @@
 		(sheetfile "power_in.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.107836 -0.36)
-			(end 0.107836 -0.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "2ac4fbdb-e2c2-594a-91fc-7a4313f05311")
-		)
-		(fp_line
-			(start -0.107836 0.36)
-			(end 0.107836 0.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "2e618cfc-7350-5260-a950-f8be86a3ef58")
-		)
 		(fp_rect
 			(start -0.91 0.46)
 			(end 0.91 -0.46)
@@ -39510,6 +39501,26 @@
 			(fill no)
 			(layer "B.CrtYd")
 			(uuid "6738e85a-5596-5db3-9119-03d616993813")
+		)
+		(fp_line
+			(start -0.107836 -0.36)
+			(end 0.107836 -0.36)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "1893dd2c-1060-5a60-a151-66144f26658d")
+		)
+		(fp_line
+			(start -0.107836 0.36)
+			(end 0.107836 0.36)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "cc42ebf4-ad18-5873-9c15-a66d465c553f")
 		)
 		(fp_rect
 			(start -0.5 0.25)
@@ -40997,16 +41008,6 @@
 			(layer "B.SilkS")
 			(uuid "98ed92af-fb61-5dfe-97fb-5fb5e3a63cd3")
 		)
-		(fp_line
-			(start -0.153641 0.38)
-			(end 0.153641 0.38)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "a5173695-cdf6-5202-80b6-73365da6e5fe")
-		)
 		(fp_rect
 			(start -0.93 0.47)
 			(end 0.93 -0.47)
@@ -41017,6 +41018,16 @@
 			(fill no)
 			(layer "B.CrtYd")
 			(uuid "1dc5b90e-8de1-5607-ab9c-f43482039465")
+		)
+		(fp_line
+			(start -0.153641 0.38)
+			(end 0.153641 0.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "ab06989f-0b84-5098-8272-75d9d0741b7a")
 		)
 		(fp_rect
 			(start -0.525 0.27)
@@ -45763,6 +45774,17 @@
 			)
 		)
 	)
+	(gr_text "D_SEL"
+		(at 109 56.75 0)
+		(layer "F.SilkS")
+		(uuid "07efec1f-83ca-5c16-b909-b4b3a7deb79c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
 	(gr_text "RPI5 VEHICLE IO"
 		(at 110.5 98.4 0)
 		(layer "F.SilkS")
@@ -45785,10 +45807,76 @@
 			)
 		)
 	)
+	(gr_text "TP501"
+		(at 114 56.75 0)
+		(layer "F.SilkS")
+		(uuid "8ac6e73a-9467-5742-ba69-4ba7435e3de7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
 	(gr_text "GNSS USB"
 		(at 114.4 94.1 0)
 		(layer "F.SilkS")
 		(uuid "80a69534-c57f-5053-aa56-51e349a24a0e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "MOSI"
+		(at 118.6 56.75 0)
+		(layer "F.SilkS")
+		(uuid "08b9f5a1-bf9d-501a-9057-ed582540cae2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "UART_TX"
+		(at 123.95 56.75 0)
+		(layer "F.SilkS")
+		(uuid "50c7813b-3a09-5d69-a887-6f957bf6e185")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "UART_RX"
+		(at 129.4 59.25 0)
+		(layer "F.SilkS")
+		(uuid "0bfda8a9-2036-5d67-9b28-73cd35f09c77")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "CAN1"
+		(at 129.6 74.9 0)
+		(layer "F.SilkS")
+		(uuid "56721682-e82a-533f-9d66-1c353aa9c1aa")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "CAN2"
+		(at 129.6 83.7 0)
+		(layer "F.SilkS")
+		(uuid "b2b7dd72-d332-5202-9ba1-4ee20c514f83")
 		(effects
 			(font
 				(size 1 1)
