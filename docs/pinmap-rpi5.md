@@ -1,6 +1,6 @@
 # Raspberry Pi 5 版 ピンマップ
 
-更新: 2026-11-26 (IMU を SPI0 に追加。クロックに OR ゲート)
+更新: 2026-11-28 (ID EEPROM の電源を 1 番ピンから 17 番ピンへ。基板の配置の都合)
 
 Raspberry Pi 5 の 40 ピンヘッダ (2.54 mm ピッチ) と HAT 上の回路の対応。
 
@@ -12,7 +12,7 @@ Raspberry Pi 5 の 40 ピンヘッダ (2.54 mm ピッチ) と HAT 上の回路�
 
 | ピン | Pi 信号 | HAT での接続先 |
 |---|---|---|
-| 1 | 3.3V | ID EEPROM の電源のみ |
+| 1 | 3.3V | 未接続 |
 | 2 | 5V | 5V 降圧出力 (Pi へ給電) |
 | 3 | GPIO2 (SDA1) | 余り (直列 470 Ω を通ってメインコネクタの 9 番) |
 | 4 | 5V | 5V 降圧出力 (Pi へ給電) |
@@ -28,7 +28,7 @@ Raspberry Pi 5 の 40 ピンヘッダ (2.54 mm ピッチ) と HAT 上の回路�
 | 14 | GND | GND |
 | 15 | GPIO22 | GNSS EXTINT |
 | 16 | GPIO23 | GNSS TIMEPULSE (PPS) |
-| 17 | 3.3V | 未接続 |
+| 17 | 3.3V | ID EEPROM の電源のみ (2026-11-28。EEPROM を 27・28 番の真南に置いたので、近いほうの 3.3 V ピンから取る) |
 | 18 | GPIO24 | CAN1 INT |
 | 19 | GPIO10 (SPI0 MOSI) | ADC SDI、スイッチ IC SI |
 | 20 | GND | GND |
