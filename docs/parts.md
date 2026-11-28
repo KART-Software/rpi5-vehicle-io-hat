@@ -1,10 +1,12 @@
-# 部品とライブラリの対応
+# 部品とライブラリの対応 (Raspberry Pi 5 版)
 
-更新: 2026-11-23 (v2 の ADC の部品を追加)
+更新: 2026-11-28 (Pi 5 版だけの内容に整理した。RTC、ADC モジュール、DEBIX 用のコネクタとヒューズを消し、型番の決まった 2 行を直した)
 
 選定した部品ごとに、発注型番、KiCad のシンボル、フットプリントをまとめる。「照合」は、フットプリントのランド寸法とピン番号をメーカーの図面と突き合わせたかどうか。
 
-`hat:` と `hat_modules:` はこのリポジトリの `lib/` にあるライブラリ、それ以外は KiCad 10 の標準ライブラリ。`lib/` のシンボルはどちらも `tools/gen_symbols.py` がピン表から生成する (手で編集しない)。
+`hat:` と `hat_modules:` はこのリポジトリの `lib/` にあるライブラリ、それ以外は KiCad 10 の標準ライブラリ。`lib/` のシンボルはどちらも `tools/gen_symbols.py` がピン表から生成する (手で編集しない)。`hat_modules:` (ADC モジュールの記号) は、今の回路図では使っていない。
+
+発注に使う型番と LCSC の番号の表は `fab/parts.csv` (`tools/fab.py` が部品表を作るときに、値とフットプリントで引く)。DEBIX 版だけの部品 (RTC、ADC モジュール、2.0 mm ピッチのソケットなど) は `debix-hat` リポジトリの `docs/parts.md`。
 
 ## IC
 
@@ -17,26 +19,24 @@
 | 電流制限スイッチ (センサ用 5V) | TPS2553DBVR | `hat:TPS2553DBV` | `Package_TO_SOT_SMD:SOT-23-6` | 未 |
 | センサ用 5V の理想ダイオード (2026-11-26) | LM74700QDBVRQ1 (入力と同じ品) + AO3404A (C30010、30 V、VGS ±20 V、25 mΩ。JLC 15171 個、$0.12) | `Power_Management:LM74700`、`Transistor_FET:AO3400A` (1 G、2 S、3 D) | `Package_TO_SOT_SMD:SOT-23-6`、`Package_TO_SOT_SMD:SOT-23` | 未 |
 | 外部用 3.3V のトラッキング LDO (2026-11-26) | Infineon TLE4250-2G (C976300。JLC 6443 個、$0.60) | `hat:TLE4250-2G` (1 ADJ/EN、2・5 GND、3 I、4 Q) | `hat:Infineon_PG-SCT595-5` (自作。2026-11-27。データシート Rev. 1.0 の図 3・図 4 から。5 番は幅 1.2 mm の足で 1 番と 2 番の向かいにまたがるので、標準の SOT-23-5 のランドでは足の半分しか載らない。ランドは幅 0.5 / 0.75 / 1.3 mm、長さ 1.1 mm) | 未 (実物との照合) |
-| 外部用 3.3V の出力コンデンサ | 4.7 µF 25 V X5R 0603 (型番は未選定) | `Device:C` | `Capacitor_SMD:C_0603_1608Metric` | 未 |
+| 外部用 3.3V の出力コンデンサ | 4.7 µF 25 V X5R 0603。0603X475K250CT (C2992628。`fab/parts.csv`) | `Device:C` | `Capacitor_SMD:C_0603_1608Metric` | 未 |
 | CAN トランシーバ | TCAN1044AVDDFRQ1 | `hat:TCAN1044AV` | `Package_TO_SOT_SMD:Texas_DDF0008A_SOT-8_1.6x2.9mm_P0.65mm` | 済 (TI 図面 4222047/E と同一) |
 | CAN 用 TVS | ESD2CANFD24DBZRQ1 | `Power_Protection:NUP2105L` (1・2 = 信号線、3 = GND) | `Package_TO_SOT_SMD:SOT-23` | 済 (ピン配置) |
 | スイッチ入力 | TIC12400QDCPRQ1 | `hat:TIC12400-Q1` | `Package_SO:HTSSOP-38-1EP_4.4x9.7mm_P0.5mm_EP2.74x4.75mm_ThermalVias` | 済 |
 | GNSS | ZED-X20P | `RF_GPS:ZED-F9P` (ピン互換) | `RF_GPS:ublox_ZED` | 未 (マニュアルの推奨寸法との照合が残る) |
 | V_USB 用 LDO | TPS7A2033PDBVR | `Regulator_Linear:TPS7A20xxxDBV` | `Package_TO_SOT_SMD:SOT-23-5` | 未 |
 | USB の ESD 保護 | TPD2E2U06DRLR | `Power_Protection:TPD2E2U06DRL` | `Package_TO_SOT_SMD:SOT-553` | 未 |
-| RTC (DEBIX 版) | RV-3032-C7-32.768kHz-2.5ppm-TA-QA (RV-3028-C7 の在庫が無いので替えた。2026-11-19) | `hat:RV-3032-C7` (`gen_symbols.py` が KiCad の RV-3028-C7 の記号を写し、ピン番号だけ付け替える) | `Package_SON:MicroCrystal_C7_SON-8_1.5x3.2mm_P0.9mm` | 未 (ピン番号はデータシートのブロック図と照合済み。ランドは未照合) |
-| CAN コントローラ (Pi 5 版) | MCP2518FDT-E/QBB | `hat:MCP2518FD_QBB` (ピン番号は標準の `Interface_CAN_LIN:MCP2518FD-xQBB` と同じ。配線しやすいピン並びにしたもの) | `Package_DFN_QFN:DFN-14-1EP_3x4.5mm_P0.65mm_EP1.65x4.25mm` | 未 |
-| 40 MHz 発振器 (Pi 5 版) | SiT8924BA-22-33E-40.000000 | `Oscillator:SiT8008xx-2x-xxE` | `Oscillator:Oscillator_SMD_SiT_PQFN-4Pin_3.2x2.5mm` | 済 |
-| IMU (Pi 5 版。2026-11-26) | ST ASM330LHHTR (C459826。JLC の実装用の在庫 9457 個、$5.5。2026-11-22 の一覧) | `hat:ASM330LHH` (ピン番号はデータシート DocID031239 Rev 3 の表 2) | `Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y` | 未 (ランド図との照合が残る) |
-| IMU のクロックのゲート (Pi 5 版。2026-11-26) | Nexperia 74LVC1G32GW,125 (C12516。JLC の実装用の在庫 19098 個、$0.09。2026-11-22 の一覧) | `74xGxx:74LVC1G32` (1 B、2 A、3 GND、4 Y、5 VCC。データシートの表 3) | `Package_TO_SOT_SMD:SOT-353_SC-70-5` | 未 (外形図との照合が残る) |
-| ADC モジュール | (自作モジュール) | `hat_modules:ADS8688A_Module` | `hat:ADS8688A_Module` | 済 (Altium の PcbLib と全パッド一致) |
-| ADC (v2 だけ。2026-11-23) | ADS8688AIDBTR (C2670630。JLC の実装用の在庫 40 個、$12.6)。ALARM を使わないので ADS8688IDBTR (C527390。在庫 2760 個、$9.2) でも同じ基板で動く | `hat:ADS8688A` (ピン番号はデータシート SBAS680 の DBT のピン表。KiCad 標準の `Analog_ADC:ADS8688` と同じ番号) | `Package_SO:TSSOP-38_4.4x9.7mm_P0.5mm` | 未 (ランドは KiCad 標準。TI の図面 MPDS368 との照合が残る) |
+| CAN コントローラ | MCP2518FDT-E/QBB | `hat:MCP2518FD_QBB` (ピン番号は標準の `Interface_CAN_LIN:MCP2518FD-xQBB` と同じ。配線しやすいピン並びにしたもの) | `Package_DFN_QFN:DFN-14-1EP_3x4.5mm_P0.65mm_EP1.65x4.25mm` | 未 |
+| 40 MHz 発振器 | SiT8924BA-22-33E-40.000000 | `Oscillator:SiT8008xx-2x-xxE` | `Oscillator:Oscillator_SMD_SiT_PQFN-4Pin_3.2x2.5mm` | 済 |
+| IMU (2026-11-26) | ST ASM330LHHTR (C459826。JLC の実装用の在庫 9457 個、$5.5。2026-11-22 の一覧) | `hat:ASM330LHH` (ピン番号はデータシート DocID031239 Rev 3 の表 2) | `Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y` | 未 (ランド図との照合が残る) |
+| IMU のクロックのゲート (2026-11-26) | Nexperia 74LVC1G32GW,125 (C12516。JLC の実装用の在庫 19098 個、$0.09。2026-11-22 の一覧) | `74xGxx:74LVC1G32` (1 B、2 A、3 GND、4 Y、5 VCC。データシートの表 3) | `Package_TO_SOT_SMD:SOT-353_SC-70-5` | 未 (外形図との照合が残る) |
+| ADC (2026-11-23 から基板に直接実装) | ADS8688AIDBTR (C2670630。JLC の実装用の在庫 40 個、$12.6)。ALARM を使わないので ADS8688IDBTR (C527390。在庫 2760 個、$9.2) でも同じ基板で動く | `hat:ADS8688A` (ピン番号はデータシート SBAS680 の DBT のピン表。KiCad 標準の `Analog_ADC:ADS8688` と同じ番号) | `Package_SO:TSSOP-38_4.4x9.7mm_P0.5mm` | 未 (ランドは KiCad 標準。TI の図面 MPDS368 との照合が残る) |
 
 ## 受動部品・保護部品
 
 | 部品 | 発注型番 | フットプリント | 照合 |
 |---|---|---|---|
-| ヒューズ | 0452004.MRL (DEBIX 版) / 0452005.MRL (Pi 5 版) | `Fuse:Fuse_Littelfuse-NANO2-451_453` | 済 |
+| ヒューズ | 0452005.MRL (5 A) | `Fuse:Fuse_Littelfuse-NANO2-451_453` | 済 |
 | 12V 入力 TVS | SMBJ24CA (代替 TPSMB2616CA) | `Diode_SMD:D_SMB` | 未 |
 | 入力 EMI フィルタ | BLM31KN121SH1 (120 Ω / 100 MHz、6 A、9 mΩ) | `Inductor_SMD:L_1206_3216Metric` | 未 |
 | 5V → 降圧入力のショットキー | PMEG4010EH (40 V、1 A) | `Diode_SMD:D_SOD-123F` | 未 |
@@ -47,9 +47,9 @@
 | 充電用ショットキー | BAS70H | `Diode_SMD:D_SOD-123F` | 未 |
 | アンテナのバイアス用インダクタ | LQG15HS47NJ02 | `Inductor_SMD:L_0402_1005Metric` | 未 |
 | フェライトビーズ | BLM15HB121SH1 | `Inductor_SMD:L_0402_1005Metric` | 未 |
-| スイッチ入力の ESD 用コンデンサ | 15 nF 50 V X7R、0402 (型番は未選定。例: GRM155R71H153KA12) | `Capacitor_SMD:C_0402_1005Metric` | 未 |
+| スイッチ入力の ESD 用コンデンサ | Samsung CL05B153KB5VPNC (C472435。15 nF 50 V X7R、0402、AEC-Q200、ソフト端子。2026-11-18 に決めた。`docs/spec.md` 3.6 節) | `Capacitor_SMD:C_0402_1005Metric` | 未 |
 
-v2 の ADC (モジュールをやめて直接載せた分。2026-11-23)。在庫は JLC の実装用の数で、JLCPCB の部品の一覧 (2026-11-22 付け。KiCad の MCP サーバーの
+ADC のまわりの受動部品 (モジュールをやめて直接載せた分。2026-11-23)。在庫は JLC の実装用の数で、JLCPCB の部品の一覧 (2026-11-22 付け。KiCad の MCP サーバーの
 `download_jlcpcb_database` で取り込んだもの) から読んだ。同じ日に jlcsearch の検索で見た数は LCSC (通販) の在庫に近く、実装用の数とは合わなかった
 (ADS8688IDBTR 7444 と 2760、YC124-FR-071KL 8015 と 8)。
 
@@ -57,8 +57,7 @@ v2 の ADC (モジュールをやめて直接載せた分。2026-11-23)。在庫
 |---|---|---|---|---|
 | 入力の 1 kΩ (4 素子のアレイ ×4) | 4D02WGF1001TCE (C2769475、1 %)。代替は 5 % の YC124-JR-071KL (C326869) か 4D02WGJ0102TCE (C25726)。1 % の YC124-FR-071KL は在庫 8 個で使えない | 46835 (代替 154693・133727) | `Resistor_SMD:R_Array_Convex_4x0402` | 未 |
 | 入力の 10 nF ×8 (C0G、0402) | GRM1555CYA103JE01D (C1518210、村田、35 V、±5 %)。代替 CGA0402C0G103J250GT (C36911359、HRE、25 V) | 5340 (代替 2305)。0402 の C0G の 10 nF で在庫があるのはこの 2 品だけ | `Capacitor_SMD:C_0402_1005Metric` | 未 |
-| REFCAP の 22 µF | CL21A226MAQNNNE (C45783、25 V X5R、0805、Basic) | 3360923 | `Capacitor_SMD:C_0805_2012Metric` | 未 |
-| REFIO のコンデンサ (2026-11-26 から 22 µF 0805。REFCAP の 22 µF と同じ品にする。右は前の 10 µF の品) | CL10A106MA8NRNC (C96446、25 V X5R、0603、Basic)。モジュールは GRT188R61E106ME13D | 4819523 | `Capacitor_SMD:C_0603_1608Metric` | 未 |
+| REFCAP・REFIO の 22 µF (REFIO は 2026-11-26 に 10 µF 0603 から替えた。前の品は CL10A106MA8NRNC、C96446) | CL21A226MAQNNNE (C45783、25 V X5R、0805、Basic) | 3360923 | `Capacitor_SMD:C_0805_2012Metric` | 未 |
 | AVDD・DVDD の 10 µF | CL05A106MP5NUNC (C315248、10 V X5R、0402) | 415202 | `Capacitor_SMD:C_0402_1005Metric` | 未 |
 | AVDD・REFCAP の 1 µF | CL05A105KA5NQNC (C52923、25 V X5R、0402、Basic) | 7514754 | `Capacitor_SMD:C_0402_1005Metric` | 未 |
 | AVDD のフェライトビーズ | BLM15AG601SN1D (C76884、600 Ω / 100 MHz、300 mA、0.52 Ω) | 1305141 | `Inductor_SMD:L_0402_1005Metric` | 未 |
@@ -72,9 +71,7 @@ v2 の ADC (モジュールをやめて直接載せた分。2026-11-23)。在庫
 | GNSS USB | GCT USB4145-03-0230-C | `Connector:USB_C_Receptacle_USB2.0_16P` | `hat:USB_C_Receptacle_GCT_USB4145-03-xxxx-C_16P_TopMnt_Vertical` | 済 (GCT 図面 rev A2 の寸法から作成) |
 | GNSS アンテナ (基板端) | Samtec SMA-J-P-H-ST-EM1 | `Connector:Conn_Coaxial` | `Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount` | 済 |
 | GNSS アンテナ (垂直) | Würth 60312002114503 | `Connector:Conn_Coaxial` | `Connector_Coaxial:SMA_Wurth_60312002114503_Vertical` | 済 |
-| DEBIX の J2 の相手 | 2×20、2.0 mm ピッチのソケット | `Connector_Generic:Conn_02x20_Odd_Even` | `Connector_PinSocket_2.00mm:PinSocket_2x20_P2.00mm_Vertical` | 未 |
-| デバッグ UART (DEBIX 版) | 1×6、1.27 mm ピッチのピンヘッダ | `Connector_Generic:Conn_01x06` | `Connector_PinHeader_1.27mm:PinHeader_1x06_P1.27mm_Vertical` | 未 |
-| Pi 5 の 40 ピンの相手 | 2×20、2.54 mm ピッチのソケット | `Connector_Generic:Conn_02x20_Odd_Even` | `Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical` | 未 |
+| ホストのヘッダ J1 (Pi 5 の 40 ピンの相手) | 2×20、2.54 mm ピッチのソケット (高さ 8.5 mm。`docs/mechanical.md`) | `Connector_Generic:Conn_02x20_Odd_Even` | `Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical` | 未 |
 
 ## コネクタの相手側 (ハーネス)
 

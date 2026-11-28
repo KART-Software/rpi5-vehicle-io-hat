@@ -19,9 +19,9 @@ Raspberry Pi 5 の 40 ピンヘッダ (2.54 mm ピッチ) と HAT 上の回路�
 | 5 | GPIO3 (SCL1) | 余り (直列 470 Ω を通ってメインコネクタの 34 番) |
 | 6 | GND | GND |
 | 7 | GPIO4 | GNSS RESET (HAT 側に 10 kΩ のプルアップ) |
-| 8 | GPIO14 (TXD0) | GNSS RXD2 (JP3 で RXD1 に切替) |
+| 8 | GPIO14 (TXD0) | GNSS RXD2 (JP503 で RXD1 に切替) |
 | 9 | GND | GND |
-| 10 | GPIO15 (RXD0) | GNSS TXD2 (JP2 で TXD1 に切替) |
+| 10 | GPIO15 (RXD0) | GNSS TXD2 (JP502 で TXD1 に切替) |
 | 11 | GPIO17 | GNSS CS |
 | 12 | GPIO18 | GNSS TIMEPULSE (PPS) |
 | 13 | GPIO27 | GNSS EXTINT |
@@ -42,7 +42,7 @@ Raspberry Pi 5 の 40 ピンヘッダ (2.54 mm ピッチ) と HAT 上の回路�
 | 28 | GPIO1 (ID_SC) | 未接続 (同上) |
 | 29 | GPIO5 (SPI3 MISO) | GNSS MISO |
 | 30 | GND | GND |
-| 31 | GPIO6 (SPI3 MOSI) | GNSS MOSI (JP4 で切り離し) |
+| 31 | GPIO6 (SPI3 MOSI) | GNSS MOSI (JP504 で切り離し) |
 | 32 | GPIO12 | スイッチ IC INT |
 | 33 | GPIO13 | CAN0 INT |
 | 34 | GND | GND |
@@ -78,13 +78,18 @@ Raspberry Pi 5 の 40 ピンヘッダ (2.54 mm ピッチ) と HAT 上の回路�
 
 ## ジャンパ
 
-| ジャンパ | 既定 | 切替後 |
-|---|---|---|
-| JP1: ZED D_SEL (47 番) と GND | 閉 (SPI モード) | 開 (UART モード) |
-| JP2: GPIO15 (RXD0) のつなぎ先 | ZED TXD2 (27 番) | ZED TXD1 (42 番) |
-| JP3: GPIO14 (TXD0) のつなぎ先 | ZED RXD2 (26 番) | ZED RXD1 (43 番) |
-| JP4: GPIO6 (SPI3 MOSI) と ZED 43 番 | 閉 | 開 (UART モード時) |
-| CAN 終端 (ch0 / ch1) | 閉 (120 Ω あり) | 開 |
+はんだジャンパ。どれも部品面にあり、既定の側は、はんだを盛らなくてもつながっている (フットプリントが `Bridged` の品)。基板のシルクには、部品番号の代わりに役目の名前が出ている。部品番号は 2026-11-28 の回路図のもの (`blocks/gnss.py`、`blocks/can.py`。以前は JP1〜JP4)。回路図とシルクの CAN1・CAN2 は、「全ピン」の表の CAN0・CAN1 に当たる。
+
+| ジャンパ (シルクの名前) | つなぐ所 | 既定 | 切替後 |
+|---|---|---|---|
+| JP501 (D_SEL) | ZED D_SEL (47 番) と GND | 閉 (SPI モード) | 開 (UART モード) |
+| JP502 (UART_RX) | GPIO15 (RXD0) のつなぎ先 (3 端子) | ZED TXD2 (27 番) | ZED TXD1 (42 番) |
+| JP503 (UART_TX) | GPIO14 (TXD0) のつなぎ先 (3 端子) | ZED RXD2 (26 番。直列 10 kΩ の R516 を通る) | ZED RXD1 (43 番) |
+| JP504 (MOSI) | GPIO6 (SPI3 MOSI。直列 33 Ω の R511 のあと) と ZED 43 番 | 閉 | 開 (UART モード時) |
+| JP301・JP302 (TERM) | CAN1 (「全ピン」の表の CAN0) の終端。JP301 が CANH と 60.4 Ω のあいだ、JP302 が 60.4 Ω と CANL のあいだ (2 個の 60.4 Ω の中点は 4.7 nF で GND へ) | 閉 (終端あり) | 2 個とも開 (終端なし) |
+| JP303 (STB) | CAN1 (「全ピン」の表の CAN0) のトランシーバの STB と GND | 閉 (常時動作) | 開 (IC の中のプルアップでスタンバイ) |
+| JP401・JP402 (TERM) | CAN2 (「全ピン」の表の CAN1) の終端。JP401 が CANH の側、JP402 が CANL の側 (CAN1 と同じ回路) | 閉 (終端あり) | 2 個とも開 (終端なし) |
+| JP403 (STB) | CAN2 (「全ピン」の表の CAN1) のトランシーバの STB と GND | 閉 (常時動作) | 開 (IC の中のプルアップでスタンバイ) |
 
 ## 未確認の点
 

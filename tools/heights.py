@@ -1,8 +1,8 @@
-"""裏面の部品 (と挿入部品の足) が、DEBIX の部品の真上の高さ制限に収まるかを見る。
+"""裏面の部品 (と挿入部品の足) が、ホストの基板 (Pi 5) の部品の真上の高さ制限に収まるかを見る。
 
     python3 tools/heights.py [ブロック,...]      # 省くと全ブロック
 
-高さは外形ごとの代表値 (下の表)。本体の範囲は Fab 層の図形から取る。制限の範囲は mech/debix-infinity.json から (show.height_limits)。
+高さは外形ごとの代表値 (下の表)。本体の範囲は Fab 層の図形から取る。制限の範囲は floorplan.MECH の mech/*.json から (show.height_limits)。
 """
 import sys
 from pathlib import Path

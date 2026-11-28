@@ -18,6 +18,7 @@ python3 tools/build_pcb.py             # 白紙から基板 (位置の決まっ�
 python3 tools/check.py                 # DRC エラー 0、食い違い 0、未接続 0 が合格
 python3 tools/heights.py
 python3 tools/dfm_drc.py board/rpi5-vehicle-io-hat.kicad_pcb
+python3 tools/fab.py                   # 製造と実装に出すデータ (out/fab/)。部品表と配置ファイルの点検つき
 ```
 
 - 基板は毎回白紙から作る。2 回流して同じファイルになることを確かめる。
@@ -32,6 +33,9 @@ python3 tools/dfm_drc.py board/rpi5-vehicle-io-hat.kicad_pcb
 - 回路図は IC のまわりを線で結び、ラベルは離れた所とシートをまたぐ信号だけ。
 - 座標は基板座標 (部品面から見て左下が原点、mm)。KiCad 上の座標とは `x_kicad = x + 100`、`y_kicad = 106 − y`。
 - ビアは 0.5 / 0.25 mm、間隔 0.15 mm、信号 0.15 mm。同じネットのパッドとも 0.1 mm 空ける。信号のビアの 1 mm 以内に GND のビア。
+- シルクの説明の文字と、場所を決めて置く部品の名前は `floorplan.py` の `SILK`。ジャンパとテストパッドは値 (役目の名前) がシルクに出るので、回路図の値を役目の名前にする。
+- 発注型番と LCSC の番号は `fab/parts.csv` (値とフットプリントで引く)。部品を足したら行を足す。
+- ヘッダまわりの線 (`trunks.py` の `_header()`) を引き直すときは `tools/header_search/` (使い方は `plan.py` の先頭)。
 - 図の強調は層の色のまま、実際の線幅 +0.1 mm 以下。太い印で下や脇の線を隠さない。
 - 部品・仕様を変えたら `docs/spec.md` (決めた理由も) と `docs/parts.md` を直す。日付を書く。
 - 段階ごとに図と数字を見せて確認してから次へ進む。
