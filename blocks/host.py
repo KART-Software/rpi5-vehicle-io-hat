@@ -6,12 +6,14 @@ from sch import Sheet
 
 J1 = {
     1: None,                                      # Pi の 3.3 V。つながない (HAT の 3.3 V は 5 V から自分で作る)
-    2: "+5V", 3: "HDR_GPIO2", 4: "+5V", 5: "HDR_GPIO3", 6: "GND", 7: "GNSS_SPI_CS", 8: "GNSS_UART_TX", 9: "GND",
-    10: "GNSS_UART_RX", 11: "CAN2_CS", 12: "CAN1_CS", 13: "GNSS_RESET", 14: "GND", 15: "GNSS_EXTINT", 16: "GNSS_PPS",
+    # GPIO として使うピン (CS、割り込み、RESET、PPS) は、基板の通り道に合わせて 2026-11-28 に割り当て直した (trunks.py の _header)。
+    # SPI0・SPI1・SPI3・UART0 のピンはハードウェアで決まっているので動かしていない
+    2: "+5V", 3: "HDR_GPIO2", 4: "+5V", 5: "HDR_GPIO3", 6: "GND", 7: "GNSS_RESET", 8: "GNSS_UART_TX", 9: "GND",
+    10: "GNSS_UART_RX", 11: "GNSS_SPI_CS", 12: "GNSS_PPS", 13: "GNSS_EXTINT", 14: "GND", 15: "CAN1_CS", 16: "CAN2_CS",
     17: None,                                     # Pi の 3.3 V (2 本目)。つながない
-    18: "CAN2_INT", 19: "HDR_MSPI_MOSI", 20: "GND", 21: "MSPI_MISO", 22: "CAN1_INT", 23: "HDR_MSPI_SCLK", 24: "HDR_ADC_CS",
+    18: "IMU_CS", 19: "HDR_MSPI_MOSI", 20: "GND", 21: "MSPI_MISO", 22: "HDR_SW_CS", 23: "HDR_MSPI_SCLK", 24: "HDR_ADC_CS",
     25: "GND", 26: "GNSS_SPI_CLK", 27: None, 28: None, 29: "GNSS_SPI_MISO", 30: "GND", 31: "GNSS_SPI_MOSI",
-    32: "IMU_INT", 33: "SW_INT", 34: "GND", 35: "CAN_SPI_MISO", 36: "IMU_CS", 37: "HDR_SW_CS", 38: "CAN_SPI_MOSI",
+    32: "SW_INT", 33: "CAN1_INT", 34: "GND", 35: "CAN_SPI_MISO", 36: "CAN2_INT", 37: "IMU_INT", 38: "CAN_SPI_MOSI",
     39: "GND", 40: "CAN_SPI_SCK",
 }
 # SPI0 の直列抵抗のアレイ (k 番の向かいが 9 − k 番)。1〜4 番がヘッダの側
@@ -97,13 +99,13 @@ RN_SV = {"SW_CS": (32.5, 36.3), "MSPI_SCLK": (33.25, 36.9), "MSPI_MOSI": (33.75,
 RN_STUB = {"SW_CS": [], "MSPI_SCLK": [(33.0, 37.3), (33.25, 37.05)], "MSPI_MOSI": [(33.5, 37.35), (33.75, 37.1)],
            "ADC_CS": [(34.0, 37.4), (34.25, 37.15)]}
 RN_PIN = {"SW_CS": 1, "MSPI_SCLK": 2, "MSPI_MOSI": 3, "ADC_CS": 4}
-# ヘッダのピン → RN1 の北のビア (内層 2)。SCLK は MOSI の西へ回り、斜め (x + y = 一定) に東へ寄る
+# ヘッダのピン → RN1 の北のビア (内層 2)。SCLK は MOSI の西へ回り、斜め (x + y = 一定) に東へ寄る。
+# 斜めの 2 本は MISO (trunks.py。x + y = 77.95) に 0.3 mm で寄せて、南西側を CAN1 の CS と IMU・SW_INT の 4 本に空ける
 SPI_IN = {
     # SCLK (23 番、内側): 2 列のあいだ (Y 52.35) を西へ行き、17・18 番と 19・20 番のあいだを南へ
-    "MSPI_SCLK": [pin(23), (35.19, 52.35), (30.41, 52.35), (30.11, 52.05), (30.11, 46.85), (31.65, 45.31), (31.65, 44.4),
-                  (33.0, 43.05), (33.0, 39.3)],
+    "MSPI_SCLK": [pin(23), (35.19, 52.35), (30.41, 52.35), (30.11, 52.05), (30.11, 46.85), (33.0, 43.96), (33.0, 39.3)],
     # MOSI (19 番、内側): 真南へ
-    "MSPI_MOSI": [pin(19), (31.23, 50.0), (31.95, 49.28), (31.95, 44.6), (33.5, 43.05), (33.5, 39.9)],
+    "MSPI_MOSI": [pin(19), (31.23, 50.0), (31.95, 49.28), (31.95, 45.57), (33.5, 44.02), (33.5, 39.9)],
 }
 # 裏面のまま RN1 まで行く 2 本 (ビア無し):
 # SW_CS (37 番、内側): 35・36 番と 37・38 番のあいだを北へ抜け、外側の列の北 (Y 54.9) を西へ。17・18 番と 19・20 番のあいだを南へ下り、
@@ -127,9 +129,9 @@ def _spi_in():
         x = RN_X[net]
         rows += [("path", "HDR_" + net, [P(*q) for q in pts], 0.15, "I"),
                  ("via", "HDR_" + net, P(x, RN_N[net])), ("path", "HDR_" + net, [P(x, RN_N[net]), f"RN1.{RN_PIN[net]}"], 0.2, "B")]
-    rows.append(("path", "HDR_SW_CS", [P(*q) for q in SW_CS_IN] + ["RN1.1"], 0.15, "B"))
-    rows.append(("path", "HDR_ADC_CS", [P(*q) for q in ADC_CS_IN] + ["RN1.4"], 0.15, "B"))
     for net in RN_X:
+        if net == "ADC_CS":
+            rows.append(("path", "HDR_ADC_CS", [P(*q) for q in ADC_CS_IN] + ["RN1.4"], 0.15, "B"))
         rows += [("via", net, P(*RN_SV[net])),
                  ("path", net, [f"RN1.{9 - RN_PIN[net]}"] + [P(*q) for q in RN_STUB[net]] + [P(*RN_SV[net])], 0.15, "B")]
     # アレイのビアのそばに置ける GND のビアは、東のこの 1 か所だけ (西は内層 2 の幹線、北と東は電源入力の部品)
@@ -138,5 +140,5 @@ def _spi_in():
 
 
 ROUTES = _spi_in()
-DEFER = {"+5V", "GPIO2", "GPIO3", "HDR_GPIO2", "HDR_GPIO3"}
+DEFER = {"+5V", "GPIO2", "GPIO3", "HDR_GPIO2", "HDR_GPIO3", "HDR_SW_CS"}
 PORTS = {**{net: (P(*RN_SV[net]), "I") for net in RN_X}}

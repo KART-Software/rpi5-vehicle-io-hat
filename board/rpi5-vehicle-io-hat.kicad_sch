@@ -414,7 +414,7 @@
 	(wire
 		(pts
 			(xy 38.10 55.88)
-			(xy 29.21 55.88)
+			(xy 25.40 55.88)
 		)
 		(stroke
 			(width 0)
@@ -436,7 +436,7 @@
 	(wire
 		(pts
 			(xy 38.10 60.96)
-			(xy 25.40 60.96)
+			(xy 29.21 60.96)
 		)
 		(stroke
 			(width 0)
@@ -480,7 +480,7 @@
 	(wire
 		(pts
 			(xy 38.10 71.12)
-			(xy 30.48 71.12)
+			(xy 27.94 71.12)
 		)
 		(stroke
 			(width 0)
@@ -501,6 +501,17 @@
 	)
 	(wire
 		(pts
+			(xy 38.10 76.20)
+			(xy 29.21 76.20)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "097bd91c-b868-5077-b07a-81399b892587")
+	)
+	(wire
+		(pts
 			(xy 71.12 53.34)
 			(xy 85.09 53.34)
 		)
@@ -508,7 +519,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "097bd91c-b868-5077-b07a-81399b892587")
+		(uuid "be319628-1fc9-5432-8021-a2821fe93493")
 	)
 	(wire
 		(pts
@@ -519,23 +530,12 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "be319628-1fc9-5432-8021-a2821fe93493")
-	)
-	(wire
-		(pts
-			(xy 71.12 58.42)
-			(xy 80.01 58.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
 		(uuid "353f51f6-a237-5f90-bdb0-f70f73cd1ada")
 	)
 	(wire
 		(pts
-			(xy 71.12 60.96)
-			(xy 81.28 60.96)
+			(xy 71.12 58.42)
+			(xy 81.28 58.42)
 		)
 		(stroke
 			(width 0)
@@ -545,8 +545,8 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 63.50)
-			(xy 81.28 63.50)
+			(xy 71.12 60.96)
+			(xy 80.01 60.96)
 		)
 		(stroke
 			(width 0)
@@ -556,8 +556,8 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 66.04)
-			(xy 81.28 66.04)
+			(xy 71.12 63.50)
+			(xy 78.74 63.50)
 		)
 		(stroke
 			(width 0)
@@ -567,8 +567,8 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 68.58)
-			(xy 85.09 68.58)
+			(xy 71.12 66.04)
+			(xy 85.09 66.04)
 		)
 		(stroke
 			(width 0)
@@ -578,8 +578,8 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 71.12)
-			(xy 80.01 71.12)
+			(xy 71.12 68.58)
+			(xy 78.74 68.58)
 		)
 		(stroke
 			(width 0)
@@ -589,8 +589,8 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 73.66)
-			(xy 78.74 73.66)
+			(xy 71.12 71.12)
+			(xy 81.28 71.12)
 		)
 		(stroke
 			(width 0)
@@ -600,8 +600,8 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 76.20)
-			(xy 85.09 76.20)
+			(xy 71.12 73.66)
+			(xy 85.09 73.66)
 		)
 		(stroke
 			(width 0)
@@ -611,8 +611,8 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 78.74)
-			(xy 83.82 78.74)
+			(xy 71.12 76.20)
+			(xy 83.82 76.20)
 		)
 		(stroke
 			(width 0)
@@ -622,14 +622,25 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 81.28)
-			(xy 77.47 81.28)
+			(xy 71.12 78.74)
+			(xy 77.47 78.74)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "a74d23f5-34cd-5c8c-a6dd-67ae03d7fb0c")
+	)
+	(wire
+		(pts
+			(xy 71.12 81.28)
+			(xy 82.55 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6461b308-0530-58f8-855f-ac3922a5c7d7")
 	)
 	(wire
 		(pts
@@ -640,23 +651,12 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6461b308-0530-58f8-855f-ac3922a5c7d7")
-	)
-	(wire
-		(pts
-			(xy 71.12 86.36)
-			(xy 82.55 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
 		(uuid "3b65d029-fea1-59e2-a166-b4b4ab6bf4c9")
 	)
 	(wire
 		(pts
-			(xy 71.12 88.90)
-			(xy 78.74 88.90)
+			(xy 71.12 86.36)
+			(xy 78.74 86.36)
 		)
 		(stroke
 			(width 0)
@@ -666,8 +666,8 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 91.44)
-			(xy 77.47 91.44)
+			(xy 71.12 88.90)
+			(xy 77.47 88.90)
 		)
 		(stroke
 			(width 0)
@@ -677,8 +677,8 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 93.98)
-			(xy 77.47 93.98)
+			(xy 71.12 91.44)
+			(xy 77.47 91.44)
 		)
 		(stroke
 			(width 0)
@@ -1918,7 +1918,7 @@
 		)
 		(uuid "2b8469c9-8bb0-59b8-b67e-28a259d953e2")
 	)
-	(label "GNSS_SPI_CS"
+	(label "GNSS_RESET"
 		(at 25.40 53.34 0)
 		(effects
 			(font
@@ -1928,8 +1928,8 @@
 		)
 		(uuid "b6978b4a-7022-583f-b834-cb03b0259f1f")
 	)
-	(label "CAN2_CS"
-		(at 29.21 55.88 0)
+	(label "GNSS_SPI_CS"
+		(at 25.40 55.88 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1938,7 +1938,7 @@
 		)
 		(uuid "e0bdcc55-8374-56f6-9a2c-0422cc77c2fb")
 	)
-	(label "GNSS_RESET"
+	(label "GNSS_EXTINT"
 		(at 25.40 58.42 0)
 		(effects
 			(font
@@ -1948,8 +1948,8 @@
 		)
 		(uuid "d63f140e-1b71-578e-a5fe-a086f70384e0")
 	)
-	(label "GNSS_EXTINT"
-		(at 25.40 60.96 0)
+	(label "CAN1_CS"
+		(at 29.21 60.96 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1988,8 +1988,8 @@
 		)
 		(uuid "e8911954-efff-5226-983e-bfa111563118")
 	)
-	(label "SW_INT"
-		(at 30.48 71.12 0)
+	(label "CAN1_INT"
+		(at 27.94 71.12 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2008,6 +2008,16 @@
 		)
 		(uuid "360670ce-6ade-565f-be8a-b344b7e00c81")
 	)
+	(label "IMU_INT"
+		(at 29.21 76.20 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4e16d21b-b087-501b-b26f-909807b06005")
+	)
 	(label "GNSS_UART_TX"
 		(at 85.09 53.34 180)
 		(effects
@@ -2016,7 +2026,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "4e16d21b-b087-501b-b26f-909807b06005")
+		(uuid "032a8f43-f3a7-57dc-9b22-c5890126df28")
 	)
 	(label "GNSS_UART_RX"
 		(at 85.09 55.88 180)
@@ -2026,20 +2036,10 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "032a8f43-f3a7-57dc-9b22-c5890126df28")
-	)
-	(label "CAN1_CS"
-		(at 80.01 58.42 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
 		(uuid "9ab30b68-e7f9-54ef-bccf-b53a2db78708")
 	)
 	(label "GNSS_PPS"
-		(at 81.28 60.96 180)
+		(at 81.28 58.42 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2048,8 +2048,8 @@
 		)
 		(uuid "5e3bc30b-4afb-54d5-ae11-b2b52b884788")
 	)
-	(label "CAN2_INT"
-		(at 81.28 63.50 180)
+	(label "CAN2_CS"
+		(at 80.01 60.96 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2058,8 +2058,8 @@
 		)
 		(uuid "0342ec49-9940-5344-b913-9118124f8a97")
 	)
-	(label "CAN1_INT"
-		(at 81.28 66.04 180)
+	(label "IMU_CS"
+		(at 78.74 63.50 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2069,7 +2069,7 @@
 		(uuid "83501edc-9823-53a3-be4d-f641a61ecfdc")
 	)
 	(label "GNSS_SPI_CLK"
-		(at 85.09 68.58 180)
+		(at 85.09 66.04 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2078,8 +2078,8 @@
 		)
 		(uuid "c28ca929-b705-56d3-a8f1-3b57dfb2646e")
 	)
-	(label "IMU_INT"
-		(at 80.01 71.12 180)
+	(label "SW_INT"
+		(at 78.74 68.58 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2088,8 +2088,8 @@
 		)
 		(uuid "cf478722-5f62-5aaf-a5a6-79725c7e67f6")
 	)
-	(label "IMU_CS"
-		(at 78.74 73.66 180)
+	(label "CAN2_INT"
+		(at 81.28 71.12 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2099,7 +2099,7 @@
 		(uuid "eec324b5-ece5-52b1-9a53-1ef8bb8ada42")
 	)
 	(label "CAN_SPI_MOSI"
-		(at 85.09 76.20 180)
+		(at 85.09 73.66 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2109,7 +2109,7 @@
 		(uuid "64b30672-da38-5a2b-a354-f8426c75f36f")
 	)
 	(label "CAN_SPI_SCK"
-		(at 83.82 78.74 180)
+		(at 83.82 76.20 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2119,7 +2119,7 @@
 		(uuid "d14df2bb-5b51-5a07-a03d-2345ce45558d")
 	)
 	(label "SW_CS"
-		(at 77.47 81.28 180)
+		(at 77.47 78.74 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2129,7 +2129,7 @@
 		(uuid "05da2f6d-a0aa-5a4f-8d48-68ba343a9bab")
 	)
 	(label "MSPI_SCLK"
-		(at 82.55 83.82 180)
+		(at 82.55 81.28 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2139,7 +2139,7 @@
 		(uuid "52885363-0482-59de-a5fb-88cdd8274b5e")
 	)
 	(label "MSPI_MOSI"
-		(at 82.55 86.36 180)
+		(at 82.55 83.82 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2149,7 +2149,7 @@
 		(uuid "ced46885-973d-5bd7-b924-24d041a7b981")
 	)
 	(label "ADC_CS"
-		(at 78.74 88.90 180)
+		(at 78.74 86.36 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2159,7 +2159,7 @@
 		(uuid "fe46545d-bc09-5771-b963-6bdfe528fc3f")
 	)
 	(label "GPIO2"
-		(at 77.47 91.44 180)
+		(at 77.47 88.90 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2169,7 +2169,7 @@
 		(uuid "733a461f-0033-57da-b14e-1e7ba48b6b1f")
 	)
 	(label "GPIO3"
-		(at 77.47 93.98 180)
+		(at 77.47 91.44 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3311,7 +3311,7 @@
 	)
 	(sheet
 		(at 38.10 50.80)
-		(size 33.02 44.45)
+		(size 33.02 41.91)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -3336,7 +3336,7 @@
 			)
 		)
 		(property "Sheetfile" "host.kicad_sch"
-			(at 38.10 95.95 0)
+			(at 38.10 93.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3353,28 +3353,8 @@
 				)
 			)
 		)
-		(pin "GNSS_SPI_CS" output
-			(at 38.10 53.34 180)
-			(uuid "c9cdf662-4724-5dfb-a665-f8eb3477a1de")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "CAN2_CS" output
-			(at 38.10 55.88 180)
-			(uuid "c0e167e0-8a58-51f4-9791-b1b5e9e0eaa4")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(pin "GNSS_RESET" output
-			(at 38.10 58.42 180)
+			(at 38.10 53.34 180)
 			(uuid "c9197f89-747a-57d4-8c73-3ac11b0d023a")
 			(effects
 				(font
@@ -3383,9 +3363,29 @@
 				(justify left)
 			)
 		)
+		(pin "GNSS_SPI_CS" output
+			(at 38.10 55.88 180)
+			(uuid "c9cdf662-4724-5dfb-a665-f8eb3477a1de")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "GNSS_EXTINT" output
-			(at 38.10 60.96 180)
+			(at 38.10 58.42 180)
 			(uuid "49fc4600-c135-5081-bfa7-b8d9ca3ee321")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CAN1_CS" output
+			(at 38.10 60.96 180)
+			(uuid "b1559d45-0b0d-58b6-a154-203df6b4a89a")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3423,9 +3423,9 @@
 				(justify left)
 			)
 		)
-		(pin "SW_INT" input
+		(pin "CAN1_INT" input
 			(at 38.10 71.12 180)
-			(uuid "bfceb09a-8858-571a-880a-0adb1bc08bab")
+			(uuid "e4fb10af-ee80-5d3e-9be9-d695f0973228")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3436,6 +3436,16 @@
 		(pin "CAN_SPI_MISO" input
 			(at 38.10 73.66 180)
 			(uuid "d6379300-5ee8-555e-9164-4f920b0b8452")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "IMU_INT" input
+			(at 38.10 76.20 180)
+			(uuid "09c0fbb8-5ca4-51b4-9b3b-17175e03e667")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3463,18 +3473,8 @@
 				(justify right)
 			)
 		)
-		(pin "CAN1_CS" output
-			(at 71.12 58.42 0)
-			(uuid "b1559d45-0b0d-58b6-a154-203df6b4a89a")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 		(pin "GNSS_PPS" input
-			(at 71.12 60.96 0)
+			(at 71.12 58.42 0)
 			(uuid "9b0f8356-0142-57e4-84c5-84312a44e4b4")
 			(effects
 				(font
@@ -3483,39 +3483,9 @@
 				(justify right)
 			)
 		)
-		(pin "CAN2_INT" input
-			(at 71.12 63.50 0)
-			(uuid "2cb5dcc1-381d-5ca2-8579-ba88ba09629a")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "CAN1_INT" input
-			(at 71.12 66.04 0)
-			(uuid "e4fb10af-ee80-5d3e-9be9-d695f0973228")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "GNSS_SPI_CLK" output
-			(at 71.12 68.58 0)
-			(uuid "c6602fee-782d-55fa-b444-2e4d68764df4")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "IMU_INT" input
-			(at 71.12 71.12 0)
-			(uuid "09c0fbb8-5ca4-51b4-9b3b-17175e03e667")
+		(pin "CAN2_CS" output
+			(at 71.12 60.96 0)
+			(uuid "c0e167e0-8a58-51f4-9791-b1b5e9e0eaa4")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3524,7 +3494,7 @@
 			)
 		)
 		(pin "IMU_CS" output
-			(at 71.12 73.66 0)
+			(at 71.12 63.50 0)
 			(uuid "a99115c3-5eff-57ba-89a3-284e94075fea")
 			(effects
 				(font
@@ -3533,8 +3503,38 @@
 				(justify right)
 			)
 		)
+		(pin "GNSS_SPI_CLK" output
+			(at 71.12 66.04 0)
+			(uuid "c6602fee-782d-55fa-b444-2e4d68764df4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SW_INT" input
+			(at 71.12 68.58 0)
+			(uuid "bfceb09a-8858-571a-880a-0adb1bc08bab")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "CAN2_INT" input
+			(at 71.12 71.12 0)
+			(uuid "2cb5dcc1-381d-5ca2-8579-ba88ba09629a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(pin "CAN_SPI_MOSI" output
-			(at 71.12 76.20 0)
+			(at 71.12 73.66 0)
 			(uuid "7afc15b1-73a7-5511-988e-36414418024d")
 			(effects
 				(font
@@ -3544,7 +3544,7 @@
 			)
 		)
 		(pin "CAN_SPI_SCK" output
-			(at 71.12 78.74 0)
+			(at 71.12 76.20 0)
 			(uuid "3bd19650-deb5-5998-95fd-a30d82980f6c")
 			(effects
 				(font
@@ -3554,7 +3554,7 @@
 			)
 		)
 		(pin "SW_CS" output
-			(at 71.12 81.28 0)
+			(at 71.12 78.74 0)
 			(uuid "61c4d79e-6c05-5563-b581-2426b4b8d47d")
 			(effects
 				(font
@@ -3564,7 +3564,7 @@
 			)
 		)
 		(pin "MSPI_SCLK" output
-			(at 71.12 83.82 0)
+			(at 71.12 81.28 0)
 			(uuid "39d17e13-b13a-5072-b5ee-29e269891194")
 			(effects
 				(font
@@ -3574,7 +3574,7 @@
 			)
 		)
 		(pin "MSPI_MOSI" output
-			(at 71.12 86.36 0)
+			(at 71.12 83.82 0)
 			(uuid "05ef9e8c-a6d5-5978-8dac-a5a0cfcf3940")
 			(effects
 				(font
@@ -3584,7 +3584,7 @@
 			)
 		)
 		(pin "ADC_CS" output
-			(at 71.12 88.90 0)
+			(at 71.12 86.36 0)
 			(uuid "280773bd-98cd-5be2-9276-86662cadabea")
 			(effects
 				(font
@@ -3594,7 +3594,7 @@
 			)
 		)
 		(pin "GPIO2" bidirectional
-			(at 71.12 91.44 0)
+			(at 71.12 88.90 0)
 			(uuid "af164541-d0e9-5d46-93d0-5f3b1f38c992")
 			(effects
 				(font
@@ -3604,7 +3604,7 @@
 			)
 		)
 		(pin "GPIO3" bidirectional
-			(at 71.12 93.98 0)
+			(at 71.12 91.44 0)
 			(uuid "7bbfe29b-9812-5092-8c4b-69bc805d11a0")
 			(effects
 				(font

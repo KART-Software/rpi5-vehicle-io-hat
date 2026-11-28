@@ -2956,8 +2956,8 @@
 	)
 	(wire
 		(pts
-			(xy 81.28 134.62)
-			(xy 91.44 134.62)
+			(xy 81.28 139.70)
+			(xy 91.44 139.70)
 		)
 		(stroke
 			(width 0)
@@ -3056,7 +3056,7 @@
 	(wire
 		(pts
 			(xy 86.36 154.94)
-			(xy 86.36 139.70)
+			(xy 86.36 134.62)
 		)
 		(stroke
 			(width 0)
@@ -3066,8 +3066,8 @@
 	)
 	(wire
 		(pts
-			(xy 86.36 139.70)
-			(xy 91.44 139.70)
+			(xy 86.36 134.62)
+			(xy 91.44 134.62)
 		)
 		(stroke
 			(width 0)
@@ -3263,7 +3263,7 @@
 	)
 	(hierarchical_label "MSPI_SCLK"
 		(shape input)
-		(at 81.28 134.62 180)
+		(at 81.28 139.70 180)
 		(effects
 			(font
 				(size 1.27 1.27)

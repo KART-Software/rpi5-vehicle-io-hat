@@ -131,6 +131,9 @@ def check_intent(pro, comps, pad_net):
 ADC_REF = re.compile(r"^(U|C|R|RN|TP|FB)(6|11)\d\d$")
 # IMU に割り当てたので、つなぎ先が変わったパッド (古い版では J1 の 32・36 番がメインコネクタの 10・35 番へ出ていた)
 MOVED_PADS = {("J1", "32"), ("J1", "36"), ("J901", "10"), ("J901", "35")}
+# GPIO として使うヘッダのピンを、基板の通り道に合わせて割り当て直した (2026-11-28)。古い版の番号 → 今の番号
+J1_MOVE = {7: 11, 13: 7, 15: 13, 16: 12, 12: 15, 11: 16, 22: 33, 18: 36, 33: 32, 37: 22}
+MOVED_PADS |= {("J1", str(n)) for n in set(J1_MOVE) | set(J1_MOVE.values()) | {18, 37}}
 # レビューで足した部品 (2026-11-26): GPIO2・GPIO3 の保護の直列抵抗 (両端を同じ信号とみなす)、ZED の RESET のプルアップ、
 # MCP2518FD の空きの GPIO のプルダウン。値を変えた部品: LDO の NR のコンデンサ
 PROTECT = {"R8", "R9", "R519"}
@@ -153,8 +156,8 @@ SERIES_ARRAYS = {"RN1"}
 SERIES_PADS = [((ref, "1"), (ref, "2")) for ref in sorted(PROTECT)] + [(("Q201", "2"), ("Q201", "3"))]
 # IMU の接続表 (データシート DocID031239 の表 2 と、OR ゲート 74LVC1G32 のデータシートの表 3 のピン番号から書いた。回路図を作るスクリプトは見ない)
 IMU_TABLE = [
-    ("IMU CS", "J1.36 U1101.12 R1101.2 U1102.2"), ("IMU INT1", "J1.32 U1101.4 R1103.1"),
-    ("ADC・SW SCLK", "U1102.1"), ("IMU SPC", "U1102.4 U1101.13"), ("ADC・SW MOSI", "U1101.14"), ("ADC・SW MISO", "U1101.1"),
+    ("IMU CS", "J1.18 U1101.12 R1101.2 U1102.1"), ("IMU INT1", "J1.37 U1101.4 R1103.1"),
+    ("ADC・SW SCLK", "U1102.2"), ("IMU SPC", "U1102.4 U1101.13"), ("ADC・SW MOSI", "U1101.14"), ("ADC・SW MISO", "U1101.1"),
     ("3V3", "U1101.5 U1101.8 R1101.1 C1101.1 C1102.1 C1103.1 C1104.1 U1102.5"),
     ("GND", "U1101.2 U1101.3 U1101.6 U1101.7 R1103.2 C1101.2 C1102.2 C1103.2 C1104.2 U1102.3"),
 ]
@@ -236,6 +239,8 @@ def check_spec():
         if label in ("Pi の 3.3V (ID EEPROM 用)", "ID_SD", "ID_SC"):      # ID EEPROM は載せない (2026-11-28)
             continue
         pins = " ".join(p for p in pins.split() if not p.startswith("U601.") and not p.startswith("U1."))
+        if label not in ("GND", "5V"):          # 割り当て直したピンの読み替え (仕様の表は古い番号で書いてある)
+            pins = " ".join(f"J1.{J1_MOVE.get(int(p[3:]), int(p[3:]))}" if p.startswith("J1.") else p for p in pins.split())
         pins = {"U202.6 J901.5": "Q201.3 U204.4 C210.1 J901.5", "U203.6 J901.6": "U203.4 C208.1 J901.6"}.get(pins, pins)
         if label == "5V":
             pins += " U203.3 C207.1"

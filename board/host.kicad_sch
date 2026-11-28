@@ -3395,17 +3395,6 @@
 	)
 	(wire
 		(pts
-			(xy 210.82 142.24)
-			(xy 251.46 142.24)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "17386d91-a39d-59a7-9fa6-ae0bd348bf4b")
-	)
-	(wire
-		(pts
 			(xy 210.82 147.32)
 			(xy 251.46 147.32)
 		)
@@ -3413,7 +3402,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b058cf47-0ab9-53b0-936b-ec58db8fc8a1")
+		(uuid "17386d91-a39d-59a7-9fa6-ae0bd348bf4b")
 	)
 	(wire
 		(pts
@@ -3424,7 +3413,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ef83b78b-8626-5dbc-9f08-df256b2734d5")
+		(uuid "b058cf47-0ab9-53b0-936b-ec58db8fc8a1")
 	)
 	(wire
 		(pts
@@ -3435,7 +3424,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "85676e53-bc8d-58ea-a105-6e6f184159b2")
+		(uuid "ef83b78b-8626-5dbc-9f08-df256b2734d5")
 	)
 	(wire
 		(pts
@@ -3446,7 +3435,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c7d66770-41ac-5bd3-97f0-b46ac6cabd16")
+		(uuid "85676e53-bc8d-58ea-a105-6e6f184159b2")
 	)
 	(wire
 		(pts
@@ -3457,7 +3446,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "98c001ae-62f1-571c-a94d-65b1bc4318a4")
+		(uuid "c7d66770-41ac-5bd3-97f0-b46ac6cabd16")
 	)
 	(wire
 		(pts
@@ -3468,12 +3457,23 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cda77781-6536-5b4b-8382-cfcd9ae20e63")
+		(uuid "98c001ae-62f1-571c-a94d-65b1bc4318a4")
 	)
 	(wire
 		(pts
 			(xy 210.82 160.02)
 			(xy 251.46 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cda77781-6536-5b4b-8382-cfcd9ae20e63")
+	)
+	(wire
+		(pts
+			(xy 198.12 162.56)
+			(xy 162.56 162.56)
 		)
 		(stroke
 			(width 0)
@@ -3736,6 +3736,17 @@
 	)
 	(wire
 		(pts
+			(xy 210.82 142.24)
+			(xy 222.25 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d79b2a7a-b859-5eda-826e-a36ac0a4c1ee")
+	)
+	(wire
+		(pts
 			(xy 198.12 144.78)
 			(xy 182.88 144.78)
 		)
@@ -3743,7 +3754,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d79b2a7a-b859-5eda-826e-a36ac0a4c1ee")
+		(uuid "204b3b5d-3a4b-5e63-957e-21a3cbe44f19")
 	)
 	(wire
 		(pts
@@ -3754,7 +3765,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "204b3b5d-3a4b-5e63-957e-21a3cbe44f19")
+		(uuid "1562a9a4-83f5-5348-9603-7f6f944c9521")
 	)
 	(wire
 		(pts
@@ -3765,7 +3776,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1562a9a4-83f5-5348-9603-7f6f944c9521")
+		(uuid "b652868d-6f4a-5072-badb-f82f33deee57")
 	)
 	(wire
 		(pts
@@ -3776,23 +3787,12 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b652868d-6f4a-5072-badb-f82f33deee57")
+		(uuid "102c4831-b7a1-5ef9-b9f5-5532a9884124")
 	)
 	(wire
 		(pts
 			(xy 210.82 157.48)
 			(xy 213.36 157.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "102c4831-b7a1-5ef9-b9f5-5532a9884124")
-	)
-	(wire
-		(pts
-			(xy 198.12 162.56)
-			(xy 186.69 162.56)
 		)
 		(stroke
 			(width 0)
@@ -3917,6 +3917,16 @@
 		)
 		(uuid "67de9e8e-5fdb-5149-a270-2e7a9e17f9cd")
 	)
+	(label "HDR_SW_CS"
+		(at 222.25 142.24 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9331bbf7-bf5c-5ac0-95dc-1b83a997cb9b")
+	)
 	(label "HDR_MSPI_SCLK"
 		(at 182.88 144.78 0)
 		(effects
@@ -3925,7 +3935,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9331bbf7-bf5c-5ac0-95dc-1b83a997cb9b")
+		(uuid "5c9e4249-9ff4-5b46-b4b2-e09db095a960")
 	)
 	(label "HDR_ADC_CS"
 		(at 223.52 144.78 180)
@@ -3935,19 +3945,9 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "5c9e4249-9ff4-5b46-b4b2-e09db095a960")
-	)
-	(label "HDR_SW_CS"
-		(at 186.69 162.56 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
 		(uuid "dd156471-5000-57e8-a825-29402653760a")
 	)
-	(hierarchical_label "GNSS_SPI_CS"
+	(hierarchical_label "GNSS_RESET"
 		(shape output)
 		(at 162.56 124.46 180)
 		(effects
@@ -3980,7 +3980,7 @@
 		)
 		(uuid "12bb1cef-beb2-51d9-a3d0-cdb3ef8b95bf")
 	)
-	(hierarchical_label "CAN2_CS"
+	(hierarchical_label "GNSS_SPI_CS"
 		(shape output)
 		(at 162.56 129.54 180)
 		(effects
@@ -3991,8 +3991,8 @@
 		)
 		(uuid "dde3a337-8247-5122-bf46-92c98de4e069")
 	)
-	(hierarchical_label "CAN1_CS"
-		(shape output)
+	(hierarchical_label "GNSS_PPS"
+		(shape input)
 		(at 251.46 129.54 0)
 		(effects
 			(font
@@ -4002,7 +4002,7 @@
 		)
 		(uuid "42e2fa78-ab91-5e09-b617-58557defacfb")
 	)
-	(hierarchical_label "GNSS_RESET"
+	(hierarchical_label "GNSS_EXTINT"
 		(shape output)
 		(at 162.56 132.08 180)
 		(effects
@@ -4013,7 +4013,7 @@
 		)
 		(uuid "02d05908-01d5-5911-b3f6-558979a711d1")
 	)
-	(hierarchical_label "GNSS_EXTINT"
+	(hierarchical_label "CAN1_CS"
 		(shape output)
 		(at 162.56 134.62 180)
 		(effects
@@ -4024,8 +4024,8 @@
 		)
 		(uuid "e2b1aa7d-6b7e-5936-b650-acdf376bb09f")
 	)
-	(hierarchical_label "GNSS_PPS"
-		(shape input)
+	(hierarchical_label "CAN2_CS"
+		(shape output)
 		(at 251.46 134.62 0)
 		(effects
 			(font
@@ -4035,8 +4035,8 @@
 		)
 		(uuid "38e02a43-e2f7-5b2e-b389-ad28c540a48a")
 	)
-	(hierarchical_label "CAN2_INT"
-		(shape input)
+	(hierarchical_label "IMU_CS"
+		(shape output)
 		(at 251.46 137.16 0)
 		(effects
 			(font
@@ -4057,17 +4057,6 @@
 		)
 		(uuid "a31c4401-1708-5792-9fc1-b79438143a88")
 	)
-	(hierarchical_label "CAN1_INT"
-		(shape input)
-		(at 251.46 142.24 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "95e7e6c0-5969-578a-9c43-f52192d93dbd")
-	)
 	(hierarchical_label "GNSS_SPI_CLK"
 		(shape output)
 		(at 251.46 147.32 0)
@@ -4077,7 +4066,7 @@
 			)
 			(justify left)
 		)
-		(uuid "e47a7208-0c03-5e3f-a420-69d07345f480")
+		(uuid "95e7e6c0-5969-578a-9c43-f52192d93dbd")
 	)
 	(hierarchical_label "GNSS_SPI_MISO"
 		(shape input)
@@ -4088,7 +4077,7 @@
 			)
 			(justify right)
 		)
-		(uuid "a63d9ee7-d6b5-5bc4-a18e-a43ba5e218a3")
+		(uuid "e47a7208-0c03-5e3f-a420-69d07345f480")
 	)
 	(hierarchical_label "GNSS_SPI_MOSI"
 		(shape output)
@@ -4099,9 +4088,9 @@
 			)
 			(justify right)
 		)
-		(uuid "c2b37eb8-95e6-547a-97c9-57df041ae690")
+		(uuid "a63d9ee7-d6b5-5bc4-a18e-a43ba5e218a3")
 	)
-	(hierarchical_label "IMU_INT"
+	(hierarchical_label "SW_INT"
 		(shape input)
 		(at 251.46 154.94 0)
 		(effects
@@ -4110,9 +4099,9 @@
 			)
 			(justify left)
 		)
-		(uuid "16b49a5f-96fc-5cdf-bc28-0ede952a46d3")
+		(uuid "c2b37eb8-95e6-547a-97c9-57df041ae690")
 	)
-	(hierarchical_label "SW_INT"
+	(hierarchical_label "CAN1_INT"
 		(shape input)
 		(at 162.56 157.48 180)
 		(effects
@@ -4121,7 +4110,7 @@
 			)
 			(justify right)
 		)
-		(uuid "90305911-b092-588b-8adf-22b7a8e6f7c8")
+		(uuid "16b49a5f-96fc-5cdf-bc28-0ede952a46d3")
 	)
 	(hierarchical_label "CAN_SPI_MISO"
 		(shape input)
@@ -4132,16 +4121,27 @@
 			)
 			(justify right)
 		)
-		(uuid "8ed1003d-b271-590d-9e4d-247e844b0ace")
+		(uuid "90305911-b092-588b-8adf-22b7a8e6f7c8")
 	)
-	(hierarchical_label "IMU_CS"
-		(shape output)
+	(hierarchical_label "CAN2_INT"
+		(shape input)
 		(at 251.46 160.02 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
+		)
+		(uuid "8ed1003d-b271-590d-9e4d-247e844b0ace")
+	)
+	(hierarchical_label "IMU_INT"
+		(shape input)
+		(at 162.56 162.56 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
 		)
 		(uuid "bf875bc0-41cc-5bef-8d7a-b059adffbc59")
 	)
