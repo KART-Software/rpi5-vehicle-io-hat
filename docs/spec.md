@@ -433,7 +433,7 @@ LCSC の通販の在庫と、JLC が実装に使う在庫 (jlcpcb.com/parts) は
 
 | 対象 | 内容 |
 |---|---|
-| Pi 5 | `dtoverlay=spi1-2cs` (CS は GPIO22・GPIO23 を指定)、`dtoverlay=mcp251xfd,spi1-0,oscillator=40000000,interrupt=13`、`dtoverlay=mcp251xfd,spi1-1,oscillator=40000000,interrupt=16` (現在の `kas/rpi5.yml` は MCP2515 前提で、割り込みは GPIO25)。ほかに SPI3 (CS は GPIO17)、`spi0-1cs`、`pps-gpio` (GPIO18)。GPIO の番号は 2026-11-28 の割り当て直し後のもの (`docs/pinmap-rpi5.md`)。CS のピンを指定するパラメータ名は未確認。SPI0 は CS が 3 本 (ADC・スイッチ IC・IMU) になるので、`cs-gpios` に GPIO8・GPIO25・GPIO24 を並べたオーバーレイが要る (`docs/pinmap-rpi5.md`) |
+| Pi 5 | `dtoverlay=spi1-2cs,cs0_pin=22,cs1_pin=23`、`dtoverlay=mcp251xfd,spi1-0,oscillator=40000000,interrupt=13`、`dtoverlay=mcp251xfd,spi1-1,oscillator=40000000,interrupt=16`、`dtoverlay=spi3-1cs-pi5,cs0_pin=17`、`dtoverlay=pps-gpio` (GPIO18 が既定)、SPI0 は CS 3 本の自作のオーバーレイ。パラメータ名は 2026-11-28 にカーネルの README と dts で確かめた (実機では未確認)。書き落とすと害のある既定値と、`kas/rpi5.yml` の今の設定 (`ENABLE_CAN`・`ENABLE_UART`) が使えない理由は `docs/pinmap-rpi5.md` の「バスの割り当て」の下 |
 | Pi 5 | ID EEPROM を載せないので、オーバーレイと USB の電流制限の解除をイメージ (`kmm-yocto`) の設定に入れる (4.1 節の「Pi 5 の ID EEPROM」。設定名は未確認) |
 
 ## 6. 初期メモからの変更点

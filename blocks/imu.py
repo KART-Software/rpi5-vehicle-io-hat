@@ -40,7 +40,7 @@ def schematic():
     # CS と INT1 は IC の脇で南へ下ろし、ゲートの下を西へ伸ばして、そこにプルアップとプルダウンを置く
     s.wire(u["CS"], G(106, row("CS")), G(106, 122), G(36, 122))
     s.port("IMU_CS", "input", G(36, 122), "l")
-    s.wire(G(68, 122), G(68, g[1].y / 127), g[1], bend="vh")
+    s.wire(G(54, 122), G(54, g[1].y / 127), g[1], bend="vh")       # SCLK の入口の札の西を上がる (SCLK の線と交差させない)
     r = R(s, "R1101", "10k", G(48, 116), "d", "+3V3", "IMU_CS", side="l")
     s.wire(u["INT1"], G(108, row("INT1")), G(108, 130), G(36, 130))
     s.port("IMU_INT", "output", G(36, 130), "l")
