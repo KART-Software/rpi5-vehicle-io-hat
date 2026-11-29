@@ -119,16 +119,19 @@ def schematic():
     s.label("ZED_RXD2", G(74, 158))
     s.wire(jp[3], G(60, 170), G(76, 170))
     s.label("ZED_P43", G(62, 170))
-    # メインコネクタの UART2: どちらも直列 1 kΩ (5 V の機器や 12 V に触れたときの電流を抑える。2026-11-27)。
-    # RXD はホスト側が 10 kΩ なので、外部の機器が勝つ (前は 100 Ω と 1 kΩ。比は同じ)
+    # 外へ出す UART2: 2026-11-29 からメインコネクタには出さず、基板のテストパッド (TP502・TP503) だけ。
+    # どちらも直列 1 kΩ (5 V の機器や 12 V に触れたときの電流を抑える。2026-11-27)。
+    # RXD はホスト側が 10 kΩ なので、パッドにつないだ機器が勝つ
     r = R(s, "R515", "1k", G(60, 180), "r", "UART2_RXD", "ZED_RXD2")
-    s.wire(G(30, 180), r[1])
-    s.port("UART2_RXD", "input", G(30, 180), "l")
+    s.wire(G(40, 180), r[1])
+    s.label("UART2_RXD", G(44, 180))
+    TP(s, "TP503", "UART2_RX", G(40, 180), "l", "UART2_RXD")
     s.wire(r[2], G(80, 180))
     s.label("ZED_RXD2", G(68, 180))
     r = R(s, "R519", "1k", G(60, 188), "r", "UART2_TXD", "ZED_TXD2")
-    s.wire(G(30, 188), r[1])
-    s.port("UART2_TXD", "output", G(30, 188), "l")
+    s.wire(G(40, 188), r[1])
+    s.label("UART2_TXD", G(44, 188))
+    TP(s, "TP502", "UART2_TX", G(40, 188), "l", "UART2_TXD")
     s.wire(r[2], G(80, 188))
     s.label("ZED_TXD2", G(68, 188))
     # SPI の CS / CLK、EXTINT、RESET

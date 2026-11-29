@@ -150,6 +150,9 @@ MOVED_PADS |= {("C207", "1")}
 # 基板に置くときに変えた所 (2026-11-28): SPI0 の直列抵抗 R1〜R4 (0402 ×4) → 4 素子のアレイ RN1 (DEBIX v2 と同じ)。
 # ID EEPROM (U1) とそのまわり (C1、R5〜R7、TP1) は載せないことにした (2026-11-28)。27・28 番と 1 番は未接続
 NEW_REFS |= {"RN1"}
+# メインコネクタを JST PUD の 40 ピンに替えた (2026-11-29)。ピン番号が全部変わるので、照合 3 では比べない (仕様の接続表で確かめる)。
+# 12 V は別の 2 ピン J902、GNSS の UART2 はテストパッド TP502・TP503
+NEW_REFS |= {"J901", "J902", "TP502", "TP503"}
 REMOVED |= {"R1", "R2", "R3", "R4", "U1", "C1", "R5", "R6", "R7", "TP1"}
 SERIES_ARRAYS = {"RN1"}
 # 古い版では 1 本の線だった所に入れた直列の部品 (両端を同じ信号とみなす): 保護の抵抗と、理想ダイオードの FET (ソース → ドレイン)
@@ -241,7 +244,7 @@ def check_spec():
         pins = " ".join(p for p in pins.split() if not p.startswith("U601.") and not p.startswith("U1."))
         if label not in ("GND", "5V"):          # 割り当て直したピンの読み替え (仕様の表は古い番号で書いてある)
             pins = " ".join(f"J1.{J1_MOVE.get(int(p[3:]), int(p[3:]))}" if p.startswith("J1.") else p for p in pins.split())
-        pins = {"U202.6 J901.5": "Q201.3 U204.4 C210.1 J901.5", "U203.6 J901.6": "U203.4 C208.1 J901.6"}.get(pins, pins)
+        pins = {"U202.6 J901.1": "Q201.3 U204.4 C210.1 J901.1", "U203.6 J901.3": "U203.4 C208.1 J901.3"}.get(pins, pins)
         if label == "5V":
             pins += " U203.3 C207.1"
         if pins:
@@ -296,7 +299,7 @@ def main():
     print(f"照合 2 (意図とネットリスト): {len(p2)} 件")
     for l in p2[:30]:
         print("   ", l)
-    partial = len(comps) < 226
+    partial = len(comps) < 229
     if REF_SCH and Path(REF_SCH).exists():
         p3 = check_same_as_old(comps, pad_net, only=set(comps) if partial else None)
         print(f"照合 3 ({REF_SCH} と同じか{'、できた分だけ' if partial else ''}): {len(p3)} 件")
