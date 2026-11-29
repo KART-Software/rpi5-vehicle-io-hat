@@ -244,7 +244,7 @@ def check_spec():
         pins = " ".join(p for p in pins.split() if not p.startswith("U601.") and not p.startswith("U1."))
         if label not in ("GND", "5V"):          # 割り当て直したピンの読み替え (仕様の表は古い番号で書いてある)
             pins = " ".join(f"J1.{J1_MOVE.get(int(p[3:]), int(p[3:]))}" if p.startswith("J1.") else p for p in pins.split())
-        pins = {"U202.6 J901.1": "Q201.3 U204.4 C210.1 J901.1", "U203.6 J901.3": "U203.4 C208.1 J901.3"}.get(pins, pins)
+        pins = {"U202.6 J901.11": "Q201.3 U204.4 C210.1 J901.11", "U203.6 J901.12": "U203.4 C208.1 J901.12"}.get(pins, pins)
         if label == "5V":
             pins += " U203.3 C207.1"
         if pins:
