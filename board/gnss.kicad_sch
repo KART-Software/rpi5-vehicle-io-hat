@@ -7399,7 +7399,7 @@
 				)
 			)
 		)
-		(property "Value" "UART2_RX"
+		(property "Value" "RXD2"
 			(at 43.18 229.74 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7554,7 +7554,7 @@
 				)
 			)
 		)
-		(property "Value" "UART2_TX"
+		(property "Value" "TXD2"
 			(at 43.18 239.90 90)
 			(show_name no)
 			(do_not_autoplace no)

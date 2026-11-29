@@ -27,7 +27,9 @@ def schematic():
     s.text("メインコネクタ: JST B40B-PUDSS (2.0 mm ピッチ、2 × 20、スルーホール)。16〜24 番の偶数は GND (アナログ入力・スイッチ・"
            "電源出力の戻り)。39・40 番は Pi の GPIO2・GPIO3 (I2C1)", G(20, 14), 2.0)
     j = s.part("Connector_Generic:Conn_02x20_Odd_Even", "J901", "B40B-PUDSS",
-               "Connector_JST:JST_PUD_B40B-PUDSS_2x20_P2.00mm_Vertical", G(116, 84), PINS)
+               # フットプリントは標準の物の外形 (courtyard) の余白を、西の列の側だけ 0.5 → 0.25 mm に詰めた写し (lib/hat.pretty)。
+               # 本体のすぐ西に ADC の入力の抵抗アレイがあり (本体まで 0.5 mm)、標準の余白では外形が重なる
+               "hat:JST_PUD_B40B-PUDSS_2x20_P2.00mm_Vertical_Tight", G(116, 84), PINS)
     for pin, net in PINS.items():
         left = pin % 2 == 1
         at = j[pin]
