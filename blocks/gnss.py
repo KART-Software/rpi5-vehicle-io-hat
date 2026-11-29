@@ -15,7 +15,7 @@ def schematic():
                 "USB_DM": "USB_DM", "USB_DP": "USB_DP", "TXD/SPI_MISO": "ZED_P42", "RXD/SPI_MOSI": "ZED_P43",
                 "TXD2": "ZED_TXD2", "RXD2": "ZED_RXD2", "SDA/~{SPI_CS}": "ZED_CS", "SCL/SPI_CLK": "ZED_CLK",
                 "EXTINT": "GNSS_EXTINT", "~{SAFEBOOT}": "_safeboot", "~{RESET}": "GNSS_RESET", "D_SEL": "_dsel",
-                "RF_IN": "RF", "TIMEPULSE": "GNSS_PPS", "ANT_OFF": None, "ANT_DETECT": None, "~{ANT_SHORT}": None,
+                "RF_IN": "RF", "TIMEPULSE": "_pps", "ANT_OFF": None, "ANT_DETECT": None, "~{ANT_SHORT}": None,
                 "RTK_STAT": None, "GEOFENCE_STAT": None, "TX_READY": None},
                fields=((-10, -21.2), (9, 21.2)))
 
@@ -164,8 +164,12 @@ def schematic():
         s.flag(G(266, 180 + 8 * i))
 
     # ---- 右側: PPS とアンテナ
-    s.wire(z["TIMEPULSE"], G(240, 138))
-    s.port("GNSS_PPS", "output", G(240, 138), "r")
+    # PPS の直列 1 kΩ (2026-11-29): ヘッダの 12 番 (GPIO18) は spi1-2cs のオーバーレイの既定の CS0。cs0_pin を書き落とすと
+    # Pi が出力にして ZED の TIMEPULSE の出力とぶつかるので、電流を 3.3 mA に抑える
+    r = R(s, "R520", "1k", G(230, 138), "r", "_pps", "GNSS_PPS")
+    s.wire(z["TIMEPULSE"], r[1])
+    s.wire(r[2], G(246, 138))
+    s.port("GNSS_PPS", "output", G(246, 138), "r")
     sma = s.part("Connector:Conn_Coaxial", "J502", "SMA", "Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount", G(294, 126),
                  {1: "RF", 2: "GND"}, fields=((4, -3.4), (4, -1.9)))
     s.wire(z["RF_IN"], sma[1])
@@ -238,6 +242,8 @@ PLACE = {
     "R517": AP(21.0, 14.9, 180, "B"), "C503": AP(23.0, 14.9, 180, "B"),
     "U502": AP(22.0, 17.2, 180, "B"),
     "R518": AP(15.05, 46.25, 0, "F"),          # RESET のプルアップ: 49 番のビアのすぐ北東 (TP501 と JP504 のあいだ)
+    # PPS の直列 1 kΩ (2026-11-29): TP501 の北、53 番からヘッダへ上る斜めの線の上。1 番 (ZED の側) が西。+5V の線 (Y 48.2 から北) の南に収まる
+    "R520": AP(13.86, 47.4, 0, "F"),
 }
 
 COL = 1.55                                  # 東の列の足の中心から、すぐ東のビアまで (X 24.45)
@@ -382,6 +388,8 @@ ROUTES = (
         # RESET のプルアップ R518: 49 番のビアから部品面で北東へ。+3V3 は抵抗の真北のビアで内層 2 の木へ
         ("path", "GNSS_RESET", [("U501.49", 0.0, 1.6), A(14.54, 45.09), "R518.1"], 0.2, "F"),
         ("via", "+3V3", V33_RST), ("path", "+3V3", ["R518.2", V33_RST], 0.2, "F"),
+        # PPS: 53 番から北へ出て、TP501 の西を斜めに上って R520 へ
+        ("path", "_pps", ["U501.53", A(9.9, 43.95), "R520.1"], 0.15, "F"),
     ])
 # +3V3 の入口は 5 か所 (内層 2 の電源の木につなぐ)。UART2_TXD と _htx (JP503 → 1 kΩ) は、南の列から北東の角まで
 # モジュールの下を通す幹線にする (裏面は USB の対と電池が占める)
@@ -395,7 +403,7 @@ PORTS = {
     "GNSS_SPI_CS": ("R512.1", "B"), "GNSS_SPI_CLK": ("R513.1", "B"),
     "GNSS_UART_RX": (A(26.95, 42.9), "F"), "GNSS_UART_TX": (A(22.2, 47.7), "B"),
     "GNSS_RESET": (("U501.49", 0.0, 1.6), "I"), "GNSS_EXTINT": (("U501.51", 0.0, 1.6), "I"),
-    "GNSS_PPS": ("U501.53", "F"),
+    "GNSS_PPS": ("R520.2", "F"),
     "UART2_TXD": (A(25.3, 39.75), "I"), "UART2_RXD": (("R515.1", 0.0, 1.14), "I"),
 }
 # 段階 4 でつなぐ端 (PORTS に 1 つしか書けない分): +3V3 の残りの入口と、ブロックの中の幹線の両端

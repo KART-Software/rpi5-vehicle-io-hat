@@ -23,7 +23,7 @@ Raspberry Pi 5 の 40 ピンヘッダ (2.54 mm ピッチ) と HAT 上の回路�
 | 9 | GND | GND |
 | 10 | GPIO15 (RXD0) | GNSS TXD2 (JP502 で TXD1 に切替) |
 | 11 | GPIO17 | GNSS CS |
-| 12 | GPIO18 | GNSS TIMEPULSE (PPS) |
+| 12 | GPIO18 | GNSS TIMEPULSE (PPS)。直列 1 kΩ (R520) |
 | 13 | GPIO27 | GNSS EXTINT |
 | 14 | GND | GND |
 | 15 | GPIO22 | CAN0 CS |
@@ -70,13 +70,13 @@ Raspberry Pi 5 の 40 ピンヘッダ (2.54 mm ピッチ) と HAT 上の回路�
 - MCP2518FD は 40 MHz の発振器 1 個を 2 個で共用する。
 - SPI0 の CE1 と SPI3 の SCLK がどちらも GPIO7 なので、SPI0 に GPIO7 を持たせない。SPI0 は CS が 3 本 (GPIO8・GPIO25・GPIO24) で、既存のオーバーレイ (`spi0-0cs`・`spi0-1cs`・`spi0-2cs`) では足りないので、自作のオーバーレイで `cs-gpios` を 3 本にする (GPIO7 を入れない)。IMU を使わない間は `dtoverlay=spi0-1cs` と、スイッチ IC 用の CS の追加で足りる。
 - RP1 の SPI は Linux ドライバ (`spi_dw`) で SPI モード 1 に対応している。
-- CAN0 INT は GPIO13 (2026-11-28 まで GPIO25)。`kmm-yocto/kas/rpi5.yml` の今の設定 (`ENABLE_CAN = "1"`、`CAN0_INTERRUPT_PIN = "25"`) は `mcp2515-can0` のオーバーレイを書くもので、SPI0 の CS0 (この基板では ADC) に MCP2515 を置き、GPIO25 (この基板ではスイッチ IC の CS) を割り込みに取る。この基板では使えないので、`ENABLE_CAN` をやめて下のオーバーレイを直接書く。
+- CAN0 INT は GPIO13 (2026-11-28 まで GPIO25)。MCP2515 用のオーバーレイ (`mcp2515-can0`) は使えない: SPI0 の CS0 (この基板では ADC) に MCP2515 を置き、既定で GPIO25 (この基板ではスイッチ IC の CS) を割り込みに取る。下の `mcp251xfd` を書く。
 - オーバーレイの書き方 (2026-11-28 に `raspberrypi/linux` rpi-6.12.y の `overlays/README` と各 dts で確かめた。rpi-6.6.y も同じ。実機では未確認):
-  - SPI1: `dtoverlay=spi1-2cs,cs0_pin=22,cs1_pin=23`。**`cs0_pin`・`cs1_pin` を書き落とすと既定の GPIO18・GPIO17 が CS になり、GPIO18 は ZED の TIMEPULSE の出力とぶつかる** (PPS の線に直列抵抗は無い)。
+  - SPI1: `dtoverlay=spi1-2cs,cs0_pin=22,cs1_pin=23`。**`cs0_pin`・`cs1_pin` を書き落とすと既定の GPIO18・GPIO17 が CS になり、GPIO18 は ZED の TIMEPULSE の出力とぶつかる。** PPS の線に直列 1 kΩ (R520、2026-11-29) を入れてあるので、ぶつかっても流れるのは 3.3 mA までで壊れないが、PPS は読めなくなる。
   - CAN: `dtoverlay=mcp251xfd,spi1-0,oscillator=40000000,interrupt=13` と `dtoverlay=mcp251xfd,spi1-1,oscillator=40000000,interrupt=16` (`spi1-2cs` を先に書く)。`interrupt` の既定は GPIO25 (この基板ではスイッチ IC の CS)。
   - SPI3 (GNSS): `dtoverlay=spi3-1cs-pi5,cs0_pin=17`。**`cs0_pin` を書き落とすと既定の GPIO4 (この基板では ZED の RESET_N) が CS になり、転送のたびにリセットがかかる。**
   - PPS: `dtoverlay=pps-gpio` (`gpiopin` の既定が 18 なので、そのままで合う)。
-  - UART0 (GNSS): `enable_uart=1` (meta-raspberrypi の `ENABLE_UART = "1"`) は、デバッグ用コネクタにケーブルが無いとカーネルのコンソールを GPIO14・15 へ出す。GNSS 用には `dtparam=uart0=on` か `dtoverlay=uart0-pi5` を使う。
+  - UART0 (GNSS): `enable_uart=1` は、デバッグ用コネクタにケーブルが無いとカーネルのコンソールを GPIO14・15 へ出す。GNSS 用には `dtparam=uart0=on` か `dtoverlay=uart0-pi5` を使う。
   - 自作の SPI0 のオーバーレイでは、GPIO25・GPIO24 を `spi0_cs_pins` (機能が `spi0` のノード) に足さない。この 2 本には `spi0` の機能が無く、ピンの設定が失敗する読みになる (ドライバのソースからの推測)。
 - RTC は載せない (Pi 5 本体に RTC がある)。
 - IMU は SPI0 に足す (2026-11-26)。CS が 3 本になるので、`cs-gpios` に GPIO8・GPIO25・GPIO24 を並べたオーバーレイが要る。IMU のノードには `spi-cpol`・`spi-cpha` (モード 3) と `spi-max-frequency` 5 MHz 以下を書く。SPI1 へ移す案は採らない (CAN のバスに足さない)。

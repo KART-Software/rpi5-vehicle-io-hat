@@ -104,7 +104,7 @@ USB-C と同時に給電した場合の動作:
 | アンテナ | SMA。アクティブアンテナ必須 (モジュール外で 17〜40 dB の利得が必要)。ESD 保護 15 kV (人体モデル、気中放電) 以上のアンテナを選ぶ (ZED-X20P インテグレーションマニュアル 4.4 節 表 41 のアンテナへの要求。2026-11-16)。基板の RF 入力には ESD 素子を付けない: マニュアルに推奨が無く、RF の線の容量が増えて受信が弱くなり、アンテナへの 3.3V 給電とも両立させる必要がある |
 | アンテナ給電 | HAT の 3.3V から、マニュアル図 21 の電流制限回路 (60 mA 制限) を通して給電。下記参照 |
 | ホスト接続 | SPI (SPI3) を主、UART (UART0) を補助。はんだジャンパで UART 主体に切替可能 |
-| TIMEPULSE | ホストの GPIO18 へ (`pps-gpio`) |
+| TIMEPULSE | 直列 1 kΩ (R520、2026-11-29) を通ってホストの GPIO18 へ (`pps-gpio`)。理由は 4.1 節の「PPS の直列抵抗」 |
 | EXTINT、RESET_N | ホストの GPIO へ。RESET_N にはコンデンサを付けない (起動のたびにリセットがかかるため)。RESET_N は BBR と RTC も消すので復旧用。10 kΩ のプルアップ R518 を付けた (2026-11-26。4.2 節の「回路図レビューでの修正」) |
 | SAFEBOOT_N | テストパッド (ファーム更新と復旧用) |
 | 使わないピン | ANT_DETECT、ANT_OFF、ANT_SHORT_N、TX_READY、GEOFENCE_STAT、RTK_STAT と予約ピンは開放 |
@@ -290,7 +290,8 @@ Pi 5 版には無い。理由: Pi 5 本体に RTC がある。DEBIX 版の RTC �
 | 対象の電源系 | 12 V 系専用。24 V 系は対象外 (3.1 節の「過電圧に対する限界」を参照) |
 | Pi 5 への給電 (HAT+ 仕様) | 電源を供給する HAT は「電流を流し出すだけで、吸い込まない」「USB-C 給電と同時に使われても壊れない」ことが必須。5V が出ていて 3.3V が無い状態にも耐えること |
 | Pi 5 のヘッダのピンの割り当て直し | **2026-11-28。** GPIO として使う 13 本 (CS、割り込み、GNSS の RESET・EXTINT・PPS) を、基板でピンの列を抜ける順に合わせて並べ直した。理由: 部品面はヘッダのすぐ南を +5V の帯が塞ぐので、信号は内層 2 と裏面でしか南へ下りられず、ピンの列のあいだは 1 層 2 本ずつしか通れない。元の割り当てでは CAN コントローラと IMU の線が交差して、ビアを何個も打たないと引けなかった。SPI0・SPI1・SPI3・UART0 のピンは動かしていない。ソフト側は GPIO 番号の指定を変える (`docs/pinmap-rpi5.md`)。見送った案: +5V の帯を別の層へ移す (どの層でも同じ本数を塞ぐ)、ビアを増やして元の割り当てのまま引く |
-| Pi 5 の ID EEPROM | **載せない (2026-11-28 に決定)。** 27・28 番 (ID_SD・ID_SC) と 3.3 V のピン (1・17 番) は未接続にする。理由: (1) 給電そのものには要らない。EEPROM が効くのは、Pi 5 に給電能力を申告して USB の電流制限 (ヘッダ給電だと 600 mA) を外す所と、HAT の名前・オーバーレイを自動で読ませる所だけ。(2) イメージは `kmm-yocto` で作るので、オーバーレイも電流制限の解除 (`config.txt` の `usb_max_current_enable=1` かブートローダの `PSU_MAX_CURRENT`。設定名は未確認) もイメージに入れられる。DEBIX 版も同じやり方。(3) 載せると基板ごとに書き込み作業が要り、ピン割り当てを変えるたびに全数を書き直すことになる。(4) 基板では WP のテストパッドの置き場所が無く、+12V の線を内層へ迂回させる必要があった。11-26 までの案: CAT24C32、アドレス 0x50、3.9 kΩ のプルアップ、WP は 1 kΩ で上げてテストパッドへ、給電能力は `current_supply` で申告 |
+| PPS の直列抵抗 | **R520、1 kΩ (2026-11-29)。** ZED の TIMEPULSE (53 番) とヘッダの 12 番 (GPIO18) のあいだ。理由: 割り当て直しで、PPS が `spi1-2cs` のオーバーレイの既定の CS0 (GPIO18) に重なった。`cs0_pin` を書き落とすと Pi が GPIO18 を出力にして、ZED の出力とぶつかる。1 kΩ で電流を 3.3 mA に抑える。値は、ほかの保護の直列抵抗 (UART2、SBC のピン) と同じにした。立ち上がりの遅れは、線とピンの容量を 10 pF と見て約 10 ns (見積もり。毎回同じなので時刻合わせには効かない)。置き場所は TP501 の北 (部品面)。見送った案: PPS を別のピンへ移す (ヘッダの下の通り道を引き直すことになる) |
+| Pi 5 の ID EEPROM | **載せない (2026-11-28 に決定)。** 27・28 番 (ID_SD・ID_SC) と 3.3 V のピン (1・17 番) は未接続にする。理由: (1) 給電そのものには要らない。EEPROM が効くのは、Pi 5 に給電能力を申告して USB の電流制限 (ヘッダ給電だと 600 mA) を外す所と、HAT の名前・オーバーレイを自動で読ませる所だけ。(2) イメージは自分たちで作るので、オーバーレイも電流制限の解除 (`config.txt` の `usb_max_current_enable=1` かブートローダの `PSU_MAX_CURRENT`。設定名は未確認) もイメージに入れられる。DEBIX 版も同じやり方。(3) 載せると基板ごとに書き込み作業が要り、ピン割り当てを変えるたびに全数を書き直すことになる。(4) 基板では WP のテストパッドの置き場所が無く、+12V の線を内層へ迂回させる必要があった。11-26 までの案: CAT24C32、アドレス 0x50、3.9 kΩ のプルアップ、WP は 1 kΩ で上げてテストパッドへ、給電能力は `current_supply` で申告 |
 | Pi 5 の SPI | SPI0 の CE1 と SPI3 の SCLK がどちらも GPIO7。`dtoverlay=spi0-1cs` で SPI0 に GPIO7 を手放させる |
 
 ## 4.2 回路図で決めた細部
@@ -433,8 +434,8 @@ LCSC の通販の在庫と、JLC が実装に使う在庫 (jlcpcb.com/parts) は
 
 | 対象 | 内容 |
 |---|---|
-| Pi 5 | `dtoverlay=spi1-2cs,cs0_pin=22,cs1_pin=23`、`dtoverlay=mcp251xfd,spi1-0,oscillator=40000000,interrupt=13`、`dtoverlay=mcp251xfd,spi1-1,oscillator=40000000,interrupt=16`、`dtoverlay=spi3-1cs-pi5,cs0_pin=17`、`dtoverlay=pps-gpio` (GPIO18 が既定)、SPI0 は CS 3 本の自作のオーバーレイ。パラメータ名は 2026-11-28 にカーネルの README と dts で確かめた (実機では未確認)。書き落とすと害のある既定値と、`kas/rpi5.yml` の今の設定 (`ENABLE_CAN`・`ENABLE_UART`) が使えない理由は `docs/pinmap-rpi5.md` の「バスの割り当て」の下 |
-| Pi 5 | ID EEPROM を載せないので、オーバーレイと USB の電流制限の解除をイメージ (`kmm-yocto`) の設定に入れる (4.1 節の「Pi 5 の ID EEPROM」。設定名は未確認) |
+| Pi 5 | `dtoverlay=spi1-2cs,cs0_pin=22,cs1_pin=23`、`dtoverlay=mcp251xfd,spi1-0,oscillator=40000000,interrupt=13`、`dtoverlay=mcp251xfd,spi1-1,oscillator=40000000,interrupt=16`、`dtoverlay=spi3-1cs-pi5,cs0_pin=17`、`dtoverlay=pps-gpio` (GPIO18 が既定)、SPI0 は CS 3 本の自作のオーバーレイ。パラメータ名は 2026-11-28 にカーネルの README と dts で確かめた (実機では未確認)。書き落とすと害のある既定値は `docs/pinmap-rpi5.md` の「バスの割り当て」の下 |
+| Pi 5 | ID EEPROM を載せないので、オーバーレイと USB の電流制限の解除をイメージの設定に入れる (4.1 節の「Pi 5 の ID EEPROM」。設定名は未確認) |
 
 ## 6. 初期メモからの変更点
 
@@ -459,7 +460,6 @@ LCSC の通販の在庫と、JLC が実装に使う在庫 (jlcpcb.com/parts) は
 |---|---|
 | システム全体の方針 | `~/Projects/kart/kart-soft-docs/README.md` |
 | CAN の仕様 | `~/Projects/kart/kart-can/can.yaml`、`docs/can-spec.md` |
-| Pi 5 のイメージの設定 | `~/Projects/kart/kmm-yocto` (`kas/rpi5.yml`) |
 | DEBIX 版の仕様と基板 (この文書の元。DEBIX v2、10 月の Pi 5 版の基板も) | `~/Projects/my/debix-hat` (`docs/spec.md`、`v2/`、`rpi5/`) |
 | ADC の回路の元 (自作の ADS8688A モジュール) | `github.com/ORyomei/ads8688a-module` |
 | Raspberry Pi 5 の 3D データ | `datasheets.raspberrypi.com/rpi5/RaspberryPi5-step.zip` (読み取った値は `mech/rpi5.json` と `docs/mechanical.md`) |
