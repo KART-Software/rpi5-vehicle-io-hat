@@ -2376,7 +2376,7 @@
 				)
 			)
 		)
-		(property "Value" "470"
+		(property "Value" "220"
 			(at 298.45 132.12 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2455,7 +2455,7 @@
 				)
 			)
 		)
-		(property "Value" "470"
+		(property "Value" "220"
 			(at 298.45 142.28 90)
 			(show_name no)
 			(do_not_autoplace no)

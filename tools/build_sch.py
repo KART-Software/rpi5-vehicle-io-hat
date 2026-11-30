@@ -255,7 +255,7 @@ def check_spec():
     check_netlist.EXPECT["v2"] = (str(OUT / f"{NAME}.kicad_sch"), table + ADC_TABLE + IMU_TABLE)
     read = check_netlist.read_netlist
 
-    def read_series(path):          # 保護の直列抵抗 (470 Ω) も、道具には直列抵抗 (0 Ω) として見せる
+    def read_series(path):          # 保護の直列抵抗 (220 Ω) も、道具には直列抵抗 (0 Ω) として見せる
         comps, pad_net = read(path)
         # 直列抵抗のアレイ RN1 (k 番と 9 − k 番が 1 素子) は、2 ピンの抵抗 4 個として見せる
         for ref in SERIES_ARRAYS:

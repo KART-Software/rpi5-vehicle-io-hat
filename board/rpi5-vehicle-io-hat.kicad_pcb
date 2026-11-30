@@ -22859,7 +22859,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "470"
+		(property "Value" "220"
 			(at 0 -1.17 0)
 			(layer "B.Fab")
 			(uuid "58f1c53a-a50f-5f19-b568-c9ea2aaf0bf2")
@@ -25358,7 +25358,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "1k"
 			(at 0 -1.17 90)
 			(layer "B.Fab")
 			(uuid "f200ece6-37c5-5618-b678-d1a1aca589ac")
@@ -27606,7 +27606,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "470"
+		(property "Value" "220"
 			(at 0 -1.17 0)
 			(layer "B.Fab")
 			(uuid "cb3599f6-84db-51b2-baed-d02b53b03e70")
@@ -38135,7 +38135,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "100"
 			(at 0 -1.17 90)
 			(layer "B.Fab")
 			(uuid "61a59277-940b-57c9-a660-1fc87de5d1c7")
