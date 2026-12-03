@@ -119,6 +119,25 @@ Codex のレビュー (2026-11-30) の指摘 2 件。どちらも値だけの変
   12 V に触れたときに流れる電流は約 18 mA → 約 38 mA に増える。
 - **結果:** ERC 0、DRC エラー 0、食い違い 0、未接続 0。
 
+### 3D データの割り当て (2026-12-03)
+
+3D の図で、ZED-X20P、メインコネクタ、USB-C、降圧 IC、ヒューズ、電池などが描かれていなかった (KiCad の標準ライブラリに 3D データが無いか、
+フットプリントが指すファイルが無い)。`tools/pcb.py` の `MODELS` の表で、フットプリントごとに 3D データを割り当てるようにした。
+基板ファイルで変わるのは 3D データの行だけで、配置・配線・製造データは変わらない。
+
+| 部品 | 3D データ |
+|---|---|
+| ZED-X20P (U501)、LM61460 (U102)、ヒューズ (F101)、USB-C (J501)、JST PUD (J901)、JST XA (J902)、MCP2518FD (U1001・U1002) | 簡易形状 `lib/3d/*.wrl`。`python3 tools/gen_models.py` が作る。データシートの外形 (幅・奥行き・高さ) だけ合わせた箱や筒で、細部は実物と違う |
+| TPS7A8101 (U201)、TIC12400 (U701)、TCAN1044 (U301・U401)、発振器 (Y1001) | 標準ライブラリにある同じ外形のパッケージ (DFN-8 3×3、TSSOP-38、TSOT-23-8、3.2 × 2.5 mm の水晶) で代用 |
+| 電池 MS621T (BT501) | 標準ライブラリの MS621F (同じ直径 6.8 mm、タブ付き) を 3.75 mm ずらして代用 |
+
+- **メーカーの STEP:** 入れていない。JST は公式の製品ページに STEP の入った zip がある (PUD は `detail_e.php?series=471` の B40B-PUDSS-1、XA は `series=272` の B02B-XASK-1)。
+  自動での取得はサイトに制限されたので、ブラウザで落とす。u-blox・GCT・Littelfuse・Micro Crystal は、登録なしで落とせる STEP が見つからなかった。
+  STEP を `lib/3d/` に置いたら、`MODELS` の行をそのファイルに替える (向きが違えば、ずらす量と同じ所に回転を足す)。
+- **使いみち:** 3D の図と高さの見当。裏面の高さ制限 (`heights.py`) は外形ごとの代表値の表を使っていて、3D データは見ない。
+- **斜めの図:** `kicad-cli pcb render <基板> -o out.png --side top -w 2000 -h 1500 --quality high --floor --perspective --rotate "-50,0,-25"`。
+- **結果:** DRC エラー 0、食い違い 0、未接続 0。3D データの行を除くと、作り直した基板ファイルは前と同じ。
+
 ### シルクと実装データ (2026-11-29)
 
 - **シルク:** 部品番号を出すのは、手で触る部品と IC だけ。はんだジャンパとテストパッドは番号の代わりに役目の名前を出す (TERM、STB、D_SEL、
@@ -183,6 +202,7 @@ python3 tools/build_pcb.py                  # 白紙から基板を組み立て�
 python3 tools/build_pcb.py --block can1     # そのブロックだけの基板を out/blocks/ に作って DRC
 python3 tools/check.py                      # DRC (エラー)、回路図との食い違い、未接続
 python3 tools/heights.py                    # 裏面の部品の高さ制限
+python3 tools/gen_models.py                 # 3D の簡易形状を lib/3d/ に (3D データの無い部品用)
 python3 tools/dfm_drc.py board/rpi5-vehicle-io-hat.kicad_pcb          # 製造先の下限での DRC
 python3 tools/board_metrics.py <前の基板> <今の基板>                    # ビア、長さ、重なりなどの数字
 python3 tools/render.py <基板> <出力先> x0 y0 x1 y1 --scale 70         # 層ごとの図
