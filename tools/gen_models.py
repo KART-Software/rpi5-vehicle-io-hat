@@ -112,6 +112,9 @@ def main():
     # JST XA B02B-XASK-1: 7.5 × 6.4 mm、高さ 8.8 mm
     xa = STOCK_FP / "Connector_JST.pretty/JST_XA_B02B-XASK-1_1x02_P2.50mm_Vertical.kicad_mod"
     header("JST_XA_B02B-XASK-1", xa, *fab_box(xa), 8.8, post=0.64)
+    # JST GH BM04B-GHS-TBT (面実装の縦型、4 ピン): 高さは概形の 4.3 mm (ピンは描かない。標準の 3D データは手元に無い)
+    gh = STOCK_FP / "Connector_JST.pretty/JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical.kicad_mod"
+    header("JST_GH_BM04B-GHS-TBT", gh, *fab_box(gh), 4.3, floor=1.2, wall=0.5)
     print("作った:", ", ".join(sorted(p.name for p in OUT.glob("*.wrl"))))
 
 

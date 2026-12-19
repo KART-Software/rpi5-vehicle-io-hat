@@ -55,8 +55,10 @@ def project():
         pro.box(sheets[module], name, n, at, nets)
     pro.top.text("Raspberry Pi 5 用の車両 I/O HAT。シート 1 枚 = 基板のブロック 1 つ。ブロックのあいだの信号はラベルの名前でつながる", G(20, 20), 2.5)
     for i in range(4):
-        pro.top.part("Mechanical:MountingHole", f"H{i + 1}", "M2.5", "MountingHole:MountingHole_2.7mm_M2.5", G(214 + 10 * i, 190), {},
-                     fields=((0, -3.2), (0, 3.2)))
+        # 取付穴は GND (2026-12-20。DEBIX v2 と同じ): 金属のスペーサで Pi の穴のパッドにつながる。両面に φ5.4 mm のパッドを出す
+        h = pro.top.part("Mechanical:MountingHole_Pad", f"H{i + 1}", "M2.5", "MountingHole:MountingHole_2.7mm_M2.5_Pad", G(214 + 10 * i, 190), {1: "GND"},
+                         fields=((0, -5.2), (0, -3.2)))
+        pro.top.power("GND", h[1], "d")
     return pro
 
 
@@ -145,11 +147,14 @@ CHANGED = {"C202"}
 NEW_REFS |= {"Q201", "U204", "C209", "C210", "U203"}
 REMOVED = {"R204", "R206", "TP202"}
 CHANGED |= {"R515", "R516", "C208"}
+CHANGED |= {"Q101", "L101"}      # JLC に在庫のある品に型番を替えた (2026-12-20): NVTFS5C670NLTAG、XAL6060-472MEC。外形は同じ
 CHANGED |= {"C101", "C107"}        # 基板に置くときに 0603 → 0402 にした (C101 は FET と TVS のあいだに入れる。C107 は DEBIX v2 と同じ。2026-11-28)
 MOVED_PADS |= {("C207", "1")}
 # 基板に置くときに変えた所 (2026-11-28): SPI0 の直列抵抗 R1〜R4 (0402 ×4) → 4 素子のアレイ RN1 (DEBIX v2 と同じ)。
 # ID EEPROM (U1) とそのまわり (C1、R5〜R7、TP1) は載せないことにした (2026-11-28)。27・28 番と 1 番は未接続
 NEW_REFS |= {"RN1"}
+NEW_REFS |= {"H1", "H2", "H3", "H4"}      # 取付穴: GND につながるパッド付きにした (2026-12-20)
+NEW_REFS |= {"J903"}                     # CAN2 の分岐のコネクタ (CAN2 と +12 V。2026-12-20)
 # メインコネクタを JST PUD の 40 ピンに替えた (2026-11-29)。ピン番号が全部変わるので、照合 3 では比べない (仕様の接続表で確かめる)。
 # 12 V は別の 2 ピン J902、GNSS の UART2 はテストパッド TP502・TP503
 NEW_REFS |= {"J901", "J902", "TP502", "TP503"}

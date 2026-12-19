@@ -14,7 +14,7 @@
 |---|---|---|---|---|
 | 降圧 | LM61460AASQRJRRQ1 | `hat:LM61460` | `hat:Texas_RJR0014A_VQFN-HR-14_4.0x3.5mm` | 済 (TI 図面 4223976/H の輪郭と一致) |
 | 理想ダイオード制御 | LM74700QDBVRQ1 | `Power_Management:LM74700` | `Package_TO_SOT_SMD:SOT-23-6` | 未 |
-| 逆接保護 MOSFET | DMT6007LFG-7 (JLC に在庫が無いので NVTFS5C670NLTAG に替える。DMT6008LFG はゲート耐圧 ±12 V で不可) | `Transistor_FET:DMT6008LFG` (S = 1〜3、G = 4、D = 5) | `Package_SON:Diodes_PowerDI3333-8` | 済 |
+| 逆接保護 MOSFET | onsemi NVTFS5C670NLTAG (JLC C900529。2026-12-20 に DMT6007LFG-7 から替えた。JLC に在庫が無いため。DMT6008LFG はゲート耐圧 ±12 V で不可) | `Transistor_FET:DMT6008LFG` (S = 1〜3、G = 4、D = 5) | `Package_SON:Diodes_PowerDI3333-8` | 済 |
 | 3.3V LDO | TPS7A8101DRB | `hat:TPS7A8101DRB` | `Package_DFN_QFN:Texas_DRB0008A` | 済 |
 | 電流制限スイッチ (センサ用 5V) | TPS2553DBVR | `hat:TPS2553DBV` | `Package_TO_SOT_SMD:SOT-23-6` | 未 |
 | センサ用 5V の理想ダイオード (2026-11-26) | LM74700QDBVRQ1 (入力と同じ品) + AO3404A (C30010、30 V、VGS ±20 V、25 mΩ。JLC 15171 個、$0.12) | `Power_Management:LM74700`、`Transistor_FET:AO3400A` (1 G、2 S、3 D) | `Package_TO_SOT_SMD:SOT-23-6`、`Package_TO_SOT_SMD:SOT-23` | 未 |
@@ -42,7 +42,7 @@
 | 5V → 降圧入力のショットキー | PMEG4010EH (40 V、1 A) | `Diode_SMD:D_SOD-123F` | 未 |
 | 入力の電解コンデンサ | 47 µF 50 V、6.3×7.7 mm (型番は未選定) | `Capacitor_SMD:CP_Elec_6.3x7.7` | 未 |
 | アンテナ給電のトランジスタ | BC857B ×2 | `Package_TO_SOT_SMD:SOT-23` | 未 |
-| インダクタ 4.7 µH | 74439346047 (JLC に在庫が無いので XAL6060-472MEC、次点 SRP6050CA-4R7M に替える) | `Inductor_SMD:L_Wuerth_XHMI-6060` | 済 |
+| インダクタ 4.7 µH | Coilcraft XAL6060-472MEC (JLC C7421717。2026-12-20 に Würth 74439346047 から替えた。JLC に在庫が無いため。同じパッドに載る。向きは `docs/spec.md` 3.1 節) | `Inductor_SMD:L_Wuerth_XHMI-6060` | 済 |
 | バックアップ電池 | MS621T-FL11E | `hat:Battery_Seiko_MS621T-FL11E_HandSolder` (1 = +、2 = −) | 済 (カタログの端子図から作成。推奨ランドは非公開) |
 | 充電用ショットキー | BAS70H | `Diode_SMD:D_SOD-123F` | 未 |
 | アンテナのバイアス用インダクタ | LQG15HS47NJ02 | `Inductor_SMD:L_0402_1005Metric` | 未 |
@@ -69,6 +69,7 @@ ADC のまわりの受動部品 (モジュールをやめて直接載せた分�
 |---|---|---|---|---|
 | メイン J901 (2026-11-29 から) | JST B40B-PUDSS (PUD、2.0 mm ピッチ、2 × 20、スルーホール、上向き) | `Connector_Generic:Conn_02x20_Odd_Even` | `hat:JST_PUD_B40B-PUDSS_2x20_P2.00mm_Vertical_Tight` (KiCad 標準のフットプリントの写し。外形 (コートヤード) の西の側の余白だけ 0.5 → 0.25 mm に詰めた。パッドは標準のままで径 1.2 mm、穴 0.75 mm) | 未 (JST の図面との照合が残る) |
 | 12V 入力 J902 (2026-11-29 から) | JST B02B-XASK-1 (XA、2.5 mm ピッチ、2 ピン、スルーホール、上向き、ボス無し、ロック付き) | `Connector_Generic:Conn_01x02` (1 = +12V、2 = GND) | `Connector_JST:JST_XA_B02B-XASK-1_1x02_P2.50mm_Vertical` | 未 (JST の図面との照合が残る) |
+| CAN2 の分岐のコネクタ J903 (2026-12-20) | JST BM04B-GHS-TBT (GH、1.25 mm、4 ピン、面実装、上向き、ロック付き、1 A。JLC C161692)。相手は GHR-04V-S + SSHL-002T-P0.2 (AWG 30〜26。型番は JST の資料で未確認。圧着済みのケーブルが売られている)。面実装なので実装を頼める | `Connector_Generic_MountingPin:Conn_01x04_MountingPin` (1 = +12V、2 = GND、3 = CAN2_L、4 = CAN2_H) | `Connector_JST:JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical` | 未 (JST の図面との照合が残る) |
 | GNSS USB | GCT USB4145-03-0230-C | `Connector:USB_C_Receptacle_USB2.0_16P` | `hat:USB_C_Receptacle_GCT_USB4145-03-xxxx-C_16P_TopMnt_Vertical` | 済 (GCT 図面 rev A2 の寸法から作成) |
 | GNSS アンテナ (基板端) | Samtec SMA-J-P-H-ST-EM1 | `Connector:Conn_Coaxial` | `Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount` | 済 |
 | GNSS アンテナ (垂直) | Würth 60312002114503 | `Connector:Conn_Coaxial` | `Connector_Coaxial:SMA_Wurth_60312002114503_Vertical` | 済 |
