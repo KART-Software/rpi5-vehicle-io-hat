@@ -11999,7 +11999,7 @@
 				)
 			)
 		)
-		(property "Value" "USB4105-GF-A"
+		(property "Value" "USB4105-GF-A-120"
 			(at 0 5 0)
 			(unlocked yes)
 			(layer "F.Fab")
