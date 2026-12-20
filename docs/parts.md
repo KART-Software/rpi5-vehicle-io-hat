@@ -14,7 +14,7 @@
 |---|---|---|---|---|
 | 降圧 | LM61460AASQRJRRQ1 | `hat:LM61460` | `hat:Texas_RJR0014A_VQFN-HR-14_4.0x3.5mm` | 済 (TI 図面 4223976/H の輪郭と一致) |
 | 理想ダイオード制御 | LM74700QDBVRQ1 | `Power_Management:LM74700` | `Package_TO_SOT_SMD:SOT-23-6` | 未 |
-| 逆接保護 MOSFET | onsemi NVTFS5C670NLTAG (JLC C900529。2026-12-20 に DMT6007LFG-7 から替えた。JLC に在庫が無いため。DMT6008LFG はゲート耐圧 ±12 V で不可) | `Transistor_FET:DMT6008LFG` (S = 1〜3、G = 4、D = 5) | `Package_SON:Diodes_PowerDI3333-8` | 済 |
+| 逆接保護 MOSFET | onsemi NVTFS5C670NLTAG (JLC C900529。2026-12-20 に DMT6007LFG-7 から替えた。JLC に在庫が無いため。DMT6008LFG はゲート耐圧 ±12 V で不可) | `Transistor_FET:DMT6008LFG` (S = 1〜3、G = 4、D = 5) | `Package_SON:Diodes_PowerDI3333-8` | 済 フットプリントは 2026-12-21 から自作の `hat:onsemi_WDFN-8_3.3x3.3mm_P0.65mm_CASE511AB` (onsemi の外形図 98AON30561E の推奨ランド。それまでの `Package_SON:Diodes_PowerDI3333-8` との違い: ドレインの左右に耳 0.55 × 0.57 mm、ドレインの上の辺が 0.10 mm ソース寄り、1〜4 番は 0.66 mm 長。耳の上下の位置は、図の中心を全高 3.60 mm の真ん中とみなして決めた。`tools/gen_footprints.py` で作る)。 |
 | 3.3V LDO | TPS7A8101DRB | `hat:TPS7A8101DRB` | `Package_DFN_QFN:Texas_DRB0008A` | 済 |
 | 電流制限スイッチ (センサ用 5V) | TPS2553DBVR | `hat:TPS2553DBV` | `Package_TO_SOT_SMD:SOT-23-6` | 未 |
 | センサ用 5V の理想ダイオード (2026-11-26) | LM74700QDBVRQ1 (入力と同じ品) + AO3404A (C30010、30 V、VGS ±20 V、25 mΩ。JLC 15171 個、$0.12) | `Power_Management:LM74700`、`Transistor_FET:AO3400A` (1 G、2 S、3 D) | `Package_TO_SOT_SMD:SOT-23-6`、`Package_TO_SOT_SMD:SOT-23` | 未 |
@@ -23,7 +23,7 @@
 | CAN トランシーバ | TCAN1044AVDDFRQ1 | `hat:TCAN1044AV` | `Package_TO_SOT_SMD:Texas_DDF0008A_SOT-8_1.6x2.9mm_P0.65mm` | 済 (TI 図面 4222047/E と同一) |
 | CAN 用 TVS | ESD2CANFD24DBZRQ1 | `Power_Protection:NUP2105L` (1・2 = 信号線、3 = GND) | `Package_TO_SOT_SMD:SOT-23` | 済 (ピン配置) |
 | スイッチ入力 | TIC12400QDCPRQ1 | `hat:TIC12400-Q1` | `Package_SO:HTSSOP-38-1EP_4.4x9.7mm_P0.5mm_EP2.74x4.75mm_ThermalVias` | 済 |
-| GNSS | ZED-X20P | `RF_GPS:ZED-F9P` (ピン互換) | `RF_GPS:ublox_ZED` | 未 (マニュアルの推奨寸法との照合が残る) |
+| GNSS | ZED-X20P | `RF_GPS:ZED-F9P` (ピン互換) | `hat:ublox_ZED-X20P` (自作。2026-12-21。KiCad 標準の `RF_GPS:ublox_ZED` をもとに、u-blox の手引き UBXDOC-963802114-12901 R05 の表 71・72 に合わせた: 長い辺の列の銅の中心を 7.50 → 7.45 mm、ペーストの開口は別に置いて、まわりのピン 1.55 × 0.75 mm (短い辺の列は中心を 0.05 mm 外)、中央の GND 1.05 mm 角。`tools/gen_footprints.py` で作る) | 済 (表 71・72 と寸法を照合) |
 | V_USB 用 LDO | TPS7A2033PDBVR | `Regulator_Linear:TPS7A20xxxDBV` | `Package_TO_SOT_SMD:SOT-23-5` | 未 |
 | USB の ESD 保護 | TPD2E2U06DRLR | `Power_Protection:TPD2E2U06DRL` | `Package_TO_SOT_SMD:SOT-553` | 未 |
 | CAN コントローラ | MCP2518FDT-E/QBB | `hat:MCP2518FD_QBB` (ピン番号は標準の `Interface_CAN_LIN:MCP2518FD-xQBB` と同じ。配線しやすいピン並びにしたもの) | `Package_DFN_QFN:DFN-14-1EP_3x4.5mm_P0.65mm_EP1.65x4.25mm` | 未 |
