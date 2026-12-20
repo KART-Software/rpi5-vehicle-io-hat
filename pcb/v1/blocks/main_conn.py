@@ -54,7 +54,7 @@ def schematic():
     s.port("VIN_12V", "passive", G(190, k[1].y / 127), "l")
     s.wire(k[2], G(196, k[2].y / 127), G(196, 92))
     s.power("GND", G(196, 92))
-    # CAN2 の分岐のコネクタ (2026-12-20。DEBIX v2 と同じ): 外に足す CAN のノード (ADC など) 用に、CAN2 のバスと 12 V (ヒューズと逆接保護の後) を出す。
+    # CAN2 の分岐のコネクタ (2026-12-20。DEBIX 版 と同じ): 外に足す CAN のノード (ADC など) 用に、CAN2 のバスと 12 V (ヒューズと逆接保護の後) を出す。
     # 面実装の縦型。穴を開けないので、内層 2 の幹線の上に置ける。1 番が東
     s.text("CAN2 の分岐: JST BM04B-GHS-TBT (GH、1.25 mm ピッチ、4 ピン、1 A、面実装、ロック付き)。1 番から +12 V、GND、CAN2_L、CAN2_H", G(150, 104), 2.0)
     e = s.part("Connector_Generic_MountingPin:Conn_01x04_MountingPin", "J903", "BM04B-GHS-TBT",

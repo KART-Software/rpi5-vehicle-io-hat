@@ -1,6 +1,6 @@
 # rpi5-vehicle-io-hat
 
-車両用の Raspberry Pi 5 向け HAT (CAN ×2、GNSS、ADC、スイッチ入力 19 本、12 V → 5 V 電源)。回路図も基板もスクリプトで生成する。今の状態とこれからの段階は `pcb/v1/README.md`。
+車両用の Raspberry Pi 5 向け HAT (CAN ×2、GNSS、ADC、スイッチ入力 19 本、12 V → 5 V 電源)。回路図も基板もスクリプトで生成する。今の状態とこれからの段階は `docs/design-v1.md`。
 
 一般的な PCB の知識と手順は個人用 skill `pcb-design` (`~/.claude/skills/pcb-design/`) にある。このファイルはこのリポジトリ固有の決まり。
 
@@ -8,16 +8,16 @@
 
 基板に関わる物は全部 `pcb/` の下 (DEBIX 版 `~/Projects/my/debix-hat` と同じ並び)。
 
-- `pcb/v1/`: 今の設計。`blocks/`、`floorplan.py`、`trunks.py`、`spec_table.py` (仕様から書いた接続表)、`fab/parts.csv`、`board/` (生成した回路図と基板)、`README.md` (設計の記録)。
-- `pcb/tools/` (道具。場所の決まりは `paths.py`)、`pcb/lib/`、`pcb/docs/`、`pcb/mech/`。生成物は `out/v1/`。
+- `pcb/v1/`: 今の設計。`blocks/`、`floorplan.py`、`trunks.py`、`spec_table.py` (仕様から書いた接続表)、`fab/parts.csv`、`board/` (生成した回路図と基板)。
+- `pcb/tools/` (道具。場所の決まりは `paths.py`)、`pcb/lib/`、`docs/`、`pcb/mech/`。生成物は `out/v1/`。
 - 新しい版を作るときは `pcb/v2/` を足し、道具には環境変数 `HAT_DESIGN=v2` で渡す。
 - 2026-12-21 に最上位からこの並びへ移した (前の状態は git のタグ `before-reorg-2026-12-21`)。
 
 ## 出どころ
 
-- DEBIX Infinity 版は `~/Projects/my/debix-hat` (今の設計は `pcb/v1/`。2026-12-21 まで `v2/` と呼んでいた)。このリポジトリは、それを `ed7b18f` (2026-11-23) から写して始めた。道具の一部は今も同じファイル (`pcb/v1/README.md` の「並べ替え」)。両方に関わる変更では、もう一方をどうするかを報告に書く。
-- 要件の出どころ (ほかのリポジトリ) は `pcb/docs/spec.md` の 7 章。
-- ブロックの行の書き方と、DEBIX 版で分かったことは `pcb/docs/debix-v2-notes.md`。
+- DEBIX Infinity 版は `~/Projects/my/debix-hat` (同じ並び。今の設計は `pcb/v1/`)。このリポジトリは、それを `ed7b18f` (2026-11-23) から写して始めた。道具の一部は今も同じファイル (`docs/design-v1.md`)。両方に関わる変更では、もう一方をどうするかを報告に書く。
+- 要件の出どころ (ほかのリポジトリ) は `docs/spec.md` の 7 章。
+- ブロックの行の書き方と、DEBIX 版で分かったことは `docs/debix-notes.md`。
 
 ## 生成と確認
 
@@ -47,7 +47,7 @@ python3 pcb/tools/fab.py                   # 製造と実装に出すデータ (
 - 発注型番と LCSC の番号は `pcb/v1/fab/parts.csv` (値とフットプリントで引く)。部品を足したら行を足す。
 - ヘッダまわりの線 (`pcb/v1/trunks.py` の `_header()`) を引き直すときは `pcb/tools/header_search/` (使い方は `plan.py` の先頭)。
 - 図の強調は層の色のまま、実際の線幅 +0.1 mm 以下。太い印で下や脇の線を隠さない。
-- 部品・仕様を変えたら `pcb/docs/spec.md` (決めた理由も) と `pcb/docs/parts.md` を直す。日付を書く。
+- 部品・仕様を変えたら `docs/spec.md` (決めた理由も) と `docs/parts.md` を直す。日付を書く。
 - 段階ごとに図と数字を見せて確認してから次へ進む。
 
 ## コミット

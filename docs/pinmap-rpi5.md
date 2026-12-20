@@ -53,7 +53,7 @@ Raspberry Pi 5 の 40 ピンヘッダ (2.54 mm ピッチ) と HAT 上の回路�
 | 39 | GND | GND |
 | 40 | GPIO21 (SPI1 SCLK) | CAN0・CAN1 SCK |
 
-余りは GPIO2、GPIO3 の 2 本 (メインコネクタの 39・40 番へ出す。I2C1 として外付け機器に使える)。2026-11-29 にメインコネクタを 40 ピン (JST PUD) に替えた。それまでは 9・34 番で、予備 (未接続) だった 10・35 番は無くなった (`pcb/docs/spec.md` 3.8 節)。
+余りは GPIO2、GPIO3 の 2 本 (メインコネクタの 39・40 番へ出す。I2C1 として外付け機器に使える)。2026-11-29 にメインコネクタを 40 ピン (JST PUD) に替えた。それまでは 9・34 番で、予備 (未接続) だった 10・35 番は無くなった (`docs/spec.md` 3.8 節)。
 
 **2026-11-28 の割り当て直し:** CS・割り込み・RESET・EXTINT・PPS の 13 本 (7・11・12・13・15・16・18・22・24・32・33・36・37 番) を、基板でピンの列を抜ける順に合わせて並べ直した (ADC CS の 24 番だけ元のまま)。SPI0・SPI1・SPI3・UART0 のピン (ハードウェアで決まる) は動かしていない。どれも GPIO 番号をソフトで指定する信号。
 
@@ -66,7 +66,7 @@ Raspberry Pi 5 の 40 ピンヘッダ (2.54 mm ピッチ) と HAT 上の回路�
 | SPI3 | GNSS (CS = GPIO17。RESET = GPIO4、EXTINT = GPIO27、PPS = GPIO18) | CS は SPI3 の既定 (GPIO4) ではないので、オーバーレイでピンを指定する。SPI0 の CE1 (GPIO7) は使わない |
 | UART0 | GNSS | ジャンパで ZED の UART2 か UART1 |
 
-- CAN トランシーバの STB はジャンパで常時動作に固定する (DEBIX 版と同じ)。MCP2518FD の XSTBY は、Raspberry Pi のカーネルが rpi-7.0.y まで駆動しないため使わない。
+- CAN トランシーバの STB はジャンパで常時動作に固定する (DEBIX 版 (`~/Projects/my/debix-hat`) と同じ)。MCP2518FD の XSTBY は、Raspberry Pi のカーネルが rpi-7.0.y まで駆動しないため使わない。
 - MCP2518FD は 40 MHz の発振器 1 個を 2 個で共用する。
 - SPI0 の CE1 と SPI3 の SCLK がどちらも GPIO7 なので、SPI0 に GPIO7 を持たせない。SPI0 は CS が 3 本 (GPIO8・GPIO25・GPIO24) で、既存のオーバーレイ (`spi0-0cs`・`spi0-1cs`・`spi0-2cs`) では足りないので、自作のオーバーレイで `cs-gpios` を 3 本にする (GPIO7 を入れない)。IMU を使わない間は `dtoverlay=spi0-1cs` と、スイッチ IC 用の CS の追加で足りる。
 - RP1 の SPI は Linux ドライバ (`spi_dw`) で SPI モード 1 に対応している。

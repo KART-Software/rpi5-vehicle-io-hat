@@ -1,43 +1,42 @@
-# rpi5-vehicle-io-hat
-
-> **名前について (2026-12-21):** 今の設計は `pcb/v1/` に、道具は `pcb/tools/` にある (2026-12-21 に最上位から移した。DEBIX 版の `~/Projects/my/debix-hat` と同じ並び)。この文書の「DEBIX v2」は、DEBIX 版の今の設計 (`debix-hat` の `pcb/v1/`。2026-12-21 まで `v2/` と呼んでいた) のこと。10 月の古い基板 (`debix-hat` の `debix/`・`rpi5/`) は消した。
+# rpi5-vehicle-io-hat: v1 の設計の記録
 
 車両用の Raspberry Pi 5 向け HAT。CAN ×2、GNSS (ZED-X20P)、ADC (ADS8688A を基板に直接実装)、IMU、スイッチ入力 19 本、12 V → 5 V の電源を 1 枚に載せる。回路図も基板もスクリプトで生成する。
 
-DEBIX Infinity 版 (`debix-hat` リポジトリ) の `v2/` で使ったブロックごとの進め方を、Pi 5 版に当てはめて作り直す。
+この文書は、今の (ただ 1 つの) 設計 v1 (`pcb/v1/`) の記録: 今の状態、これまでの変更、リポジトリの構成、道具の使い方。
+DEBIX Infinity 版 (`~/Projects/my/debix-hat`。以下「DEBIX 版」) で使ったブロックごとの進め方を、Pi 5 に当てはめて作った。このリポジトリは 2026-11-23 に DEBIX 版の写しから始めた。
 
 ## 今の状態 (2026-11-29)
 
 **段階 4 (ブロックのあいだ) まで済み。全部の線を表 (ブロックの ROUTES と `pcb/v1/trunks.py`) で引いてあり、自動配線 (Freerouting) に回した線は無い。**
 **メインコネクタは JST PUD の 40 ピン、12V 入力は JST XA の 2 ピン (2026-11-29 に Harwin Gecko の 50 ピンから替えて、基板を引き直した。下の「メインコネクタを JST PUD に替えた」)。**
 
-- **回路図:** `python3 pcb/tools/build_sch.py` で `board/` に生成する。ERC 0、意図との照合 0、仕様の接続表 0 (104 信号・369 ピン)。部品 230 個、ピン 799 本。
+- **回路図:** `python3 pcb/tools/build_sch.py` で `pcb/v1/board/` に生成する。ERC 0、意図との照合 0、仕様の接続表 0 (104 信号・369 ピン)。部品 230 個、ピン 799 本。
 - **基板:** `python3 pcb/tools/build_pcb.py` で `pcb/v1/board/rpi5-vehicle-io-hat.kicad_pcb` を白紙から作る。DRC エラー 0、回路図との食い違い 0、
   **未接続 0**、置けなかった行 0、作り直して同じファイル。部品 230 個を全部配置。
   GND 以外のビア 145、GND のビア 322、長さ 3661 mm、90° 未満の折れ返し 0。
   製造先の下限での DRC (`pcb/tools/dfm_drc.py`) は `dfm_via_ring_gogo` 199、`dfm_track_4mil` 10 (0.5 / 0.25 mm のビアと、スイッチ入力の抵抗の櫛の中の 0.1 mm の線)。
-  裏面の高さ (`pcb/tools/heights.py`) は超過 1 件: メインコネクタの足 (裏面から 1.5 mm) が、PoE 用ヘッダの上の 37〜40 番で制限 1.43 mm を 0.07 mm 超える (Pi の部品までの余裕が、決めた 1.0 mm ではなく 0.93 mm になる。`pcb/docs/mechanical.md`)。裏面の部品の超過は 0。
+  裏面の高さ (`pcb/tools/heights.py`) は超過 1 件: メインコネクタの足 (裏面から 1.5 mm) が、PoE 用ヘッダの上の 37〜40 番で制限 1.43 mm を 0.07 mm 超える (Pi の部品までの余裕が、決めた 1.0 mm ではなく 0.93 mm になる。`docs/mechanical.md`)。裏面の部品の超過は 0。
 - **気になる数字:** 1 mm 以内に GND のビアが無い信号ビアが 36 個 (1.5 mm 以内にも無いのが 19 個)。多いのは CAN コントローラ U1001 のまわりと
   RN1 のまわり (電解コンデンサ C103 のパッドの真裏と、内層 2 の線の束で、GND のビアを置く場所が無い)。内層 2 と裏面の線の重なりは 143 mm
   (ピンの列のあいだは 2 層とも同じ場所しか通れないので重なる。SPI1 の SCK・MOSI・MISO の裏面の線と、内層 2 の SW_INT・IMU の CS・INT が
   7〜9 mm 重なって並ぶ)。
-- **割り付け (11-28 に決め直した):** 東と南のブロック (電源入力、3.3V、ADC、CAN、スイッチ入力) は DEBIX v2 と同じ位置から始めた。
+- **割り付け (11-28 に決め直した):** 東と南のブロック (電源入力、3.3V、ADC、CAN、スイッチ入力) は DEBIX 版と同じ位置から始めた。
   11-29 にメインコネクタを替えたので、コネクタのピンに合わせてあった所 (アナログ入力の束、CAN の TVS、スイッチ入力の線と部品、
   外へ出す電源、12V の入口) を置き直した (下の「メインコネクタを JST PUD に替えた」)。Pi 5 で作り直したのは、ヘッダまわり・電源入力の北側・
   GNSS の北の列と、新しい 3 ブロック (ホスト、CAN コントローラ、IMU)。くわしくは `pcb/v1/floorplan.py` の先頭。
 - **段階 3 で回路図を変えた所 (2026-11-28):**
-  - SPI0 の直列抵抗 R1〜R4 (0402 ×4) → 4 素子のアレイ RN1 (DEBIX v2 と同じ品・同じ位置)。
-  - ID EEPROM (U1) とそのまわり (C1、R5〜R7、TP1) をやめた。27・28 番と 3.3 V のピンは未接続。理由は `pcb/docs/spec.md` の「Pi 5 の ID EEPROM」。
-  - C101 (22 nF 50 V) と C107 (100 nF 50 V) を 0603 → 0402。C209・C210 (理想ダイオード) も 0402 (DEBIX v2 と同じ)。
-- **回路図のレビュー (2026-11-26):** 別のエージェントにデータシートと突き合わせさせた。ピンと配線の誤りは無し。くわしくは `pcb/docs/spec.md` の「回路図レビューでの修正」。
-- **古い Pi 5 版との照合:** `debix-hat` リポジトリの 10 月の Pi 5 の回路図と、ADC と IMU のシート・上の変更点以外は部品・値・つながりが全部同じ (照合 3 が 0 件)。11-29 に替えたメインコネクタまわり (J901、J902、TP502、TP503) は比べる対象から外してあり、つながりは仕様の接続表で確かめる。
-- **文書:** `pcb/docs/spec.md`・`parts.md`・`mechanical.md` を Pi 5 版だけの内容に整理した (2026-11-28。節の番号と見出しはそのまま。DEBIX 版の仕様は `debix-hat` リポジトリにある)。
+  - SPI0 の直列抵抗 R1〜R4 (0402 ×4) → 4 素子のアレイ RN1 (DEBIX 版と同じ品・同じ位置)。
+  - ID EEPROM (U1) とそのまわり (C1、R5〜R7、TP1) をやめた。27・28 番と 3.3 V のピンは未接続。理由は `docs/spec.md` の「Pi 5 の ID EEPROM」。
+  - C101 (22 nF 50 V) と C107 (100 nF 50 V) を 0603 → 0402。C209・C210 (理想ダイオード) も 0402 (DEBIX 版と同じ)。
+- **回路図のレビュー (2026-11-26):** 別のエージェントにデータシートと突き合わせさせた。ピンと配線の誤りは無し。くわしくは `docs/spec.md` の「回路図レビューでの修正」。
+- **2026-10 の最初の基板 (消した) との照合:** 2026-12-21 まで、`debix-hat` リポジトリにあった 2026-10 の Pi 5 の回路図と比べていた。ADC と IMU のシート・上の変更点・11-29 に替えたメインコネクタまわり (J901、J902、TP502、TP503) 以外は、部品・値・つながりが全部同じだった (0 件)。今の照合 3 は、仕様の接続表 (`pcb/v1/spec_table.py`) との照合。
+- **文書:** `docs/spec.md`・`parts.md`・`mechanical.md` を Pi 5 版だけの内容に整理した (2026-11-28。節の番号と見出しはそのまま。DEBIX 版の仕様は `debix-hat` リポジトリにある)。
 
 ### メインコネクタを JST PUD に替えた (2026-11-29)
 
 Harwin Gecko の 50 ピンをやめて、JST PUD の 40 ピン (J901、B40B-PUDSS、2.0 mm ピッチ、スルーホール) にした。12V 入力は JST XA の 2 ピン
 (J902、B02B-XASK-1。はじめは XH の B2B-XH-A にして、同じ日に XA に替えた) に分け、GNSS の UART2 は基板のテストパッドだけにして、コネクタの信号を 40 本にした。理由 (費用) と見送った案は
-`pcb/docs/spec.md` 4.1 節の「メインコネクタと電源のコネクタ」、ピンの並びは 3.8 節。下の座標は基板座標 (mm)。
+`docs/spec.md` 4.1 節の「メインコネクタと電源のコネクタ」、ピンの並びは 3.8 節。下の座標は基板座標 (mm)。
 
 - **J901:** 東の縁。本体の東の面が基板の縁 (X 65.0) にそろう。長さは取付穴のあいだにちょうど入る (余り 0.1 mm)。フットプリントは KiCad 標準の
   写し (`pcb/lib/hat.pretty/JST_PUD_B40B-PUDSS_2x20_P2.00mm_Vertical_Tight`) で、外形 (コートヤード) の西の側の余白を 0.5 → 0.25 mm に詰めた
@@ -100,8 +99,8 @@ Harwin Gecko の 50 ピンをやめて、JST PUD の 40 ピン (J901、B40B-PUDS
     束のすぐ東はジャンパの列 (部品面) とそのビア、その東は SPI の MOSI・MISO の縦の線 (内層 2、Y 12〜27) で、まっすぐ東へは行けない。
     束を越える高さを Y 31〜33 から Y 28 あたりへ下げれば 1 本 8 mm ほど短くなる見込み (試していない)。
   - SW_INT (94 mm、最短の 1.9 倍)、GPIO2・GPIO3 (約 100 mm。メインコネクタの東の縁を回る)、IMU_INT、CAN1_INT・CAN2_INT: ヘッダからの束の通り。
-  - VIN_FUSED、SPI の SCLK・MOSI・MISO、V_USB、USB の対、IN0・IN1、Q201 のゲート: DEBIX v2 と同じ理由 (`pcb/docs/debix-v2-notes.md` には無い。
-    debix-hat の `v2/README.md` の「遠回りの見直し」)。
+  - VIN_FUSED、SPI の SCLK・MOSI・MISO、V_USB、USB の対、IN0・IN1、Q201 のゲート: DEBIX 版と同じ理由 (`docs/debix-notes.md` には無い。
+    `~/Projects/my/debix-hat` の `docs/design-v1.md` の「遠回りの見直し」)。
 - **結果:** DRC エラー 0、食い違い 0、未接続 0、ADC とホストのブロックごとの DRC も 0、作り直して同じファイル。
 
 ### レビューの指摘: 入力の Low の電圧 (2026-11-30)
@@ -156,7 +155,7 @@ Codex のレビュー (2026-11-30) の指摘 2 件。どちらも値だけの変
 
 部品面はヘッダのすぐ南を +5V の帯が塞ぐので、信号は内層 2 と裏面でしか南へ下りられない。ピンの列のあいだを通れるのは 1 層 2 本ずつ
 (2 列のあいだも 2 本、外側の列の北は 3 本)。これに合わせて、**GPIO として使うピン 13 本 (CS、割り込み、GNSS の RESET・EXTINT・PPS) を
-割り当て直した** (`pcb/docs/pinmap-rpi5.md`。SPI0・SPI1・SPI3・UART0 のピンはそのまま)。
+割り当て直した** (`docs/pinmap-rpi5.md`。SPI0・SPI1・SPI3・UART0 のピンはそのまま)。
 
 - どの線がどのすきまを通るかは `pcb/v1/trunks.py` の `_header()` の上に書いてある。経由点は `pcb/tools/header_search/` の探索の道具で求めて書き写した
   (ネットごとに層とすきまを指定して探す。指定の中身が設計)。
@@ -167,19 +166,19 @@ Codex のレビュー (2026-11-30) の指摘 2 件。どちらも値だけの変
 - 遠回りが残る線: CAN1 INT (33 番 → U1001 の南。43 mm。CAN1 の終端抵抗の列の南を回る)、CAN2 INT (36 番 → U1002。外側の列の北を
   西へ 27 mm 走ってから下りる)。どちらもレベルで見る遅い信号。
 
-### DEBIX v2 の変更の取り込み (2026-12-20)
+### DEBIX 版の変更の取り込み (2026-12-20)
 
-DEBIX v2 (`debix-hat` の `5a7a701`) で 12 月に入れた変更のうち、この基板にも当てはまる物を入れた。
+DEBIX 版 (`debix-hat` の `5a7a701`) で 12 月に入れた変更のうち、この基板にも当てはまる物を入れた。
 
 - **Q101:** DMT6007LFG-7 → onsemi NVTFS5C670NLTAG (JLC C900529)。パッドは同じ。
 - **L101:** Würth 74439346047 → Coilcraft XAL6060-472MEC (JLC C7421717)。パッドは同じ。飽和電流が TI の条件より 1 A 低いことは承知のうえ
-  (`pcb/docs/spec.md` 3.1 節)。本体の印の側をスイッチノード (西) にする。
+  (`docs/spec.md` 3.1 節)。本体の印の側をスイッチノード (西) にする。
 - **取付穴:** 4 つとも GND のパッド付き (両面 φ5.4 mm)。Pi 5 の側の穴が GND かは確かめていない。
 - **J903:** CAN2 のバスと 12 V を出す 4 ピン (JST GH、BM04B-GHS-TBT、面実装)。部品面の (44.6, 15.6)、180°。1 番 (東) から +12 V、GND、CAN2_L、CAN2_H。
-  位置と配線は DEBIX v2 と同じ (`pcb/v1/blocks/main_conn.py` の `ROUTES`)。3D データは概形 (高さ 4.3 mm の箱)。U201 の部品番号のシルクは置き場所が無くなり、隠れた。
-- **手直し 2 件 (DEBIX v2 の 12/5・12/6 の手編集と同じ形):** 入力の TVS D101 の GND のビアを、パッドの西の縦 1 列 4 個 + 南西 1 個にした。
+  位置と配線は DEBIX 版と同じ (`pcb/v1/blocks/main_conn.py` の `ROUTES`)。3D データは概形 (高さ 4.3 mm の箱)。U201 の部品番号のシルクは置き場所が無くなり、隠れた。
+- **手直し 2 件 (DEBIX 版の 12/5・12/6 の手編集と同じ形):** 入力の TVS D101 の GND のビアを、パッドの西の縦 1 列 4 個 + 南西 1 個にした。
   スイッチ入力の C705 の GND のビアをパッドの真北にした。
-- **USB-C を横向きに:** 縦向きの USB4145 (ZED の南) をやめ、横向きの USB4105-GF-A-120 を南の辺 (13.0, 2.375) に置いた (DEBIX v2 と同じ位置。差し込み口は縁から 1.3 mm 出る)。
+- **USB-C を横向きに:** 縦向きの USB4145 (ZED の南) をやめ、横向きの USB4105-GF-A-120 を南の辺 (13.0, 2.375) に置いた (DEBIX 版と同じ位置。差し込み口は縁から 1.3 mm 出る)。
   CC の 5.1 kΩ (R503・R504) はパッドの真北。VBUS は東西のパッドの真北のビアを裏面でつなぎ、裏面で TVS へ。D+・D- の対は部品面を真北へ 4 mm 上がり、
   CC の抵抗の脇で裏面へ下りる (D+ のビア (13.75, 9.85)、D- のビア (14.8, 10.8))。
   USB の部品はコネクタのすぐ北の裏面に、コネクタの幅 (X 10.4〜19.9、Y 7.1〜13.7) でまとめた: TVS D502 (13.0, 8.8。CC の抵抗の真裏、VBUS が東)、
@@ -195,7 +194,7 @@ DEBIX v2 (`debix-hat` の `5a7a701`) で 12 月に入れた変更のうち、こ
 
 ### フットプリント 2 つをメーカーの推奨寸法に (2026-12-21)
 
-Codex のレビュー (`local/rpi5-hat-review-2026-12-20.md`) の指摘を受けて、KiCad 標準の物から自作の物へ替えた (`pcb/lib/hat.pretty/`。`python3 pcb/tools/gen_footprints.py pcb/lib/hat.pretty` で作る)。DEBIX v2 も同じ日に同じ物へ替えた。
+Codex のレビュー (`local/rpi5-hat-review-2026-12-20.md`) の指摘を受けて、KiCad 標準の物から自作の物へ替えた (`pcb/lib/hat.pretty/`。`python3 pcb/tools/gen_footprints.py pcb/lib/hat.pretty` で作る)。DEBIX 版も同じ日に同じ物へ替えた。
 
 - **ZED-X20P (`hat:ublox_ZED-X20P`):** 長い辺の列の銅の中心を 7.50 → 7.45 mm。ペーストの開口は銅と別に置き、まわりのピンは 1.55 × 0.75 mm、中央の GND は 1.05 mm 角 (u-blox の手引きの表 71・72)。
 - **Q101 (`hat:onsemi_WDFN-8_3.3x3.3mm_P0.65mm_CASE511AB`):** onsemi の推奨ランド。ドレインの左右の耳 (0.55 × 0.57 mm) を足した。耳は同じ 5 番の別のパッドにしてある (配線の道具がパッドを外接の四角で見るため)。
@@ -205,24 +204,24 @@ Codex のレビュー (`local/rpi5-hat-review-2026-12-20.md`) の指摘を受け
 
 ### 並べ替え (2026-12-21)
 
-DEBIX 版 (`~/Projects/my/debix-hat`) と同じ並びにした: 今の設計を `pcb/v1/` に、道具・ライブラリ・文書・座標を `pcb/` の下にまとめた。
+DEBIX 版と同じ並びにした: 今の設計を `pcb/v1/` に、道具・ライブラリ・座標を `pcb/` の下 (`pcb/tools/`・`pcb/lib/`・`pcb/mech/`) にまとめた。それまでは全部が最上位にあった。文書は最上位の `docs/` に置き、設計の記録 (この文書) は最上位の README から `docs/design-v1.md` に移した。生成した図や結果は `out/v1/`。
 
-- 旧版の回路図 (`debix-hat` の `rpi5/`。消した) との照合をやめ、仕様の接続表を独立した `pcb/v1/spec_table.py` (104 信号、369 ピン) にした。これとの照合が「照合 3」。
-- 道具のうち `render.py`・`compare_boards.py`・`board_metrics.py`・`dfm_drc.py`・`check_netlist.py`・`route.py`・`sch_netlist.py`・`sexpr.py` は DEBIX 版と同じファイル。`board_metrics.py` は古い配線ツール (`tools/legacy/`) に頼らない形に書き直し、`legacy/` は消した。
+- 2026-10 の最初の基板 (`debix-hat` リポジトリにあった Pi 5 版。消した) の回路図との照合をやめ、仕様の接続表を独立した `pcb/v1/spec_table.py` (104 信号、369 ピン) にした。これとの照合が「照合 3」。
+- 道具のうち `render.py`・`compare_boards.py`・`board_metrics.py`・`dfm_drc.py`・`check_netlist.py`・`route.py`・`sch_netlist.py`・`sexpr.py` は DEBIX 版と同じファイル。`board_metrics.py` は、2026-10 の最初の基板の配線の道具 (写しを残してあった) に頼らない形に書き直し、その写しは消した。
 - 使っていないライブラリ (ADC モジュール、縦向きの USB4145) を消した。
 - 作り直した基板は、並べ替える前 (git のタグ `before-reorg-2026-12-21`) と線・ビア・部品・パッド・ベタ・図形の 3,673 個が全部同じ。
 
 ## これからの段階
 
-DEBIX v2 と同じ順で進め、段階ごとに図と数字で確認する。
+DEBIX 版と同じ順で進め、段階ごとに図と数字で確認した。
 
-1. **回路図 (済み):** ホスト側を Pi 5 の 40 ピン (2.54 mm) にする。CAN コントローラ (MCP2518FD ×2 と 40 MHz 発振器)、5 A のヒューズ、IMU (ASM330LHH、SPI0) のブロックを足す (ID EEPROM は 11-28 にやめた)。RTC のブロックは外す。ADC は DEBIX v2 と同じ直接実装。
+1. **回路図 (済み):** ホスト側を Pi 5 の 40 ピン (2.54 mm) にする。CAN コントローラ (MCP2518FD ×2 と 40 MHz 発振器)、5 A のヒューズ、IMU (ASM330LHH、SPI0) のブロックを足す (ID EEPROM は 11-28 にやめた)。RTC のブロックは外す。ADC は DEBIX 版と同じ直接実装。
 2. **割り付け (済み):** Pi 5 の取付穴・ヘッダ・高さ制限 (`pcb/mech/rpi5.json`) に合わせて `pcb/v1/floorplan.py` を書き直す。
 3. **ブロックごとの配置と配線 (済み)。**
 4. **ブロックのあいだ (`pcb/v1/trunks.py`) (済み)。**
 5. **仕上げと検証 (済み)。** DRC・高さ・製造先の下限・作り直しを確認。シルクを整理し、製造と実装に出すデータを `pcb/tools/fab.py` で作れるようにした。
 
-発注までに残っていること: `pcb/v1/fab/parts.csv` の LCSC の番号 (44 行が空)、JLC の配置の画面での部品の向きの確認、面付け (耳) の指定、メインコネクタの本体と Pi の USB・LAN のジャックとの干渉の確認 (実機)。`pcb/docs/spec.md` の「発注前にやること」も参照。
+発注までに残っていること: `pcb/v1/fab/parts.csv` の LCSC の番号 (44 行が空)、JLC の配置の画面での部品の向きの確認、面付け (耳) の指定、メインコネクタの本体と Pi の USB・LAN のジャックとの干渉の確認 (実機)。`docs/spec.md` の「発注前にやること」も参照。
 
 ## 構成
 
@@ -234,39 +233,29 @@ DEBIX v2 と同じ順で進め、段階ごとに図と数字で確認する。
 | `pcb/v1/spec_table.py` | 仕様から書いた接続表 (`build_sch.py` の照合 3 が使う) |
 | `pcb/v1/fab/parts.csv` | 発注型番と LCSC の番号 (値とフットプリントで引く。`pcb/tools/fab.py` が部品表に入れる) |
 | `pcb/v1/board/` | 生成物: 回路図と基板 |
-| `pcb/tools/` | 生成と確認の道具 (下の表。場所の決まりは `paths.py`) |
+| `pcb/tools/` | 生成と確認の道具 (下の「使い方」。場所の決まりは `paths.py`) |
 | `pcb/tools/header_search/` | ヘッダまわりの経由点を求めた探索の道具 (基板を作るときには使わない。`pcb/v1/trunks.py` の `_header()` を引き直すときに使う) |
 | `pcb/lib/` | `hat.kicad_sym` (生成物)、`hat.pretty/` (自作フットプリント)、`3d/` |
-| `pcb/docs/` | 仕様、部品、ピン割り当て、機械寸法 |
+| `docs/` | `design-v1.md` (この文書)、`spec.md` (仕様と決めたことの理由)、`parts.md` (部品)、`pinmap-rpi5.md` (ピン割り当て)、`mechanical.md` (機械寸法)、`debix-notes.md` (ブロックの書き方と、DEBIX 版で分かったこと) |
 | `pcb/mech/` | Pi 5 と DEBIX の 3D データから取った座標 |
 | `out/v1/` | 図や DRC の結果 (git に入れない) |
 
 ## 使い方
 
 ```sh
-python3 pcb/tools/build_sch.py [--pdf]          # 回路図。ERC、意図との照合、仕様の接続表との照合
-python3 pcb/tools/build_pcb.py                  # 白紙から基板を組み立てる
+python3 pcb/tools/build_sch.py [--pdf]          # 回路図を pcb/v1/board/ に。ERC、意図との照合、仕様の接続表との照合 (照合 3)。--pdf で out/v1/sch/ に PDF と PNG
+python3 pcb/tools/build_pcb.py                  # 白紙から基板を組み立てる (pcb/v1/board/rpi5-vehicle-io-hat.kicad_pcb を上書きする)
 python3 pcb/tools/build_pcb.py --block can1     # そのブロックだけの基板を out/v1/blocks/ に作って DRC
 python3 pcb/tools/check.py                      # DRC (エラー)、回路図との食い違い、未接続
 python3 pcb/tools/heights.py                    # 裏面の部品の高さ制限
 python3 pcb/tools/gen_models.py                 # 3D の簡易形状を pcb/lib/3d/ に (3D データの無い部品用)
 python3 pcb/tools/dfm_drc.py pcb/v1/board/rpi5-vehicle-io-hat.kicad_pcb          # 製造先の下限での DRC
-python3 pcb/tools/board_metrics.py <前の基板> <今の基板>                    # ビア、長さ、重なりなどの数字
+python3 pcb/tools/board_metrics.py <前の .kicad_pcb> <今の .kicad_pcb>      # ビア、長さ、重なりなどの数字
 python3 pcb/tools/render.py <基板> <出力先> x0 y0 x1 y1 --scale 70         # 層ごとの図
 python3 pcb/tools/fab.py                        # 製造と実装に出すデータを out/v1/fab/ に (ガーバーと穴の zip、bom.csv、cpl.csv、hand.csv)
 python3 pcb/tools/gen_symbols.py                # pcb/lib/*.kicad_sym (ピン表を変えたときだけ)
 ```
 
-別の回路図と同じ回路かを比べるときは、`REF_SCH=<比べる元の .kicad_sch> python3 pcb/tools/build_sch.py` (照合 3)。渡さなければ省く。
+## 道具の出どころ
 
-## 写しの確認 (2026-11-26)
-
-写した直後、DEBIX 版の中身のまま新しい場所で生成して確かめた。
-
-| 確認 | 結果 |
-|---|---|
-| 回路図 | ERC 0、意図との照合 0、DEBIX の回路図との照合 0、仕様の接続表 0 (212 部品、730 ピン) |
-| 基板 | DRC エラー 0、回路図との食い違い 0、未接続 0、高さ制限を超える部品 0 |
-| 元の基板との差 | プロジェクト名から決まるシートの UUID 4 か所だけ (線・ビア・配置は同じ) |
-| `board_metrics.py` | 元の基板と同じ数字 |
-| `gen_symbols.py` | 元と同じ `pcb/lib/*.kicad_sym` |
+道具 (`pcb/tools/`) とブロックの書き方は、2026-11-23 と 11-26 に DEBIX 版のリポジトリから写した。写した直後に、DEBIX 版の中身のまま新しい場所で生成して、回路図・基板・数字・記号ライブラリが元と同じになることを確かめた (2026-11-26)。そのあと Pi 5 用に書き換えた。書き方と、DEBIX 版で分かったことは `docs/debix-notes.md`。

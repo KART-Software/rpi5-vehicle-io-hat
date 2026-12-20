@@ -14,7 +14,7 @@ PARTS を編集して再実行する:
   TPS2553       TI のデータシート、DBV (SOT-23-6) の列
   TCAN1044A-Q1  TI SLLSFJ3D  表 5-1 (5 番ピンが VIO の「V」付き品)
   TIC12400-Q1   TI SCPS260C  DCP (HTSSOP-38)
-  ADS8688A      TI SBAS680  DBT (TSSOP-38) のピン表。KiCad 標準の Analog_ADC:ADS8688 と同じ番号 (35 番は A 付きの品では ALARM)。v2 の基板で使う
+  ADS8688A      TI SBAS680  DBT (TSSOP-38) のピン表。KiCad 標準の Analog_ADC:ADS8688 と同じ番号 (35 番は A 付きの品では ALARM)
   MCP2518FD     Microchip DS20006027、VDFN-14 (KiCad 標準シンボルと同じピン番号)
   ADS8688A モジュール  github.com/ORyomei/ads8688a-module の PcbLib のパッド番号と、
                        モジュール基板 (PcbDoc) で各パッドの下にある信号
