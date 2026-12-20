@@ -19075,7 +19075,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://content.u-blox.com/sites/default/files/ZED-F9P-04B_DataSheet_UBX-21044850.pdf"
+		(property "Datasheet" "https://content.u-blox.com/sites/default/files/documents/ZED-X20P-00B_DataSheet_UBXDOC-963802114-12690.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21929,7 +21929,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/DMT6008LFG.pdf"
+		(property "Datasheet" "https://www.onsemi.com/download/data-sheet/pdf/nvtfs5c670nl-d.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -26619,7 +26619,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf"
+		(property "Datasheet" "https://www.aosmd.com/sites/default/files/res/datasheets/AO3404A.pdf"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
