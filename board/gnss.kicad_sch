@@ -5355,7 +5355,7 @@
 				)
 			)
 		)
-		(property "Value" "USB4145-03-0230-C"
+		(property "Value" "USB4105-GF-A"
 			(at 34.29 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5365,7 +5365,7 @@
 				)
 			)
 		)
-		(property "Footprint" "hat:USB_C_Receptacle_GCT_USB4145-03-xxxx-C_16P_TopMnt_Vertical"
+		(property "Footprint" "hat:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal_Tight"
 			(at 50.80 88.90 0)
 			(hide yes)
 			(show_name no)
