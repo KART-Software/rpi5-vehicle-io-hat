@@ -6,9 +6,7 @@
 照合は 3 つ:
   1. 線から求めたつながりが、ブロックに書いた意図と一致する (sch.py が書き出す前に調べる)
   2. KiCad が出すネットリストが、ブロックに書いた意図と全ピンで一致する
-  3. 今の基板の回路図 (debix/debix-hat.kicad_sch) と、部品・値・フットプリント・パッドのつながりが一致する
-     (ネットの名前ではなく、つながっているパッドの組で比べる)。ADC のシートの部品 (6xx) は除く:
-     2026-11-23 に、v2 だけモジュールをやめて ADS8688A を基板に直接載せたので、そこは回路が違う
+  3. 仕様から書いた接続表 (tools/check_netlist.py) と、KiCad のネットリストが一致する
   さらに tools/check_netlist.py (仕様から書いた接続表) で 0 件。ADC の行は下の ADC_TABLE に差し替える。
 """
 import importlib
@@ -26,9 +24,6 @@ sys.path[:0] = [str(HERE), str(HERE.parent / "blocks"), str(ROOT / "tools")]
 from sch import G, Project, RAILS  # noqa: E402
 
 NAME = "rpi5-vehicle-io-hat"
-# 照合 3 の相手 (比べる元の回路図)。環境変数 REF_SCH で渡す。無ければ、debix-hat リポジトリの古い Pi 5 版 (2026-10 の回路図) が
-# 決まった場所にあるときだけ、それと比べる。どちらも無ければ照合 3 は省く
-REF_SCH = os.environ.get("REF_SCH") or str(Path.home() / "Projects/my/debix-hat/rpi5/rpi5-hat.kicad_sch")
 OUT = HERE.parent / "board"
 # (ブロック, シート名, {n}, 最上位での位置, {ポート: 最上位のネット})
 BLOCKS = [
@@ -130,7 +125,6 @@ def check_intent(pro, comps, pad_net):
 
 
 # 古い Pi 5 版と回路が違う所 (照合 3 から外す): ADC のシート (モジュール → 直接実装) と、新しく足した IMU のシート
-ADC_REF = re.compile(r"^(U|C|R|RN|TP|FB)(6|11)\d\d$")
 # IMU に割り当てたので、つなぎ先が変わったパッド (古い版では J1 の 32・36 番がメインコネクタの 10・35 番へ出ていた)
 MOVED_PADS = {("J1", "32"), ("J1", "36"), ("J901", "10"), ("J901", "35")}
 # GPIO として使うヘッダのピンを、基板の通り道に合わせて割り当て直した (2026-11-28)。古い版の番号 → 今の番号
@@ -139,31 +133,16 @@ MOVED_PADS |= {("J1", str(n)) for n in set(J1_MOVE) | set(J1_MOVE.values()) | {1
 # レビューで足した部品 (2026-11-26): GPIO2・GPIO3 の保護の直列抵抗 (両端を同じ信号とみなす)、ZED の RESET のプルアップ、
 # MCP2518FD の空きの GPIO のプルダウン。値を変えた部品: LDO の NR のコンデンサ
 PROTECT = {"R8", "R9", "R519", "R520"}       # R520: PPS の直列 1 kΩ (2026-11-29)
-NEW_REFS = PROTECT | {"R518", "R1015", "R1016", "R1025", "R1026"}
-CHANGED = {"C202"}
 # 外へ出す電源と UART2 の保護 (2026-11-26): センサ用 5V に理想ダイオード (Q201・U204・C209・C210)、外部用 3.3V は
 # 電流制限スイッチをトラッキング LDO に替えた (U203 は別の IC。R204・R206・TP202 は無くなり、C207 は +5V 側へ)、
 # UART2 は TXD に R519、RXD 側の R515・R516 は値だけ変更
-NEW_REFS |= {"Q201", "U204", "C209", "C210", "U203"}
-REMOVED = {"R204", "R206", "TP202"}
-CHANGED |= {"R515", "R516", "C208"}
-CHANGED |= {"J501"}      # USB-C を横向きの USB4105 に替えた (2026-12-20)
-CHANGED |= {"Q101", "L101"}      # JLC に在庫のある品に型番を替えた (2026-12-20): NVTFS5C670NLTAG、XAL6060-472MEC。外形は同じ
-CHANGED |= {"U501"}      # フットプリントをメーカーの推奨寸法の自作の版に替えた (2026-12-21): ZED は hat:ublox_ZED-X20P、Q101 は hat:onsemi_WDFN-8_...CASE511AB
-CHANGED |= {"C101", "C107"}        # 基板に置くときに 0603 → 0402 にした (C101 は FET と TVS のあいだに入れる。C107 は DEBIX v2 と同じ。2026-11-28)
 MOVED_PADS |= {("C207", "1")}
 # 基板に置くときに変えた所 (2026-11-28): SPI0 の直列抵抗 R1〜R4 (0402 ×4) → 4 素子のアレイ RN1 (DEBIX v2 と同じ)。
 # ID EEPROM (U1) とそのまわり (C1、R5〜R7、TP1) は載せないことにした (2026-11-28)。27・28 番と 1 番は未接続
-NEW_REFS |= {"RN1"}
-NEW_REFS |= {"H1", "H2", "H3", "H4"}      # 取付穴: GND につながるパッド付きにした (2026-12-20)
-NEW_REFS |= {"J903"}                     # CAN2 の分岐のコネクタ (CAN2 と +12 V。2026-12-20)
 # メインコネクタを JST PUD の 40 ピンに替えた (2026-11-29)。ピン番号が全部変わるので、照合 3 では比べない (仕様の接続表で確かめる)。
 # 12 V は別の 2 ピン J902、GNSS の UART2 はテストパッド TP502・TP503
-NEW_REFS |= {"J901", "J902", "TP502", "TP503"}
-REMOVED |= {"R1", "R2", "R3", "R4", "U1", "C1", "R5", "R6", "R7", "TP1"}
 SERIES_ARRAYS = {"RN1"}
 # 古い版では 1 本の線だった所に入れた直列の部品 (両端を同じ信号とみなす): 保護の抵抗と、理想ダイオードの FET (ソース → ドレイン)
-SERIES_PADS = [((ref, "1"), (ref, "2")) for ref in sorted(PROTECT)] + [(("Q201", "2"), ("Q201", "3"))]
 # IMU の接続表 (データシート DocID031239 の表 2 と、OR ゲート 74LVC1G32 のデータシートの表 3 のピン番号から書いた。回路図を作るスクリプトは見ない)
 IMU_TABLE = [
     ("IMU CS", "J1.18 U1101.12 R1101.2 U1102.1"), ("IMU INT1", "J1.37 U1101.4 R1103.1"),
@@ -201,42 +180,6 @@ for _k in range(8):
     ADC_TABLE += [(f"AIN_{_k}P", _across(_RN_P[_k])),
                   (f"AIN_{_k} フィルタ後 P", f"{_RN_P[_k]} U601.{_P[_k]} C61{_k + 1}.{_cp}"),
                   (f"AIN_{_k} フィルタ後 GND", f"{_RN_G[_k]} U601.{_G[_k]} C61{_k + 1}.{_cg}")]
-
-
-def check_same_as_old(comps, pad_net, only=None):
-    """照合 3: 今の基板の回路図と同じ回路か。only を渡すと、その部品番号だけで比べる (作りかけの確認用)。
-    ADC のシートの部品は除いて比べる (ADC につながる相手のパッドの組が同じことは、これで確かめられる)。"""
-    old_comps, old_pads = kicad_netlist(Path(REF_SCH))
-    problems = []
-    refs = set(only) if only else set(old_comps) | set(comps)
-    refs = {r for r in refs if not ADC_REF.match(r) and r not in NEW_REFS and r not in REMOVED}
-    for ref in sorted(refs):
-        a, b = old_comps.get(ref), comps.get(ref)
-        if not a or not b:
-            problems.append(f"{ref}: {'新しい回路図に無い' if a else '今の回路図に無い'}")
-        elif (a["value"], a["footprint"]) != (b["value"], b["footprint"]) and ref not in CHANGED:
-            problems.append(f"{ref}: 値かフットプリントが違う {a['value']} {a['footprint']} / {b['value']} {b['footprint']}")
-
-    def groups(pads):
-        alias = {}          # 足した直列抵抗の 2 番ピンのネット → 1 番ピンのネット (古い版では 1 本の線)
-        for a, b in SERIES_PADS:
-            if a in pads and b in pads:
-                alias[pads[b]] = pads[a]
-        nets = {}
-        for (ref, pin), net in pads.items():
-            if ref in refs and (ref, pin) not in MOVED_PADS:
-                nets.setdefault(alias.get(net, net), set()).add((ref, pin))
-        return {frozenset(v) for v in nets.values()}
-
-    if only:        # 一部だけのとき: 同じネットにいるパッドの組が、その部品の範囲で同じか
-        old, new = groups(old_pads), groups(pad_net)
-    else:
-        old, new = groups(old_pads), groups(pad_net)
-    for g in sorted(old - new, key=sorted):
-        problems.append("今の回路図だけにあるつながり: " + " ".join(f"{r}.{p}" for r, p in sorted(g))[:300])
-    for g in sorted(new - old, key=sorted):
-        problems.append("新しい回路図だけにあるつながり: " + " ".join(f"{r}.{p}" for r, p in sorted(g))[:300])
-    return problems
 
 
 def check_spec():
@@ -306,20 +249,11 @@ def main():
     print(f"照合 2 (意図とネットリスト): {len(p2)} 件")
     for l in p2[:30]:
         print("   ", l)
-    partial = len(comps) < 229
-    if REF_SCH and Path(REF_SCH).exists():
-        p3 = check_same_as_old(comps, pad_net, only=set(comps) if partial else None)
-        print(f"照合 3 ({REF_SCH} と同じか{'、できた分だけ' if partial else ''}): {len(p3)} 件")
-    else:
-        p3 = []
-        print("照合 3: 省いた (比べる元の回路図を REF_SCH で渡していない)")
-    for l in p3[:30]:
-        print("   ", l)
-    spec = check_spec() if not partial else True
+    spec = check_spec()
     if "--pdf" in sys.argv:
         for png in pdf():
             print(png)
-    return 0 if not (count or p2 or p3) and spec else 1
+    return 0 if not (count or p2) and spec else 1
 
 
 if __name__ == "__main__":
