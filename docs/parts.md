@@ -6,7 +6,7 @@
 
 `hat:` はこのリポジトリの `pcb/lib/` にあるライブラリ (`hat.kicad_sym` と `hat.pretty/`)、それ以外は KiCad 10 の標準ライブラリ。`pcb/lib/hat.kicad_sym` は `pcb/tools/gen_symbols.py` がピン表から生成する (手で編集しない)。ADC モジュールの記号のライブラリ `hat_modules:` は、回路図で使わなくなっていたので 2026-12-21 に消した。
 
-発注に使う型番と LCSC の番号の表は `pcb/v1/fab/parts.csv` (`pcb/tools/fab.py` が部品表を作るときに、値とフットプリントで引く)。DEBIX 版 (`~/Projects/my/debix-hat`) だけの部品 (RTC、ADC モジュール、2.0 mm ピッチのソケットなど) は `debix-hat` リポジトリの `docs/parts.md`。
+発注に使う型番と LCSC の番号の表は `pcb/v1/fab/parts.csv` (`pcb/tools/fab.py` が部品表を作るときに、値とフットプリントで引く)。DEBIX 版 (`~/Projects/my/debix-hat`) だけの部品 (RTC、2.0 mm ピッチのソケットなど) は `debix-hat` リポジトリの `docs/parts.md`。
 
 ## IC
 
