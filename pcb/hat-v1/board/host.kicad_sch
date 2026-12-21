@@ -2250,8 +2250,8 @@
 			(uuid "6bef73dd-05ab-5a2b-aba4-4dfed8e032ad")
 		)
 		(instances
-			(project "vehicle-io-hat"
-				(path "/7b4d92d7-07da-5f3a-8a19-ee51c8154fe7/2654c7f1-90e2-582d-a707-91dd92080805"
+			(project "hat"
+				(path "/d86db632-89eb-567a-a7c9-2b3b58640f63/2654c7f1-90e2-582d-a707-91dd92080805"
 					(reference "J1")
 					(unit 1)
 				)
@@ -2347,8 +2347,8 @@
 			(uuid "08705a54-517b-54d2-91d0-48855b3c3b20")
 		)
 		(instances
-			(project "vehicle-io-hat"
-				(path "/7b4d92d7-07da-5f3a-8a19-ee51c8154fe7/2654c7f1-90e2-582d-a707-91dd92080805"
+			(project "hat"
+				(path "/d86db632-89eb-567a-a7c9-2b3b58640f63/2654c7f1-90e2-582d-a707-91dd92080805"
 					(reference "RN1")
 					(unit 1)
 				)
@@ -2426,8 +2426,8 @@
 			(uuid "66bd9d62-bda4-5903-91a7-a59c5038d49e")
 		)
 		(instances
-			(project "vehicle-io-hat"
-				(path "/7b4d92d7-07da-5f3a-8a19-ee51c8154fe7/2654c7f1-90e2-582d-a707-91dd92080805"
+			(project "hat"
+				(path "/d86db632-89eb-567a-a7c9-2b3b58640f63/2654c7f1-90e2-582d-a707-91dd92080805"
 					(reference "R8")
 					(unit 1)
 				)
@@ -2505,8 +2505,8 @@
 			(uuid "d557b11a-8b7b-5ffc-b45a-33d12624184d")
 		)
 		(instances
-			(project "vehicle-io-hat"
-				(path "/7b4d92d7-07da-5f3a-8a19-ee51c8154fe7/2654c7f1-90e2-582d-a707-91dd92080805"
+			(project "hat"
+				(path "/d86db632-89eb-567a-a7c9-2b3b58640f63/2654c7f1-90e2-582d-a707-91dd92080805"
 					(reference "R9")
 					(unit 1)
 				)
@@ -2582,8 +2582,8 @@
 			(uuid "199a58cc-efe4-548e-9ec1-9023e4c5dd02")
 		)
 		(instances
-			(project "vehicle-io-hat"
-				(path "/7b4d92d7-07da-5f3a-8a19-ee51c8154fe7/2654c7f1-90e2-582d-a707-91dd92080805"
+			(project "hat"
+				(path "/d86db632-89eb-567a-a7c9-2b3b58640f63/2654c7f1-90e2-582d-a707-91dd92080805"
 					(reference "#PWR1201")
 					(unit 1)
 				)
@@ -2659,8 +2659,8 @@
 			(uuid "67898ddf-5f7b-5e0d-bf3e-006a5341628e")
 		)
 		(instances
-			(project "vehicle-io-hat"
-				(path "/7b4d92d7-07da-5f3a-8a19-ee51c8154fe7/2654c7f1-90e2-582d-a707-91dd92080805"
+			(project "hat"
+				(path "/d86db632-89eb-567a-a7c9-2b3b58640f63/2654c7f1-90e2-582d-a707-91dd92080805"
 					(reference "#PWR1202")
 					(unit 1)
 				)
@@ -2736,8 +2736,8 @@
 			(uuid "b061bc91-b881-574a-9551-7c2279c56c38")
 		)
 		(instances
-			(project "vehicle-io-hat"
-				(path "/7b4d92d7-07da-5f3a-8a19-ee51c8154fe7/2654c7f1-90e2-582d-a707-91dd92080805"
+			(project "hat"
+				(path "/d86db632-89eb-567a-a7c9-2b3b58640f63/2654c7f1-90e2-582d-a707-91dd92080805"
 					(reference "#PWR1203")
 					(unit 1)
 				)
@@ -2813,8 +2813,8 @@
 			(uuid "fd8208c5-0094-5e1a-8b0c-a644cfe97594")
 		)
 		(instances
-			(project "vehicle-io-hat"
-				(path "/7b4d92d7-07da-5f3a-8a19-ee51c8154fe7/2654c7f1-90e2-582d-a707-91dd92080805"
+			(project "hat"
+				(path "/d86db632-89eb-567a-a7c9-2b3b58640f63/2654c7f1-90e2-582d-a707-91dd92080805"
 					(reference "#PWR1204")
 					(unit 1)
 				)
@@ -2890,8 +2890,8 @@
 			(uuid "1eec0346-89d2-55e6-a269-0028a9253344")
 		)
 		(instances
-			(project "vehicle-io-hat"
-				(path "/7b4d92d7-07da-5f3a-8a19-ee51c8154fe7/2654c7f1-90e2-582d-a707-91dd92080805"
+			(project "hat"
+				(path "/d86db632-89eb-567a-a7c9-2b3b58640f63/2654c7f1-90e2-582d-a707-91dd92080805"
 					(reference "#PWR1205")
 					(unit 1)
 				)
@@ -2967,8 +2967,8 @@
 			(uuid "a47a15bb-4b32-573d-bdca-ae046cd49743")
 		)
 		(instances
-			(project "vehicle-io-hat"
-				(path "/7b4d92d7-07da-5f3a-8a19-ee51c8154fe7/2654c7f1-90e2-582d-a707-91dd92080805"
+			(project "hat"
+				(path "/d86db632-89eb-567a-a7c9-2b3b58640f63/2654c7f1-90e2-582d-a707-91dd92080805"
 					(reference "#PWR1206")
 					(unit 1)
 				)
@@ -3044,8 +3044,8 @@
 			(uuid "b6917955-5f15-5ec1-863b-2760d83f5bf5")
 		)
 		(instances
-			(project "vehicle-io-hat"
-				(path "/7b4d92d7-07da-5f3a-8a19-ee51c8154fe7/2654c7f1-90e2-582d-a707-91dd92080805"
+			(project "hat"
+				(path "/d86db632-89eb-567a-a7c9-2b3b58640f63/2654c7f1-90e2-582d-a707-91dd92080805"
 					(reference "#PWR1207")
 					(unit 1)
 				)
@@ -3121,8 +3121,8 @@
 			(uuid "abcb1187-3619-5e0a-a9b1-228d097c3edf")
 		)
 		(instances
-			(project "vehicle-io-hat"
-				(path "/7b4d92d7-07da-5f3a-8a19-ee51c8154fe7/2654c7f1-90e2-582d-a707-91dd92080805"
+			(project "hat"
+				(path "/d86db632-89eb-567a-a7c9-2b3b58640f63/2654c7f1-90e2-582d-a707-91dd92080805"
 					(reference "#PWR1208")
 					(unit 1)
 				)
@@ -3198,8 +3198,8 @@
 			(uuid "bc85420d-5305-5149-be1e-cd675940bbc3")
 		)
 		(instances
-			(project "vehicle-io-hat"
-				(path "/7b4d92d7-07da-5f3a-8a19-ee51c8154fe7/2654c7f1-90e2-582d-a707-91dd92080805"
+			(project "hat"
+				(path "/d86db632-89eb-567a-a7c9-2b3b58640f63/2654c7f1-90e2-582d-a707-91dd92080805"
 					(reference "#PWR1209")
 					(unit 1)
 				)
@@ -3275,8 +3275,8 @@
 			(uuid "5b7184f4-e265-563e-a5d8-325b534ecb3c")
 		)
 		(instances
-			(project "vehicle-io-hat"
-				(path "/7b4d92d7-07da-5f3a-8a19-ee51c8154fe7/2654c7f1-90e2-582d-a707-91dd92080805"
+			(project "hat"
+				(path "/d86db632-89eb-567a-a7c9-2b3b58640f63/2654c7f1-90e2-582d-a707-91dd92080805"
 					(reference "#PWR1210")
 					(unit 1)
 				)
