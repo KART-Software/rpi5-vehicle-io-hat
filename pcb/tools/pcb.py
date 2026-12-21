@@ -55,7 +55,6 @@ MODELS = {
     "hat:Texas_RJR0014A_VQFN-HR-14_4.0x3.5mm": (f"{LIB_3D}/Texas_RJR0014A_VQFN-HR-14_4.0x3.5mm.wrl", (0, 0, 0)),
     "Package_DFN_QFN:DFN-14-1EP_3x4.5mm_P0.65mm_EP1.65x4.25mm": (f"{LIB_3D}/DFN-14_3x4.5mm.wrl", (0, 0, 0)),
     "Fuse:Fuse_Littelfuse-NANO2-451_453": (f"{LIB_3D}/Fuse_Littelfuse_NANO2.wrl", (0, 0, 0)),
-    "Package_SON:MicroCrystal_C7_SON-8_1.5x3.2mm_P0.9mm": (f"{LIB_3D}/MicroCrystal_C7.wrl", (0, 0, 0)),
     "hat:JST_PUD_B40B-PUDSS_2x20_P2.00mm_Vertical_Tight": (f"{LIB_3D}/JST_PUD_B40B-PUDSS.wrl", (0, 0, 0)),
     "Connector_JST:JST_XA_B02B-XASK-1_1x02_P2.50mm_Vertical": (f"{LIB_3D}/JST_XA_B02B-XASK-1.wrl", (0, 0, 0)),
     "Connector_JST:JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical": (f"{LIB_3D}/JST_GH_BM04B-GHS-TBT.wrl", (0, 0, 0)),
@@ -349,7 +348,7 @@ def stackup_text():
 def write_project(path):
     """設計ルールとネットクラスを .kicad_pro に書く (ほかの項目は KiCad の既定)。"""
     data = json.loads(path.read_text()) if path.exists() else {}
-    data.setdefault("meta", {"filename": path.name, "version": 3})
+    data.setdefault("meta", {"version": 3})["filename"] = path.name
     data.setdefault("board", {}).setdefault("design_settings", {})["rules"] = RULES
     classes, patterns = [], []
     for i, nc in enumerate(NET_CLASSES):

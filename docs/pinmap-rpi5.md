@@ -1,4 +1,4 @@
-# Raspberry Pi 5 版 ピンマップ
+# Raspberry Pi 5 のピンマップ
 
 更新: 2026-11-29 (メインコネクタを 40 ピンに替えたので、GPIO2・GPIO3 の行き先の番号を直した。ヘッダの割り当ては変えていない)。2026-11-28 に、GPIO として使うピンを基板の通り道に合わせて割り当て直し、ID EEPROM を載せないことにした (1・17・27・28 番は未接続)
 
@@ -66,7 +66,7 @@ Raspberry Pi 5 の 40 ピンヘッダ (2.54 mm ピッチ) と HAT 上の回路�
 | SPI3 | GNSS (CS = GPIO17。RESET = GPIO4、EXTINT = GPIO27、PPS = GPIO18) | CS は SPI3 の既定 (GPIO4) ではないので、オーバーレイでピンを指定する。SPI0 の CE1 (GPIO7) は使わない |
 | UART0 | GNSS | ジャンパで ZED の UART2 か UART1 |
 
-- CAN トランシーバの STB はジャンパで常時動作に固定する (DEBIX 版 (`~/Projects/my/debix-hat`) と同じ)。MCP2518FD の XSTBY は、Raspberry Pi のカーネルが rpi-7.0.y まで駆動しないため使わない。
+- CAN トランシーバの STB はジャンパで常時動作に固定する。MCP2518FD の XSTBY は、Raspberry Pi のカーネルが rpi-7.0.y まで駆動しないため使わない。
 - MCP2518FD は 40 MHz の発振器 1 個を 2 個で共用する。
 - SPI0 の CE1 と SPI3 の SCLK がどちらも GPIO7 なので、SPI0 に GPIO7 を持たせない。SPI0 は CS が 3 本 (GPIO8・GPIO25・GPIO24) で、既存のオーバーレイ (`spi0-0cs`・`spi0-1cs`・`spi0-2cs`) では足りないので、自作のオーバーレイで `cs-gpios` を 3 本にする (GPIO7 を入れない)。IMU を使わない間は `dtoverlay=spi0-1cs` と、スイッチ IC 用の CS の追加で足りる。
 - RP1 の SPI は Linux ドライバ (`spi_dw`) で SPI モード 1 に対応している。

@@ -6,18 +6,17 @@
 
 ## 構成
 
-基板に関わる物は全部 `pcb/` の下 (DEBIX 版 `~/Projects/my/debix-hat` と同じ並び)。
+基板に関わる物は全部 `pcb/` の下。
 
 - `pcb/v1/`: 今の設計。`blocks/`、`floorplan.py`、`trunks.py`、`spec_table.py` (仕様から書いた接続表)、`fab/parts.csv`、`board/` (生成した回路図と基板)。
-- `pcb/tools/` (道具。場所の決まりは `paths.py`)、`pcb/lib/`、`docs/`、`pcb/mech/`。生成物は `out/v1/`。
+- `pcb/tools/` (道具。場所の決まりは `paths.py`)、`pcb/lib/`、`pcb/mech/` (Pi 5 の 3D データから取った座標)。生成物は `out/v1/`。
+- `docs/`: `design-v1.md` (設計の記録、道具の使い方、ブロックと配線の表の書き方)、`spec.md` (仕様と決めたことの理由)、`parts.md`、`pinmap-rpi5.md`、`mechanical.md`。
 - 新しい版を作るときは `pcb/v2/` を足し、道具には環境変数 `HAT_DESIGN=v2` で渡す。
 - 2026-12-21 に最上位からこの並びへ移した (前の状態は git のタグ `before-reorg-2026-12-21`)。
 
 ## 出どころ
 
-- DEBIX Infinity 版は `~/Projects/my/debix-hat` (同じ並び。今の設計は `pcb/v1/`)。このリポジトリは、それを `ed7b18f` (2026-11-23) から写して始めた。道具の一部は今も同じファイル (`docs/design-v1.md`)。両方に関わる変更では、もう一方をどうするかを報告に書く。
 - 要件の出どころ (ほかのリポジトリ) は `docs/spec.md` の 7 章。
-- ブロックの行の書き方と、DEBIX 版で分かったことは `docs/debix-notes.md`。
 
 ## 生成と確認
 
@@ -45,7 +44,6 @@ python3 pcb/tools/fab.py                   # 製造と実装に出すデータ (
 - ビアは 0.5 / 0.25 mm、間隔 0.15 mm、信号 0.15 mm。同じネットのパッドとも 0.1 mm 空ける。信号のビアの 1 mm 以内に GND のビア。
 - シルクの説明の文字と、場所を決めて置く部品の名前は `pcb/v1/floorplan.py` の `SILK`。ジャンパとテストパッドは値 (役目の名前) がシルクに出るので、回路図の値を役目の名前にする。
 - 発注型番と LCSC の番号は `pcb/v1/fab/parts.csv` (値とフットプリントで引く)。部品を足したら行を足す。
-- ヘッダまわりの線 (`pcb/v1/trunks.py` の `_header()`) を引き直すときは `pcb/tools/header_search/` (使い方は `plan.py` の先頭)。
 - 図の強調は層の色のまま、実際の線幅 +0.1 mm 以下。太い印で下や脇の線を隠さない。
 - 部品・仕様を変えたら `docs/spec.md` (決めた理由も) と `docs/parts.md` を直す。日付を書く。
 - 段階ごとに図と数字を見せて確認してから次へ進む。

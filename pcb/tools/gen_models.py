@@ -17,12 +17,9 @@ STOCK_FP = Path("/usr/share/kicad/footprints")
 # 色: (拡散色, 鏡面色, 光沢)
 SILVER = ((0.62, 0.62, 0.60), (0.35, 0.35, 0.35), 0.3)
 TIN = ((0.70, 0.70, 0.67), (0.4, 0.4, 0.4), 0.3)
-GOLD = ((0.85, 0.68, 0.30), (0.9, 0.8, 0.5), 0.6)
 BLACK = ((0.10, 0.10, 0.10), (0.2, 0.2, 0.2), 0.1)
-DARK = ((0.04, 0.04, 0.04), (0.1, 0.1, 0.1), 0.05)
 MARK = ((0.75, 0.75, 0.75), (0.2, 0.2, 0.2), 0.1)
 CERAMIC = ((0.86, 0.82, 0.70), (0.3, 0.3, 0.3), 0.2)
-BROWN = ((0.42, 0.27, 0.16), (0.3, 0.3, 0.3), 0.2)
 IVORY = ((0.92, 0.90, 0.82), (0.3, 0.3, 0.3), 0.15)
 SUBSTRATE = ((0.10, 0.28, 0.16), (0.2, 0.2, 0.2), 0.1)
 
@@ -101,8 +98,6 @@ def main():
     # Littelfuse NANO2 452: 6.10 × 2.69 × 2.69 mm。セラミックの筒と両端の金属の帽子
     write("Fuse_Littelfuse_NANO2", [box(-1.85, -1.30, 1.85, 1.30, 0.05, 2.64, CERAMIC),
                                     box(-3.05, -1.345, -1.85, 1.345, 0, 2.69, SILVER), box(1.85, -1.345, 3.05, 1.345, 0, 2.69, SILVER)])
-    # Micro Crystal C7 (RV-3032): 1.5 × 3.2 × 0.8 mm。セラミックの台と金属のふた
-    write("MicroCrystal_C7", [box(-0.75, -1.6, 0.75, 1.6, 0, 0.5, BROWN), box(-0.65, -1.5, 0.65, 1.5, 0.5, 0.8, GOLD)])
     # JST PUD B40B-PUDSS-1: 42.0 × 8.3 mm、高さ 9.6 mm。外形はフットプリントの F.Fab と同じ位置
     header("JST_PUD_B40B-PUDSS", ROOT / "lib/hat.pretty/JST_PUD_B40B-PUDSS_2x20_P2.00mm_Vertical_Tight.kicad_mod", *fab_box(
         ROOT / "lib/hat.pretty/JST_PUD_B40B-PUDSS_2x20_P2.00mm_Vertical_Tight.kicad_mod"), 9.6)

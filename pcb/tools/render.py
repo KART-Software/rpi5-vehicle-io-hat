@@ -4,11 +4,11 @@
                             [--highlight NET[=札],...] [--label-size MM] [--no-labels]
                             [--label-nets 正規表現] [--label-refs 正規表現]
 
-    例: python3 pcb/tools/render.py debix/debix-hat.kicad_pcb out/rtc 26 1.5 40 14 --scale 70 \
-            --highlight '/I2C_SDA=SDA,/I2C_SCL=SCL' --label-refs '^U801$' --label-size 0.42
+    例: python3 pcb/tools/render.py pcb/v1/board/rpi5-vehicle-io-hat.kicad_pcb out/imu 29 0 38 11 --scale 70 \
+            --highlight '/MSPI_SCLK=SCLK,/MSPI_MOSI=MOSI' --label-refs '^U1101$' --label-size 0.42
 
 基板座標 (部品面から見て左下が原点、mm) で範囲を指定する。範囲は 4 つの別々の引数で渡す (zsh では
-変数に入れた "26 1.5 40 14" は分割されない)。出力先は絶対パスでなくてよい。
+変数に入れた "29 0 38 11" は分割されない)。出力先は絶対パスでなくてよい。
 出力: <outdir>/<layer>.png (F, In2, B) と all.png (3 層重ね)。描画には google-chrome (ヘッドレス) を使う。
 輪郭は部品面の部品が実線、裏面の部品が破線 (F.png は部品面だけ、B.png は裏面だけを実線で)。
 --highlight: そのネットの線を層の色で濃く描き、線の上に札を置く。「ネット=札」で札の文字を短くできる。

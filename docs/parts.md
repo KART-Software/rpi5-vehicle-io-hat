@@ -1,12 +1,12 @@
-# 部品とライブラリの対応 (Raspberry Pi 5 版)
+# 部品とライブラリの対応
 
-更新: 2026-11-29 (メインコネクタを Harwin Gecko から JST PUD の 40 ピンに替え、12V 入力のコネクタ JST XA を足した。XA ははじめ XH で、同じ日に替えた)。2026-11-28 に、Pi 5 版だけの内容に整理した (RTC、ADC モジュール、DEBIX 用のコネクタとヒューズを消し、型番の決まった 2 行を直した)
+更新: 2026-11-29 (メインコネクタを Harwin Gecko から JST PUD の 40 ピンに替え、12V 入力のコネクタ JST XA を足した。XA ははじめ XH で、同じ日に替えた)
 
 選定した部品ごとに、発注型番、KiCad のシンボル、フットプリントをまとめる。「照合」は、フットプリントのランド寸法とピン番号をメーカーの図面と突き合わせたかどうか。
 
 `hat:` はこのリポジトリの `pcb/lib/` にあるライブラリ (`hat.kicad_sym` と `hat.pretty/`)、それ以外は KiCad 10 の標準ライブラリ。`pcb/lib/hat.kicad_sym` は `pcb/tools/gen_symbols.py` がピン表から生成する (手で編集しない)。ADC モジュールの記号のライブラリ `hat_modules:` は、回路図で使わなくなっていたので 2026-12-21 に消した。
 
-発注に使う型番と LCSC の番号の表は `pcb/v1/fab/parts.csv` (`pcb/tools/fab.py` が部品表を作るときに、値とフットプリントで引く)。DEBIX 版 (`~/Projects/my/debix-hat`) だけの部品 (RTC、2.0 mm ピッチのソケットなど) は `debix-hat` リポジトリの `docs/parts.md`。
+発注に使う型番と LCSC の番号の表は `pcb/v1/fab/parts.csv` (`pcb/tools/fab.py` が部品表を作るときに、値とフットプリントで引く)。
 
 ## IC
 
@@ -70,9 +70,8 @@ ADC のまわりの受動部品 (モジュールをやめて直接載せた分�
 | メイン J901 (2026-11-29 から) | JST B40B-PUDSS (PUD、2.0 mm ピッチ、2 × 20、スルーホール、上向き) | `Connector_Generic:Conn_02x20_Odd_Even` | `hat:JST_PUD_B40B-PUDSS_2x20_P2.00mm_Vertical_Tight` (KiCad 標準のフットプリントの写し。外形 (コートヤード) の西の側の余白だけ 0.5 → 0.25 mm に詰めた。パッドは標準のままで径 1.2 mm、穴 0.75 mm) | 未 (JST の図面との照合が残る) |
 | 12V 入力 J902 (2026-11-29 から) | JST B02B-XASK-1 (XA、2.5 mm ピッチ、2 ピン、スルーホール、上向き、ボス無し、ロック付き) | `Connector_Generic:Conn_01x02` (1 = +12V、2 = GND) | `Connector_JST:JST_XA_B02B-XASK-1_1x02_P2.50mm_Vertical` | 未 (JST の図面との照合が残る) |
 | CAN2 の分岐のコネクタ J903 (2026-12-20) | JST BM04B-GHS-TBT (GH、1.25 mm、4 ピン、面実装、上向き、ロック付き、1 A。JLC C161692)。相手は GHR-04V-S + SSHL-002T-P0.2 (AWG 30〜26。型番は JST の資料で未確認。圧着済みのケーブルが売られている)。面実装なので実装を頼める | `Connector_Generic_MountingPin:Conn_01x04_MountingPin` (1 = +12V、2 = GND、3 = CAN2_L、4 = CAN2_H) | `Connector_JST:JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical` | 未 (JST の図面との照合が残る) |
-| GNSS USB (2026-12-20 から) | GCT USB4105-GF-A-120 (横向き。JLC C5184243。2026-12-21 に USB4105-GF-A (C3020560、外装の脚 0.95 mm) から替えた: JLC に在庫が無く、脚の長さだけ違う -120 (脚 1.20 mm、同じランド。GCT の図面の品番の表) は jlcsearch で 5,366 個。-060 (脚 0.60 mm、C3025063) は 3,005 個)。それまでは縦向きの USB4145-03-0230-C | `Connector:USB_C_Receptacle_USB2.0_16P` | `hat:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal_Tight` (標準ライブラリの写し。GND のパッド 4 つを 0.1 mm 短くした。DEBIX 版と同じ物) | 済 |
+| GNSS USB (2026-12-20 から) | GCT USB4105-GF-A-120 (横向き。JLC C5184243。2026-12-21 に USB4105-GF-A (C3020560、外装の脚 0.95 mm) から替えた: JLC に在庫が無く、脚の長さだけ違う -120 (脚 1.20 mm、同じランド。GCT の図面の品番の表) は jlcsearch で 5,366 個。-060 (脚 0.60 mm、C3025063) は 3,005 個)。それまでは縦向きの USB4145-03-0230-C | `Connector:USB_C_Receptacle_USB2.0_16P` | `hat:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal_Tight` (標準ライブラリの写し。GND のパッド 4 つを 0.1 mm 短くした) | 済 |
 | GNSS アンテナ (基板端) | Samtec SMA-J-P-H-ST-EM1 | `Connector:Conn_Coaxial` | `Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount` | 済 |
-| GNSS アンテナ (垂直) | Würth 60312002114503 | `Connector:Conn_Coaxial` | `Connector_Coaxial:SMA_Wurth_60312002114503_Vertical` | 済 |
 | ホストのヘッダ J1 (Pi 5 の 40 ピンの相手) | 2×20、2.54 mm ピッチのソケット (高さ 8.5 mm。`docs/mechanical.md`) | `Connector_Generic:Conn_02x20_Odd_Even` | `Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical` | 未 |
 
 ## コネクタの相手側 (ハーネス)
@@ -90,9 +89,9 @@ ADC のまわりの受動部品 (モジュールをやめて直接載せた分�
 
 ## 注意点
 
-- **USB-C のシェル**: パッド名は `SH` (KiCad のシンボルと同じ)。固定脚 4 本を基板に貫通させてはんだ付けする。型番末尾 0230 は脚の長さ 2.3 mm で、1.6 mm 厚の基板を貫通する。固定脚のスロット幅 0.6 mm は基板メーカーの加工可否を確認する。
+- **USB-C のシェル**: パッド名は `SH` (KiCad のシンボルと同じ)。固定脚 4 本を基板の穴に挿してはんだ付けする。USB4105-GF-A-120 の脚の長さは 1.20 mm。固定脚のスロット幅 0.6 mm は基板メーカーの加工可否を確認する。
 - **TPS7A8101**: 標準の `VSON-8-1EP_3x3mm...EP1.65x2.4mm` は別の品種向けで、放熱パッドが合わない。`Texas_DRB0008A` を使う。
 - **MS621T**: リフロー不可。フットプリントにペースト層は無く、部品配置ファイルからも除外してある。− 側のタブは電池の下を通るので、その下に露出した銅箔やビアを置かない。
 - **J901 (PUD) のフットプリント**: 標準の余白 (0.5 mm) では、本体から 0.5 mm にある ADC の入力の抵抗アレイと外形が重なるので、西の側だけ 0.25 mm にした写しを `pcb/lib/hat.pretty/` に置いてある。本体の東の面は基板の縁 (X 65.0) にそろえてあり、DRC を全部の重さで見ると、外形が基板の縁で切れる警告が 3 件出る (エラーではない)。
 - **J902 (XA)**: ロックが付く。はじめは手に入りやすい XH (ロック無し) にしたが、同じ日 (2026-11-29) に XA に替えた。ピッチ (2.5 mm) と定格 (3 A) は XH と同じ。ボス無しの B02B-XASK-1 を使う (ボス付きの B02B-XASK-1-A は基板に位置決めの穴が要る)。本体は XH より奥行きが 0.65 mm 大きい (6.4 mm) ので、位置を 0.8 mm 南へ下げた。1 番 (西のピン) が +12V で、シルクはコネクタの東に、縦向きの「12V」「GND」をピンと同じ順で並べてある。定格 3 A に対して、入力電流の最悪の場合は 9 V で 3.3 A (`docs/spec.md` 3.1 節)。一時的に定格を超えるのは受け入れると決めた (2026-11-29)。
-- **DMT6007LFG**: フットプリントのドレインはパッド 5 の 1 個だけ (6〜8 番は無い)。
+- **Q101 (NVTFS5C670NLTAG。記号は `Transistor_FET:DMT6008LFG`)**: フットプリントのドレインは 5 番だけ (6〜8 番は無い)。

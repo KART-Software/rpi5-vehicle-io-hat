@@ -48,7 +48,7 @@ def project():
         pro.box(sheets[module], name, n, at, nets)
     pro.top.text("Raspberry Pi 5 用の車両 I/O HAT。シート 1 枚 = 基板のブロック 1 つ。ブロックのあいだの信号はラベルの名前でつながる", G(20, 20), 2.5)
     for i in range(4):
-        # 取付穴は GND (2026-12-20。DEBIX 版 と同じ): 金属のスペーサで Pi の穴のパッドにつながる。両面に φ5.4 mm のパッドを出す
+        # 取付穴は GND (2026-12-20): 金属のスペーサで Pi の穴のパッドにつながる。両面に φ5.4 mm のパッドを出す
         h = pro.top.part("Mechanical:MountingHole_Pad", f"H{i + 1}", "M2.5", "MountingHole:MountingHole_2.7mm_M2.5_Pad", G(214 + 10 * i, 190), {1: "GND"},
                          fields=((0, -5.2), (0, -3.2)))
         pro.top.power("GND", h[1], "d")
