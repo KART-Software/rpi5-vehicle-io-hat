@@ -40,7 +40,7 @@
 | 12V 入力 TVS | SMBJ24CA (代替 TPSMB2616CA) | `Diode_SMD:D_SMB` | 未 |
 | 入力 EMI フィルタ | BLM31KN121SH1 (120 Ω / 100 MHz、6 A、9 mΩ) | `Inductor_SMD:L_1206_3216Metric` | 未 |
 | 5V → 降圧入力のショットキー | PMEG4010EH (40 V、1 A) | `Diode_SMD:D_SOD-123F` | 未 |
-| 入力の電解コンデンサ | 47 µF 50 V、6.3×7.7 mm (型番は未選定) | `Capacitor_SMD:CP_Elec_6.3x7.7` | 未 |
+| 入力の電解コンデンサ | 47 µF 50 V、6.3×7.7 mm。ROQANG RVT1H470M0607 (C72523、105 ℃ 2000 時間の一般品。2026-12-22 に JLC の在庫の多い物から仮に選んだ) | `Capacitor_SMD:CP_Elec_6.3x7.7` | 未 |
 | アンテナ給電のトランジスタ | BC857B ×2 | `Package_TO_SOT_SMD:SOT-23` | 未 |
 | インダクタ 4.7 µH | Coilcraft XAL6060-472MEC (JLC C7421717。2026-12-20 に Würth 74439346047 から替えた。JLC に在庫が無いため。同じパッドに載る。向きは `docs/spec.md` 3.1 節) | `Inductor_SMD:L_Wuerth_XHMI-6060` | 済 |
 | バックアップ電池 | MS621T-FL11E | `hat:Battery_Seiko_MS621T-FL11E_HandSolder` (1 = +、2 = −) | 済 (カタログの端子図から作成。推奨ランドは非公開) |
