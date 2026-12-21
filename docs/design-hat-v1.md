@@ -11,7 +11,7 @@
 **メインコネクタは JST PUD の 40 ピン、12V 入力は JST XA の 2 ピン (2026-11-29 に Harwin Gecko の 50 ピンから替えて、基板を引き直した。下の「メインコネクタを JST PUD に替えた」)。**
 
 - **回路図:** `python3 pcb/tools/build_sch.py` で `pcb/hat-v1/board/` に生成する。ERC 0、意図との照合 0、仕様の接続表 0 (104 信号・369 ピン)。部品 231 個、ピン 808 本。
-- **基板:** `python3 pcb/tools/build_pcb.py` で `pcb/hat-v1/board/rpi5-vehicle-io-hat.kicad_pcb` を白紙から作る。DRC エラー 0、回路図との食い違い 0、
+- **基板:** `python3 pcb/tools/build_pcb.py` で `pcb/hat-v1/board/vehicle-io-hat.kicad_pcb` を白紙から作る。DRC エラー 0、回路図との食い違い 0、
   **未接続 0**、置けなかった行 0、作り直して同じファイル。部品 231 個を全部配置。
   GND 以外のビア 146、GND のビア 322、長さ 3700 mm、90° 未満の折れ返し 1。
   製造先の下限での DRC (`pcb/tools/dfm_drc.py`) は `dfm_via_ring_gogo` 199、`dfm_track_4mil` 10 (0.5 / 0.25 mm のビアと、スイッチ入力の抵抗の櫛の中の 0.1 mm の線)。
@@ -204,6 +204,8 @@ Codex のレビュー (`local/rpi5-hat-review-2026-12-20.md`) の指摘を受け
 
 相手の基板の座標データ (`mech/`) と、KiCad のプロジェクト名・回路図の題 (`floorplan.py` の `NAME`・`TITLE`) は、道具の側ではなく設計のディレクトリに持つ。設計を選ぶ環境変数は `PCB_DESIGN`。道具は設計のディレクトリから読むだけにした。
 
+KiCad のファイルの名前を `vehicle-io-hat` にした (`pcb/hat-v1/board/vehicle-io-hat.kicad_*`)。名前から決まる UUID が変わっただけで、配置と配線は同じ。
+
 - 2026-10 の最初の基板 (消した) の回路図との照合をやめ、仕様の接続表を独立した `pcb/hat-v1/spec_table.py` (104 信号、369 ピン) にした。これとの照合が「照合 3」。
 - `board_metrics.py` は、2026-10 の最初の基板の配線の道具 (写しを残してあった) に頼らない形に書き直し、その写しは消した。
 - 使っていないライブラリ (ADC モジュール、縦向きの USB4145) を消した。
@@ -251,12 +253,12 @@ Codex のレビュー (`local/rpi5-hat-review-2026-12-20.md`) の指摘を受け
 
 ```sh
 python3 pcb/tools/build_sch.py [--pdf]          # 回路図を pcb/hat-v1/board/ に。ERC、意図との照合、仕様の接続表との照合 (照合 3)。--pdf で out/hat-v1/sch/ に PDF と PNG
-python3 pcb/tools/build_pcb.py                  # 白紙から基板を組み立てる (pcb/hat-v1/board/rpi5-vehicle-io-hat.kicad_pcb を上書きする)
+python3 pcb/tools/build_pcb.py                  # 白紙から基板を組み立てる (pcb/hat-v1/board/vehicle-io-hat.kicad_pcb を上書きする)
 python3 pcb/tools/build_pcb.py --block can1     # そのブロックだけの基板を out/hat-v1/blocks/ に作って DRC
 python3 pcb/tools/check.py                      # DRC (エラー)、回路図との食い違い、未接続
 python3 pcb/tools/heights.py                    # 裏面の部品の高さ制限
 python3 pcb/tools/gen_models.py                 # 3D の簡易形状を pcb/lib/3d/ に (3D データの無い部品用)
-python3 pcb/tools/dfm_drc.py pcb/hat-v1/board/rpi5-vehicle-io-hat.kicad_pcb          # 製造先の下限での DRC
+python3 pcb/tools/dfm_drc.py pcb/hat-v1/board/vehicle-io-hat.kicad_pcb          # 製造先の下限での DRC
 python3 pcb/tools/board_metrics.py <前の .kicad_pcb> <今の .kicad_pcb>      # ビア、長さ、重なりなどの数字
 python3 pcb/tools/render.py <基板> <出力先> x0 y0 x1 y1 --scale 70         # 層ごとの図
 python3 pcb/tools/fab.py                        # 製造と実装に出すデータを out/hat-v1/fab/ に (ガーバーと穴の zip、bom.csv、cpl.csv、hand.csv)

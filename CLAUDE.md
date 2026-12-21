@@ -25,7 +25,7 @@ python3 pcb/tools/build_sch.py [--pdf]     # 回路図。ERC 0、照合 0 が合
 python3 pcb/tools/build_pcb.py             # 白紙から基板 (位置の決まった部品 → ブロック → 幹線 → 仕上げ)
 python3 pcb/tools/check.py                 # DRC エラー 0、食い違い 0、未接続 0 が合格
 python3 pcb/tools/heights.py
-python3 pcb/tools/dfm_drc.py pcb/hat-v1/board/rpi5-vehicle-io-hat.kicad_pcb
+python3 pcb/tools/dfm_drc.py pcb/hat-v1/board/vehicle-io-hat.kicad_pcb
 python3 pcb/tools/fab.py                   # 製造と実装に出すデータ (out/hat-v1/fab/)。部品表と配置ファイルの点検つき
 ```
 
