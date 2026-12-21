@@ -2,16 +2,16 @@
 
 車両用の Raspberry Pi 5 向け HAT。CAN ×2、GNSS (ZED-X20P)、ADC (ADS8688A を基板に直接実装)、IMU、スイッチ入力 19 本、12 V → 5 V の電源を 1 枚に載せる。回路図も基板もスクリプトで生成する。
 
-この文書は、今の (ただ 1 つの) 設計 v1 (`pcb/v1/`) の記録: 今の状態、これまでの変更、リポジトリの構成、道具の使い方、ブロックと配線の表の書き方。
+この文書は、今の (ただ 1 つの) 設計 v1 (`pcb/hat-v1/`) の記録: 今の状態、これまでの変更、リポジトリの構成、道具の使い方、ブロックと配線の表の書き方。
 ブロックごとの進め方 (割り付け → ブロックごとの配置と配線 → ブロックのあいだ → 仕上げ) で作った。
 
 ## 今の状態 (2026-12-21)
 
-**段階 5 (仕上げと検証) まで済み。全部の線を表 (ブロックの ROUTES と `pcb/v1/trunks.py`) で引いてあり、自動配線 (Freerouting) に回した線は無い。**
+**段階 5 (仕上げと検証) まで済み。全部の線を表 (ブロックの ROUTES と `pcb/hat-v1/trunks.py`) で引いてあり、自動配線 (Freerouting) に回した線は無い。**
 **メインコネクタは JST PUD の 40 ピン、12V 入力は JST XA の 2 ピン (2026-11-29 に Harwin Gecko の 50 ピンから替えて、基板を引き直した。下の「メインコネクタを JST PUD に替えた」)。**
 
-- **回路図:** `python3 pcb/tools/build_sch.py` で `pcb/v1/board/` に生成する。ERC 0、意図との照合 0、仕様の接続表 0 (104 信号・369 ピン)。部品 231 個、ピン 808 本。
-- **基板:** `python3 pcb/tools/build_pcb.py` で `pcb/v1/board/rpi5-vehicle-io-hat.kicad_pcb` を白紙から作る。DRC エラー 0、回路図との食い違い 0、
+- **回路図:** `python3 pcb/tools/build_sch.py` で `pcb/hat-v1/board/` に生成する。ERC 0、意図との照合 0、仕様の接続表 0 (104 信号・369 ピン)。部品 231 個、ピン 808 本。
+- **基板:** `python3 pcb/tools/build_pcb.py` で `pcb/hat-v1/board/rpi5-vehicle-io-hat.kicad_pcb` を白紙から作る。DRC エラー 0、回路図との食い違い 0、
   **未接続 0**、置けなかった行 0、作り直して同じファイル。部品 231 個を全部配置。
   GND 以外のビア 146、GND のビア 322、長さ 3700 mm、90° 未満の折れ返し 1。
   製造先の下限での DRC (`pcb/tools/dfm_drc.py`) は `dfm_via_ring_gogo` 199、`dfm_track_4mil` 10 (0.5 / 0.25 mm のビアと、スイッチ入力の抵抗の櫛の中の 0.1 mm の線)。
@@ -20,16 +20,16 @@
   RN1 のまわり (電解コンデンサ C103 のパッドの真裏と、内層 2 の線の束で、GND のビアを置く場所が無い)。内層 2 と裏面の線の重なりは 133 mm
   (ピンの列のあいだは 2 層とも同じ場所しか通れないので重なる。SPI1 の SCK・MOSI・MISO の裏面の線と、内層 2 の SW_INT・IMU の CS・INT が
   7〜9 mm 重なって並ぶ)。
-- **割り付け (11-28 に決め直した):** 東と南のブロック (電源入力、3.3V、ADC、CAN、スイッチ入力) の位置を先に決めた (`pcb/v1/floorplan.py` の `ORIGINS`)。
+- **割り付け (11-28 に決め直した):** 東と南のブロック (電源入力、3.3V、ADC、CAN、スイッチ入力) の位置を先に決めた (`pcb/hat-v1/floorplan.py` の `ORIGINS`)。
   11-29 にメインコネクタを替えたので、コネクタのピンに合わせてあった所 (アナログ入力の束、CAN の TVS、スイッチ入力の線と部品、
   外へ出す電源、12V の入口) を置き直した (下の「メインコネクタを JST PUD に替えた」)。ヘッダに合わせて作ったのは、ヘッダまわり・電源入力の北側・
-  GNSS の北の列と、3 ブロック (ホスト、CAN コントローラ、IMU)。くわしくは `pcb/v1/floorplan.py` の先頭。
+  GNSS の北の列と、3 ブロック (ホスト、CAN コントローラ、IMU)。くわしくは `pcb/hat-v1/floorplan.py` の先頭。
 - **段階 3 で回路図を変えた所 (2026-11-28):**
   - SPI0 の直列抵抗 R1〜R4 (0402 ×4) → 4 素子のアレイ RN1 (電解コンデンサ C103 の裏)。
   - ID EEPROM (U1) とそのまわり (C1、R5〜R7、TP1) をやめた。27・28 番と 3.3 V のピンは未接続。理由は `docs/spec.md` の「Pi 5 の ID EEPROM」。
   - C101 (22 nF 50 V) と C107 (100 nF 50 V) を 0603 → 0402。C209・C210 (理想ダイオード) も 0402。
 - **回路図のレビュー (2026-11-26):** 別のエージェントにデータシートと突き合わせさせた。ピンと配線の誤りは無し。くわしくは `docs/spec.md` の「回路図レビューでの修正」。
-- **2026-10 の最初の基板 (消した) との照合:** 2026-12-21 まで、2026-10 の最初の基板の回路図と比べていた。ADC と IMU のシート・上の変更点・11-29 に替えたメインコネクタまわり (J901、J902、TP502、TP503) 以外は、部品・値・つながりが全部同じだった (0 件)。今の照合 3 は、仕様の接続表 (`pcb/v1/spec_table.py`) との照合。
+- **2026-10 の最初の基板 (消した) との照合:** 2026-12-21 まで、2026-10 の最初の基板の回路図と比べていた。ADC と IMU のシート・上の変更点・11-29 に替えたメインコネクタまわり (J901、J902、TP502、TP503) 以外は、部品・値・つながりが全部同じだった (0 件)。今の照合 3 は、仕様の接続表 (`pcb/hat-v1/spec_table.py`) との照合。
 
 ### メインコネクタを JST PUD に替えた (2026-11-29)
 
@@ -44,7 +44,7 @@ Harwin Gecko の 50 ピンをやめて、JST PUD の 40 ピン (J901、B40B-PUDS
   位置を 0.8 mm 南へ下げた (本体の南の面は基板の縁から 0.3 mm 内側)。ピンの間隔と向きは同じで、配線は変えていない。
   西の C204 を 0.05 mm、その裏の C702 の GND のビアを 0.05 mm 西へ寄せた (外形の重なりを避けるため)。
   シルクは、コネクタの東の空きに、縦向きの「12V」と「GND」をピンと同じ順 (西が 12V、東が GND) で並べた (前は東に「PIN1」「+12V」と
-  書いていて、隣が GND のピンなので逆に読めた)。空きが狭いので位置を決め打ちにしている (`pcb/v1/floorplan.py` の `SILK` で面を `"F!"`)。部品番号「J902」も、この 2 つのすぐ上 (北) に決め打ちで置いた。
+  書いていて、隣が GND のピンなので逆に読めた)。空きが狭いので位置を決め打ちにしている (`pcb/hat-v1/floorplan.py` の `SILK` で面を `"F!"`)。部品番号「J902」も、この 2 つのすぐ上 (北) に決め打ちで置いた。
   J902 は南の縁 (1 番が (49.45, 3.5))。ヒューズ F101 はそのすぐ北の (52.45, 9.05) で、部品面 (裏面のスイッチ入力 IC の真上)。
   ヒューズのあとの VIN_FUSED は、部品面を 1.2 mm 幅で約 56 mm 走る: J901 の南 (Y 7.6。39・40 番と取付穴のあいだ) → 東の縁沿いを
   コネクタの本体の下で北へ (X 62.55) → Y 48.75 を西へ → ビア 2 個で裏面の TVS D101。
@@ -140,13 +140,13 @@ Codex のレビュー (2026-11-30) の指摘 2 件。どちらも値だけの変
 ### シルクと実装データ (2026-11-29)
 
 - **シルク:** 部品番号を出すのは、手で触る部品と IC だけ。はんだジャンパとテストパッドは番号の代わりに役目の名前を出す (TERM、STB、D_SEL、
-  UART_RX、UART_TX、MOSI、TXD2、RXD2、PGOOD)。GNSS の北の列は詰まっているので、名前の場所を `pcb/v1/floorplan.py` の `SILK` で決めてある。
+  UART_RX、UART_TX、MOSI、TXD2、RXD2、PGOOD)。GNSS の北の列は詰まっているので、名前の場所を `pcb/hat-v1/floorplan.py` の `SILK` で決めてある。
   置く場所が無くて文字を出していない部品が 3 個 (TP201、U102、U201)。シルクどうしの重なりの警告 1 (L101 と U202)。ほかに残る警告は、
   IC とコネクタの 1 番ピンの印が隣のパッドの開口にかかる 3 か所 (J501、U1101、U1102) と、J901 の外形が基板の縁で切れる 3 件
   (本体を縁にそろえたため)。
-- **実装データ:** `python3 pcb/tools/fab.py` → `out/v1/fab/`。実装を頼む部品 207 個 (部品面 80、裏面 127、69 種類)、自分たちではんだ付けする部品 5 個
+- **実装データ:** `python3 pcb/tools/fab.py` → `out/hat-v1/fab/`。実装を頼む部品 207 個 (部品面 80、裏面 127、69 種類)、自分たちではんだ付けする部品 5 個
   (J1、J901、J902、J502、BT501)、部品を載せない物 19 個 (取付穴、はんだジャンパ、テストパッド)。部品表と配置ファイルの部品番号が一致することを道具が点検する。
-  LCSC の番号は、文書に記録してあったものと検索で型番が一致したものだけ `pcb/v1/fab/parts.csv` に入れた (69 種類のうち 25)。残りの 44 行は空で、
+  LCSC の番号は、文書に記録してあったものと検索で型番が一致したものだけ `pcb/hat-v1/fab/parts.csv` に入れた (69 種類のうち 25)。残りの 44 行は空で、
   JLC の部品表の画面で値とフットプリントから選ぶか、表に足す。配置ファイルの回転は KiCad の値のまま。
 
 ### ヘッダまわり (2026-11-28)
@@ -155,7 +155,7 @@ Codex のレビュー (2026-11-30) の指摘 2 件。どちらも値だけの変
 (2 列のあいだも 2 本、外側の列の北は 3 本)。これに合わせて、**GPIO として使うピン 13 本 (CS、割り込み、GNSS の RESET・EXTINT・PPS) を
 割り当て直した** (`docs/pinmap-rpi5.md`。SPI0・SPI1・SPI3・UART0 のピンはそのまま)。
 
-- どの線がどのすきまを通るかは `pcb/v1/trunks.py` の `_header()` の上に書いてある。経由点は 0.05 mm 格子の値で、
+- どの線がどのすきまを通るかは `pcb/hat-v1/trunks.py` の `_header()` の上に書いてある。経由点は 0.05 mm 格子の値で、
   表に書いた座標が正 (ネットごとに通る層とすきまを決めてある)。
 - この 20 本で足したビアは 7 個 (GNSS の SPI3 ×4、PPS、UART RX、CAN1 INT)。ほかに、ブロックの側で CAN2 の CS・INT に 2 個ずつ、
   CAN1 の CS に 1 個、IMU の SPI0 の枝に 1 個ずつ。
@@ -171,7 +171,7 @@ Codex のレビュー (2026-11-30) の指摘 2 件。どちらも値だけの変
   (`docs/spec.md` 3.1 節)。本体の印の側をスイッチノード (西) にする。
 - **取付穴:** 4 つとも GND のパッド付き (両面 φ5.4 mm)。Pi 5 の側の穴が GND かは確かめていない。
 - **J903:** CAN2 のバスと 12 V を出す 4 ピン (JST GH、BM04B-GHS-TBT、面実装)。部品面の (44.6, 15.6)、180°。1 番 (東) から +12 V、GND、CAN2_L、CAN2_H。
-  配線は `pcb/v1/blocks/main_conn.py` の `ROUTES`。3D データは概形 (高さ 4.3 mm の箱)。U201 の部品番号のシルクは置き場所が無くなり、隠れた。
+  配線は `pcb/hat-v1/blocks/main_conn.py` の `ROUTES`。3D データは概形 (高さ 4.3 mm の箱)。U201 の部品番号のシルクは置き場所が無くなり、隠れた。
 - **手直し 2 件:** 入力の TVS D101 の GND のビアを、パッドの西の縦 1 列 4 個 + 南西 1 個にした。
   スイッチ入力の C705 の GND のビアをパッドの真北にした。
 - **USB-C を横向きに:** 縦向きの USB4145 (ZED の南) をやめ、横向きの USB4105-GF-A-120 を南の辺 (13.0, 2.375) に置いた (差し込み口は縁から 1.3 mm 出る)。
@@ -198,9 +198,11 @@ Codex のレビュー (`local/rpi5-hat-review-2026-12-20.md`) の指摘を受け
 
 ### 並べ替え (2026-12-21)
 
-今の設計を `pcb/v1/` に、道具・ライブラリ・座標を `pcb/` の下 (`pcb/tools/`・`pcb/lib/`・`pcb/mech/`) にまとめた。それまでは全部が最上位にあった。文書は最上位の `docs/` に置き、設計の記録 (この文書) は最上位の README から `docs/design-v1.md` に移した。生成した図や結果は `out/v1/`。
+今の設計を `pcb/hat-v1/` に、道具・ライブラリ・座標を `pcb/` の下 (`pcb/tools/`・`pcb/lib/`・`pcb/mech/`) にまとめた。それまでは全部が最上位にあった。文書は最上位の `docs/` に置き、設計の記録 (この文書) は最上位の README から `docs/design-hat-v1.md` に移した。生成した図や結果は `out/hat-v1/`。
 
-- 2026-10 の最初の基板 (消した) の回路図との照合をやめ、仕様の接続表を独立した `pcb/v1/spec_table.py` (104 信号、369 ピン) にした。これとの照合が「照合 3」。
+設計のディレクトリの名前は `hat-v1` (基板の名前と版)。同じ `pcb/` の下に、周辺のほかの基板の設計を並べられるようにするため。
+
+- 2026-10 の最初の基板 (消した) の回路図との照合をやめ、仕様の接続表を独立した `pcb/hat-v1/spec_table.py` (104 信号、369 ピン) にした。これとの照合が「照合 3」。
 - `board_metrics.py` は、2026-10 の最初の基板の配線の道具 (写しを残してあった) に頼らない形に書き直し、その写しは消した。
 - 使っていないライブラリ (ADC モジュール、縦向きの USB4145) を消した。
 - 作り直した基板は、並べ替える前 (git のタグ `before-reorg-2026-12-21`) と線・ビア・部品・パッド・ベタ・図形の 3,673 個が全部同じ。
@@ -209,7 +211,7 @@ Codex のレビュー (`local/rpi5-hat-review-2026-12-20.md`) の指摘を受け
 
 基板が使っていない物を消した。作り直した基板の線・ビア・部品は前と同じ。
 
-- ヘッダまわりの経由点を求めた探索の道具 (`pcb/tools/header_search/`) と、そのための `NO_HEADER` の切り替え。`pcb/v1/trunks.py` の `_header()` の座標は、表に書いた値がそのまま正。
+- ヘッダまわりの経由点を求めた探索の道具 (`pcb/tools/header_search/`) と、そのための `NO_HEADER` の切り替え。`pcb/hat-v1/trunks.py` の `_header()` の座標は、表に書いた値がそのまま正。
 - 基板に無い部品の自作フットプリント 1 つ (`TestPoint_Pad_D1.0mm_Tight`)・3D の簡易形状 1 つ・記号 1 つ (`pcb/tools/gen_symbols.py` の、標準の記号を写す仕組みごと)、`pcb/mech/` のこの基板で使わない座標のファイル、高さの表の使わない行。
 - `docs/parts.md` の、載せていない垂直の SMA の行。
 - 文書と表の注釈を、この基板だけで読める内容に直した。ブロックと配線の表の書き方は、この文書の「ブロックと配線の表の書き方」にまとめた。
@@ -220,42 +222,42 @@ Codex のレビュー (`local/rpi5-hat-review-2026-12-20.md`) の指摘を受け
 次の順で進め、段階ごとに図と数字で確認した。
 
 1. **回路図 (済み):** ホスト側は Pi 5 の 40 ピン (2.54 mm)。電源、CAN トランシーバ ×2、CAN コントローラ (MCP2518FD ×2 と 40 MHz 発振器)、GNSS、ADC (基板に直接実装)、スイッチ入力、IMU (ASM330LHH、SPI0)、メインコネクタのブロック (ID EEPROM は 11-28 にやめた)。
-2. **割り付け (済み):** Pi 5 の取付穴・ヘッダ・高さ制限 (`pcb/mech/rpi5.json`) に合わせて `pcb/v1/floorplan.py` を書き直す。
+2. **割り付け (済み):** Pi 5 の取付穴・ヘッダ・高さ制限 (`pcb/mech/rpi5.json`) に合わせて `pcb/hat-v1/floorplan.py` を書き直す。
 3. **ブロックごとの配置と配線 (済み)。**
-4. **ブロックのあいだ (`pcb/v1/trunks.py`) (済み)。**
+4. **ブロックのあいだ (`pcb/hat-v1/trunks.py`) (済み)。**
 5. **仕上げと検証 (済み)。** DRC・高さ・製造先の下限・作り直しを確認。シルクを整理し、製造と実装に出すデータを `pcb/tools/fab.py` で作れるようにした。
 
-発注までに残っていること: `pcb/v1/fab/parts.csv` の LCSC の番号 (44 行が空)、JLC の配置の画面での部品の向きの確認、面付け (耳) の指定、メインコネクタの本体と Pi の USB・LAN のジャックとの干渉の確認 (実機)。`docs/spec.md` の「発注前にやること」も参照。
+発注までに残っていること: `pcb/hat-v1/fab/parts.csv` の LCSC の番号 (44 行が空)、JLC の配置の画面での部品の向きの確認、面付け (耳) の指定、メインコネクタの本体と Pi の USB・LAN のジャックとの干渉の確認 (実機)。`docs/spec.md` の「発注前にやること」も参照。
 
 ## 構成
 
 | 場所 | 中身 |
 |---|---|
-| `pcb/v1/floorplan.py` | 割り付け: ブロックの範囲、位置の決まった部品、通り道 |
-| `pcb/v1/blocks/` | 1 ファイル = 回路図のシート 1 枚 = 基板のブロック 1 つ (回路、配置 `PLACE`、配線 `ROUTES`、出口 `PORTS`) |
-| `pcb/v1/trunks.py` | ブロックのあいだの配線 |
-| `pcb/v1/spec_table.py` | 仕様から書いた接続表 (`build_sch.py` の照合 3 が使う) |
-| `pcb/v1/fab/parts.csv` | 発注型番と LCSC の番号 (値とフットプリントで引く。`pcb/tools/fab.py` が部品表に入れる) |
-| `pcb/v1/board/` | 生成物: 回路図と基板 |
+| `pcb/hat-v1/floorplan.py` | 割り付け: ブロックの範囲、位置の決まった部品、通り道 |
+| `pcb/hat-v1/blocks/` | 1 ファイル = 回路図のシート 1 枚 = 基板のブロック 1 つ (回路、配置 `PLACE`、配線 `ROUTES`、出口 `PORTS`) |
+| `pcb/hat-v1/trunks.py` | ブロックのあいだの配線 |
+| `pcb/hat-v1/spec_table.py` | 仕様から書いた接続表 (`build_sch.py` の照合 3 が使う) |
+| `pcb/hat-v1/fab/parts.csv` | 発注型番と LCSC の番号 (値とフットプリントで引く。`pcb/tools/fab.py` が部品表に入れる) |
+| `pcb/hat-v1/board/` | 生成物: 回路図と基板 |
 | `pcb/tools/` | 生成と確認の道具 (下の「使い方」。場所の決まりは `paths.py`) |
 | `pcb/lib/` | `hat.kicad_sym` (生成物)、`hat.pretty/` (自作フットプリント)、`3d/` |
-| `docs/` | `design-v1.md` (この文書)、`spec.md` (仕様と決めたことの理由)、`parts.md` (部品)、`pinmap-rpi5.md` (ピン割り当て)、`mechanical.md` (機械寸法) |
+| `docs/` | `design-hat-v1.md` (この文書)、`spec.md` (仕様と決めたことの理由)、`parts.md` (部品)、`pinmap-rpi5.md` (ピン割り当て)、`mechanical.md` (機械寸法) |
 | `pcb/mech/` | Pi 5 の 3D データから取った座標 (`rpi5.json`) |
-| `out/v1/` | 図や DRC の結果 (git に入れない) |
+| `out/hat-v1/` | 図や DRC の結果 (git に入れない) |
 
 ## 使い方
 
 ```sh
-python3 pcb/tools/build_sch.py [--pdf]          # 回路図を pcb/v1/board/ に。ERC、意図との照合、仕様の接続表との照合 (照合 3)。--pdf で out/v1/sch/ に PDF と PNG
-python3 pcb/tools/build_pcb.py                  # 白紙から基板を組み立てる (pcb/v1/board/rpi5-vehicle-io-hat.kicad_pcb を上書きする)
-python3 pcb/tools/build_pcb.py --block can1     # そのブロックだけの基板を out/v1/blocks/ に作って DRC
+python3 pcb/tools/build_sch.py [--pdf]          # 回路図を pcb/hat-v1/board/ に。ERC、意図との照合、仕様の接続表との照合 (照合 3)。--pdf で out/hat-v1/sch/ に PDF と PNG
+python3 pcb/tools/build_pcb.py                  # 白紙から基板を組み立てる (pcb/hat-v1/board/rpi5-vehicle-io-hat.kicad_pcb を上書きする)
+python3 pcb/tools/build_pcb.py --block can1     # そのブロックだけの基板を out/hat-v1/blocks/ に作って DRC
 python3 pcb/tools/check.py                      # DRC (エラー)、回路図との食い違い、未接続
 python3 pcb/tools/heights.py                    # 裏面の部品の高さ制限
 python3 pcb/tools/gen_models.py                 # 3D の簡易形状を pcb/lib/3d/ に (3D データの無い部品用)
-python3 pcb/tools/dfm_drc.py pcb/v1/board/rpi5-vehicle-io-hat.kicad_pcb          # 製造先の下限での DRC
+python3 pcb/tools/dfm_drc.py pcb/hat-v1/board/rpi5-vehicle-io-hat.kicad_pcb          # 製造先の下限での DRC
 python3 pcb/tools/board_metrics.py <前の .kicad_pcb> <今の .kicad_pcb>      # ビア、長さ、重なりなどの数字
 python3 pcb/tools/render.py <基板> <出力先> x0 y0 x1 y1 --scale 70         # 層ごとの図
-python3 pcb/tools/fab.py                        # 製造と実装に出すデータを out/v1/fab/ に (ガーバーと穴の zip、bom.csv、cpl.csv、hand.csv)
+python3 pcb/tools/fab.py                        # 製造と実装に出すデータを out/hat-v1/fab/ に (ガーバーと穴の zip、bom.csv、cpl.csv、hand.csv)
 python3 pcb/tools/gen_symbols.py                # pcb/lib/*.kicad_sym (ピン表を変えたときだけ)
 ```
 
@@ -268,14 +270,14 @@ python3 pcb/tools/gen_symbols.py                # pcb/lib/*.kicad_sym (ピン表
 | `pcb/tools/sexpr.py` | KiCad のファイル (S 式) の読み書き |
 | `pcb/tools/sch.py` | 回路図を直接書く。線から求めたつながりを、書いた意図と突き合わせる。`python3 pcb/tools/sch.py Lib:Name` で記号のピンの位置 (格子単位) を見る |
 | `pcb/tools/build_sch.py` | 回路図を作り、ERC と照合をかける |
-| `pcb/tools/check_netlist.py`・`sch_netlist.py` | 回路図のネットリストを読み、仕様の接続表 (`pcb/v1/spec_table.py`) と比べる |
+| `pcb/tools/check_netlist.py`・`sch_netlist.py` | 回路図のネットリストを読み、仕様の接続表 (`pcb/hat-v1/spec_table.py`) と比べる |
 | `pcb/tools/pcb.py` | 基板を毎回白紙から組み立てる (ネットとフットプリントは回路図のネットリストから)。層構成・設計ルール・ネットクラスも書く。`python3 pcb/tools/pcb.py Lib:Footprint` でパッドの位置と大きさを見る |
 | `pcb/tools/blocks.py` | ブロックの定義 (`PLACE`・`ROUTES`) を基板に当てはめる。行の書式はこのファイルの先頭 |
 | `pcb/tools/route.py` | 線とビアを置く。間隔を調べ、`link` はその層の中を 45° 刻みで経路探索する。`gloss()` は直角の角の面取り |
 | `pcb/tools/finish.py` | 仕上げ: 信号のビアのそばの GND のビア、つなぎのビアの格子、GND の面 (内層 1) とベタ (部品面・内層 2・裏面) |
 | `pcb/tools/silk.py` | シルク: 部品番号の文字を空いた所へ置き直し、説明の文字 (`floorplan.SILK`) を足す |
 | `pcb/tools/check.py` | kicad-cli の DRC。ベタは kicad-cli に塗らせる (`.kicad_dru` のルールが効く) |
-| `pcb/tools/show.py` | `python3 pcb/tools/show.py floorplan` で、割り付けの図と面積の表を `out/v1/` に |
+| `pcb/tools/show.py` | `python3 pcb/tools/show.py floorplan` で、割り付けの図と面積の表を `out/hat-v1/` に |
 | `pcb/tools/heights.py` | 裏面の部品と挿入部品のピンの出を、Pi の部品の真上の高さ制限と比べる (高さは外形ごとの代表値の表)。`heights.py ブロック,...` でブロックを絞れる |
 
 ### 回路図
@@ -285,7 +287,7 @@ python3 pcb/tools/gen_symbols.py                # pcb/lib/*.kicad_sym (ピン表
 1. 線から求めたつながりが、ブロックに書いた意図と一致する (書き出す前に `sch.py` が調べる。照合 1)
 2. ERC (`--severity-all`)
 3. KiCad のネットリストが、ブロックに書いた意図と全ピンで一致する (照合 2)
-4. 仕様から書いた接続表 (`pcb/v1/spec_table.py`) と一致する (照合 3)
+4. 仕様から書いた接続表 (`pcb/hat-v1/spec_table.py`) と一致する (照合 3)
 
 ブロックの `schematic()` の書き方:
 
@@ -301,12 +303,12 @@ python3 pcb/tools/gen_symbols.py                # pcb/lib/*.kicad_sym (ピン表
 
 - 座標は基板座標 (部品面から見て左下が原点、mm)。ブロックの中はブロックの原点 (`floorplan.ORIGINS`) からの相対値。基板座標で書くときは `("abs", x, y)`。
 - 裏面の部品は「左右に裏返した形」が回転 0 で、回転は部品面から見て反時計回り。
-- ネットは回路図に書いた名前で指す (`"BUCK_SW"`、`"_cboot"`、`"+5V"`)。`pcb/v1/trunks.py` では基板のネット名 (`"/MSPI_MISO"`、`"+5V"`)。
+- ネットは回路図に書いた名前で指す (`"BUCK_SW"`、`"_cboot"`、`"+5V"`)。`pcb/hat-v1/trunks.py` では基板のネット名 (`"/MSPI_MISO"`、`"+5V"`)。
 - 行は上から順に置かれる。GND のビア (`tap`) を先に置き、線はそれをよけて引く。大事な線ほど先に書く。
 - ブロック単体 (`build_pcb.py --block <名前>`) で「DRC エラー 0、ブロックの中の未接続 0」を確かめてから全体に載せる。ブロックの外へつなぐネットは `DEFER` に、外へつなぐ端は `PORTS` に書く (1 つのネットに端が複数あるときは `MORE_PORTS`)。
 - 2 回使うブロック (CAN) は、共通の表に加えて、番号ごとに違う分を `PLACE_N`・`ROUTES_N` に書く。
 - ブロックを載せる順 (`build_pcb.py` の `BLOCKS`) に意味がある: 先のブロックのビアや線を、あとのブロックの `link` がよける。
-- `pcb/v1/trunks.py` はブロックのあいだの配線 (幹線、層の乗り換え、電源の木、ヘッダまわり)。全部のブロックを載せたときだけ当てはめる。
+- `pcb/hat-v1/trunks.py` はブロックのあいだの配線 (幹線、層の乗り換え、電源の木、ヘッダまわり)。全部のブロックを載せたときだけ当てはめる。
 - 基板の中の UUID は中身 (部品番号、ネット、座標) から作る。作り直すと同じファイルになるので、`git diff` に出るのは実際に変えた所だけ。
 
 ### 仕上げ
