@@ -473,4 +473,4 @@ LCSC の通販の在庫と、JLC が実装に使う在庫 (jlcpcb.com/parts) は
 | システム全体の方針 | `~/Projects/kart/kart-soft-docs/README.md` |
 | CAN の仕様 | `~/Projects/kart/kart-can/can.yaml`、`docs/can-spec.md` |
 | ADC の回路の元 (自作の ADS8688A モジュール) | `github.com/ORyomei/ads8688a-module` |
-| Raspberry Pi 5 の 3D データ | `datasheets.raspberrypi.com/rpi5/RaspberryPi5-step.zip` (読み取った値は `pcb/mech/rpi5.json` と `docs/mechanical.md`) |
+| Raspberry Pi 5 の 3D データ | `datasheets.raspberrypi.com/rpi5/RaspberryPi5-step.zip` (読み取った値は `pcb/hat-v1/mech/rpi5.json` と `docs/mechanical.md`) |

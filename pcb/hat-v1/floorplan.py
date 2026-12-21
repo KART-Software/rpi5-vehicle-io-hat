@@ -1,6 +1,6 @@
 """割り付け: 位置の決まっている部品、各ブロックの範囲、層の役割、ブロックのあいだの通り道。Raspberry Pi 5 用。
 
-座標は基板座標 (部品面から見て左下が原点、X が右、Y が上、mm)。Pi の座標 (docs/mechanical.md、mech/rpi5.json) と同じ原点。
+座標は基板座標 (部品面から見て左下が原点、X が右、Y が上、mm)。Pi の座標 (docs/mechanical.md、pcb/hat-v1/mech/rpi5.json) と同じ原点。
 長方形は (x0, y0, x1, y1)。ブロックの中の配置と配線は blocks/ の各ファイルに、ブロックの原点 (ORIGINS) からの相対座標で書く。
 
 2026-11-28 (段階 3): 東と南のブロック (電源入力、3.3V、ADC、CAN、スイッチ入力) の位置は ORIGINS のとおりに決めた。
@@ -16,6 +16,10 @@
 2026-11-29: メインコネクタを JST PUD の 40 ピン (2.0 mm、挿入) に替え、12 V は別の 2 ピン (JST XH。同じ日に XA に替えた) にした。東の端の部品
   (スイッチ入力の抵抗と 15 nF、ADC の入力の線、CAN の TVS、U202 のまわり、ヒューズ) はピンに合わせて置き直した。
 """
+
+# ---- この設計の名前。道具 (pcb/tools/paths.py) が読む
+NAME = "rpi5-vehicle-io-hat"                  # KiCad のプロジェクト名 (board/<NAME>.kicad_pro)
+TITLE = "Raspberry Pi 5 用の車両 I/O HAT"       # 回路図の題
 
 # ---- 機械の条件で位置が決まっている部品 (docs/mechanical.md)。名前が「J901.1」の形なら、そのパッドを置く位置
 FIXED = {

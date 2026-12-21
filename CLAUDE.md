@@ -8,10 +8,10 @@
 
 基板に関わる物は全部 `pcb/` の下。
 
-- `pcb/hat-v1/`: 今の設計。`blocks/`、`floorplan.py`、`trunks.py`、`spec_table.py` (仕様から書いた接続表)、`fab/parts.csv`、`board/` (生成した回路図と基板)。
-- `pcb/tools/` (道具。場所の決まりは `paths.py`)、`pcb/lib/`、`pcb/mech/` (Pi 5 の 3D データから取った座標)。生成物は `out/hat-v1/`。
+- `pcb/hat-v1/`: 今の設計。`blocks/`、`floorplan.py` (割り付けと、設計の名前 `NAME`・`TITLE`)、`trunks.py`、`spec_table.py` (仕様から書いた接続表)、`fab/parts.csv`、`mech/` (Pi 5 の 3D データから取った座標)、`board/` (生成した回路図と基板)。
+- `pcb/tools/` (道具。場所の決まりは `paths.py`)、`pcb/lib/`。生成物は `out/hat-v1/`。
 - `docs/`: `design-hat-v1.md` (設計の記録、道具の使い方、ブロックと配線の表の書き方)、`spec.md` (仕様と決めたことの理由)、`parts.md`、`pinmap-rpi5.md`、`mechanical.md`。
-- `pcb/` の下は設計ごとのディレクトリ (`<基板>-v<番号>`)。新しい版は `pcb/hat-v2/`、ほかの基板はその名前で足す。道具には環境変数 `HAT_DESIGN=hat-v2` のように渡す (既定は `hat-v1`)。
+- `pcb/` の下は設計ごとのディレクトリ (`<基板>-v<番号>`)。新しい版は `pcb/hat-v2/`、ほかの基板はその名前で足す。道具には環境変数 `PCB_DESIGN=hat-v2` のように渡す (既定は `hat-v1`)。
 - 2026-12-21 に最上位からこの並びへ移した (前の状態は git のタグ `before-reorg-2026-12-21`)。
 
 ## 出どころ
