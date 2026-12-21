@@ -18,6 +18,7 @@ import re
 
 import pcbnew
 
+import logo
 import pcb
 
 KEEP = ("J", "JP", "TP", "BT", "U")
@@ -136,11 +137,15 @@ class Silk:
         return True
 
 
-def apply(board, labels=()):
-    """(置けずに隠した部品番号, 置けなかった labels の行)"""
+def apply(board, labels=(), logos=()):
+    """(置けずに隠した部品番号, 置けなかった labels の行)。logos は [(画像, x, y, 幅, 角度, 面)] (tools/logo.py)。"""
     s = Silk(board)
     s.unclutter()
     s = Silk(board)             # 線を移したあとの空きで数え直す
+    for row in logos:                   # ロゴは決めた位置にそのまま置く。文字はそこを避ける
+        for shape in logo.shapes(board.board, *row):
+            s.taken[row[5]].append(_box(shape, SILK_GAP))
+            board.board.Add(shape)
     failed = [row for row in labels if not s.label(*row[:5])]       # 説明の文字が先 (場所を決めてあるので)
     named = {row[5] for row in labels if len(row) > 5 and row not in failed}
     hidden = []
