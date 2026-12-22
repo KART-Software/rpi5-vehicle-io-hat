@@ -71,7 +71,7 @@ ADC のまわりの受動部品 (モジュールをやめて直接載せた分�
 | 12V 入力 J902 (2026-11-29 から) | JST B02B-XASK-1 (XA、2.5 mm ピッチ、2 ピン、スルーホール、上向き、ボス無し、ロック付き) | `Connector_Generic:Conn_01x02` (1 = +12V、2 = GND) | `Connector_JST:JST_XA_B02B-XASK-1_1x02_P2.50mm_Vertical` | 未 (JST の図面との照合が残る) |
 | CAN2 の分岐のコネクタ J903 (2026-12-20) | JST BM04B-GHS-TBT (GH、1.25 mm、4 ピン、面実装、上向き、ロック付き、1 A。JLC C161692)。相手は GHR-04V-S + SSHL-002T-P0.2 (AWG 30〜26。型番は JST の資料で未確認。圧着済みのケーブルが売られている)。面実装なので実装を頼める | `Connector_Generic_MountingPin:Conn_01x04_MountingPin` (1 = +12V、2 = GND、3 = CAN2_L、4 = CAN2_H) | `Connector_JST:JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical` | 未 (JST の図面との照合が残る) |
 | GNSS USB (2026-12-20 から) | GCT USB4105-GF-A-120 (横向き。JLC C5184243。2026-12-21 に USB4105-GF-A (C3020560、外装の脚 0.95 mm) から替えた: JLC に在庫が無く、脚の長さだけ違う -120 (脚 1.20 mm、同じランド。GCT の図面の品番の表) は jlcsearch で 5,366 個。-060 (脚 0.60 mm、C3025063) は 3,005 個)。それまでは縦向きの USB4145-03-0230-C | `Connector:USB_C_Receptacle_USB2.0_16P` | `hat:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal_Tight` (標準ライブラリの写し。GND のパッド 4 つを 0.1 mm 短くした) | 済 |
-| GNSS アンテナ (基板端) | Samtec SMA-J-P-H-ST-EM1 | `Connector:Conn_Coaxial` | `Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount` | 済 |
+| GNSS アンテナ (2026-12-22 に、縁に挟む Samtec SMA-J-P-H-ST-EM1 から替えた) | Hirose U.FL-R-SMT-1(80) (JLC C88374) | `Connector:Conn_Coaxial` | `Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical` (標準ライブラリ) | 未 (Hirose の図面を開けず、ランドの寸法は照合していない。「No conductive traces in this area」の注記があることだけ検索で確かめ、本体の下の部品面は銅箔を置かない範囲にした) |
 | ホストのヘッダ J1 (Pi 5 の 40 ピンの相手) | 2×20、2.54 mm ピッチのソケット (高さ 8.5 mm。`docs/mechanical.md`) | `Connector_Generic:Conn_02x20_Odd_Even` | `Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical` | 未 |
 
 ## コネクタの相手側 (ハーネス)

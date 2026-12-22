@@ -1,5 +1,6 @@
 value,footprint,mpn,lcsc,note
 ZED-X20P,,ZED-X20P-00B,C43798048,
+U.FL,,U.FL-R-SMT-1(80),C88374,GNSS のアンテナ端子 (2026-12-22 に縁に挟む SMA から替えた)。在庫は未確認
 USB4105-GF-A-120,,USB4105-GF-A-120,C5184243,横向きの USB-C (2026-12-20 に縦向きの USB4145 から替えた)。外装のピン 4 本は挿入
 4.7u 50V,C_1206_3216Metric,,C29823,
 100n 50V,C_0603_1608Metric,,C14663,
